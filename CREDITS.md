@@ -34,3 +34,5 @@ Free to use, including commercially. Attribution is not required. License: https
 - `images/cookies.webp` — Unsplash photo Ms9xBg3Gtr8 (https://unsplash.com/photos/Ms9xBg3Gtr8), cropped 960×720, Unsplash License.
 - `images/lotus.webp` — Unsplash photo 1777401845650-318b6fd65041 (https://unsplash.com/s/photos/biscoff-cookies), cropped 960×720, Unsplash License.
 - `images/bag.webp` — bread in a paper bag, Unsplash photo XNNurImW1xM (https://unsplash.com/photos/XNNurImW1xM), cropped 960×1200, Unsplash License.
+- `images/milkcake.webp` — three milk cake, Unsplash photo Cd-q-bnmmRo (https://unsplash.com/photos/Cd-q-bnmmRo), cropped 960×720, Unsplash License.
+- `images/sandwich.webp` — sandwich loaf, Unsplash photo vmW8plyvmaA (https://unsplash.com/photos/vmW8plyvmaA), cropped 960×720, Unsplash License.
