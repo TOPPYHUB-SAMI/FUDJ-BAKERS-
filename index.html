@@ -3,205 +3,314 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FUDJ Bakers</title>
-<meta name="claude:search" content="Online bakery shop for FUDJ Bakes & More: brioche, sando bread, burger buns, French bread and tortillas. Shoppers add packs to a cart drawer and check out via WhatsApp; restaurants and cafés can request a free sample box or a wholesale quote. Clean cream and orange e-commerce layout with product photos, FAQ and footer.">
+<title>FUDJ Bakers — soft bread, baked for tomorrow</title>
+<meta name="description" content="Brioche, sando loaves, burger buns, French bread and tortillas from FUDJ Bakes &amp; More. Order by 6 PM and it is baked for tomorrow morning. Home orders and free sample boxes for restaurants.">
+<meta property="og:title" content="FUDJ Bakers — soft bread, baked for tomorrow">
+<meta property="og:description" content="Tear-apart brioche, sando loaves, burger buns, French bread and tortillas. Order by 6 PM for tomorrow morning.">
+<meta property="og:image" content="https://fudjbakers.com/images/hero.webp">
+<meta property="og:url" content="https://fudjbakers.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff7420">
+<link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="preload" as="image" href="images/hero.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
-/* VOICE everyday shop: clean, warm, quick to buy from
-   IDEA a tidy bakery shopfront: cream walls, orange awning, products on shelves
-   PICTURE large product photo in the hero, photo-led product cards
-   COLOUR cream ground, dark cocoa ink, orange #ff7420 buttons, brown links
-   TYPE Fredoka headings + Nunito
-   LAYOUT header, hero split, trust strip, product grid, sample offer, wholesale, FAQ, footer; cart in a side drawer */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf5,#1b100a);--card:light-dark(#fff,#261710);--ink:light-dark(#2b1608,#f7eadf);--soft:light-dark(#705543,#cdb3a0);--line:light-dark(#efe1d3,#43291b);--or:#ff7420;--ord:#e2600f;--tint:light-dark(#fff1e6,#33200f);--br:#8f4517}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf5,#1b100a);--card:light-dark(#fff,#261710);--ink:light-dark(#2b1608,#f7eadf);--soft:light-dark(#705543,#cdb3a0);--line:light-dark(#efe1d3,#43291b);--or:#ff7420;--ord:#e2600f;--tint:light-dark(#fff1e6,#33200f);--br:#8f4517;--shadow:light-dark(0 10px 30px rgba(43,22,8,.08),0 10px 30px rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px}
-p{margin:0}a{color:inherit}img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(4vw,16px)}
-.band{padding-block:clamp(40px,5.5vw,72px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:0;font:700 15.5px Nunito,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,8vw,58px)}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#2b1608;padding:8px 12px;border-radius:8px;z-index:80}
+.skip:focus{left:8px}
+.wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+.band{padding-block:clamp(36px,6vw,76px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:0;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
 .b-or{background:var(--or);color:#fff}.b-or:hover{background:var(--ord)}
 .b-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.b-ghost:hover{background:var(--tint)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .muted{color:var(--soft)}
-.sample{display:inline-block;background:#fff3a8;color:#5a3a00;border-radius:6px;padding:0 7px;font-size:12.5px;font-weight:800;vertical-align:middle}
-/* header */
-.bar{background:var(--or);color:#fff;font-size:14px;font-weight:700;text-align:center;padding:7px 16px}
+.sample{display:inline-block;background:#fff3a8;color:#5a3a00;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:800;letter-spacing:.01em;vertical-align:middle}
+.kicker{display:inline-block;background:var(--tint);color:var(--ord);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;margin-bottom:12px}
+.bar{background:var(--or);color:#fff;font-size:14.5px;font-weight:800;text-align:center;padding:8px 16px}
 .bar a{color:#fff}
-header{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:12px 28px;min-height:68px}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px 22px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px Fredoka,sans-serif}
 .logo img{width:40px;height:40px;border-radius:10px}
-.nav{display:flex;gap:22px;margin-inline-start:auto;font-weight:700;font-size:15px}
+.nav{display:none;gap:18px;font-weight:800;font-size:15px}
 .nav a{text-decoration:none;padding:8px 0}.nav a:hover{color:var(--ord)}
-.cartbtn{min-height:42px;padding:0 14px;gap:8px;margin-inline-start:auto}
-.nav+.cartbtn{margin-inline-start:0}
+.cartbtn{margin-inline-start:auto;min-height:44px;padding:0 14px}
 .cartbtn .n{background:#fff;color:var(--ord);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 6px}
-/* hero */
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
-.hero h1{font-size:clamp(34px,4.6vw,56px)}
-.hero .lead{font-size:18px;margin:16px 0 24px;max-width:30em}
-.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.kicker{display:inline-block;background:var(--tint);color:var(--ord);border-radius:999px;padding:4px 12px;font-weight:800;font-size:13.5px;margin-bottom:14px}
-/* trust strip */
+.hero{padding-top:8px}
+.hero-grid{display:grid;gap:22px}
+.hero img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:22px}
+.hero .lead{font-size:17.5px;margin:14px 0 18px;max-width:36em}
+.ctas{display:flex;flex-direction:column;gap:10px}
+.fine{margin-top:12px;font-size:13px;color:var(--soft)}
 .strip{border-block:1px solid var(--line);background:var(--card)}
-.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-block:18px}
-.strip div{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14.5px}
+.strip .wrap{display:grid;gap:12px;padding-block:16px}
+.strip div{display:flex;gap:10px;align-items:center;font-weight:800;font-size:14.5px}
 .strip svg{width:34px;height:34px;flex:none}
-/* products */
-.sechead{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.sechead{display:grid;gap:8px;margin-bottom:18px}
+.grid{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.pic{position:relative}
 .card img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.badge{position:absolute;top:10px;left:10px;background:#fff;color:#8f4517;border-radius:999px;padding:4px 10px;font:800 12.5px Nunito,sans-serif}
+.card .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card .desc{font-size:14.5px;color:var(--soft)}
-.card select{min-height:42px;font-size:15px}
 .row2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px}
-.price{font:600 20px Fredoka,sans-serif;white-space:nowrap}
-.add{min-height:42px;padding:0 16px}
-input,select,textarea{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:8px 12px;width:100%}
-label{display:grid;gap:4px;font-weight:700;font-size:14.5px}
+.price{font:600 22px Fredoka,sans-serif}
+.add{min-height:44px;padding:0 14px}
+input,select,textarea{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:8px 12px;width:100%}
+label{display:grid;gap:4px;font-weight:800;font-size:14.5px}
 .form{display:grid;gap:12px}
-.form .r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form .r{display:grid;gap:12px}
 .err{color:#c0392b;font-size:14px;display:none}
 .ok{display:none;background:light-dark(#edfadf,#1f3312);border:1.5px solid #8fd65a;border-radius:14px;padding:14px}
 .ok.show{display:grid;gap:10px}
 .ok pre{white-space:pre-wrap;font:13.5px/1.5 ui-monospace,monospace;margin:0;max-height:200px;overflow:auto}
-/* sample offer */
+.story{background:var(--tint)}
+.story p{margin-top:12px;font-size:17.5px;max-width:40em}
+.steps{display:grid;gap:12px;margin-top:22px}
+.steps div{background:var(--card);border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
+.steps b{display:block;font-family:Fredoka,sans-serif;font-size:18px}
+.trust .pair{display:grid;gap:14px}
+.shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.shot figcaption{padding:12px 14px 14px;font-weight:800}
+.quotes{display:grid;gap:12px;margin-top:16px}
+blockquote{margin:0;background:var(--card);border:1.5px dashed var(--line);border-radius:18px;padding:16px}
+blockquote p{font-size:16.5px}
+blockquote footer{margin-top:10px;font-size:13.5px;color:var(--soft)}
 .offer{background:var(--tint)}
-.offer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.offer img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
-.offer ul{margin:16px 0 20px;padding-left:20px;display:grid;gap:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.offer .split,.whole .split,.faq .split{display:grid;gap:22px}
+.offer img,.story-aside img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.offer ul{margin:14px 0 18px;padding-left:18px;display:grid;gap:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
 .checks{display:flex;flex-wrap:wrap;gap:8px}
-.checks label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;cursor:pointer}
+.checks label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
 .checks input{width:18px;height:18px;min-height:0;accent-color:var(--or)}
 .checks label:has(:checked){border-color:var(--or);background:var(--tint)}
-/* wholesale */
-.whole .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
-.perks{display:grid;gap:14px;margin-top:20px}
-.perks div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px}
+.perks{display:grid;gap:14px;margin-top:18px}
+.perks div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
 .perks svg{width:36px;height:36px}
-.perks b{display:block;font-size:16.5px}
+.perks b{display:block}
 .vol{display:grid;gap:8px}
-.vol label{grid-template-columns:minmax(0,1fr) 120px;align-items:center;gap:10px;font-weight:600}
-.vol input{min-height:40px;padding:6px 10px}
+.vol label{grid-template-columns:minmax(0,1fr) 120px;align-items:center;gap:10px;font-weight:700}
+.vol input{min-height:42px}
 fieldset{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 12px;margin:0}
-legend{font-weight:800;padding:0 6px;font-size:14.5px}
-/* faq */
-.faq .wrap{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:40px}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;padding:14px 0;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::after{content:"+";font:600 22px Fredoka;color:var(--or);line-height:1}
-details[open] summary::after{content:"–"}
-details p{padding:0 0 14px;color:var(--soft)}
-/* footer */
-footer{background:#2b1608;color:#f1dfd0}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:28px}
-footer h3{font-size:17px;margin-bottom:8px;color:#fff}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-footer a{text-decoration:none}footer a:hover{text-decoration:underline}
-.legal{font-size:13px;opacity:.75;border-top:1px solid #4a2a16;padding-top:16px;margin-top:28px}
-/* cart drawer */
+legend{font-weight:800;padding:0 6px}
+details.qa{border-bottom:1px solid var(--line)}
+details.qa summary{cursor:pointer;padding:14px 0;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"+";font:600 22px Fredoka,sans-serif;color:var(--or)}
+details.qa[open] summary::after{content:"–"}
+details.qa p{padding:0 0 14px;color:var(--soft)}
+footer.band{background:#2b1608;color:#f1dfd0}
+footer.band .wrap{display:grid;gap:22px}
+footer.band h3{font-size:17px;margin-bottom:8px;color:#fff}
+footer.band ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer.band a{text-decoration:none}footer.band a:hover{text-decoration:underline}
+.legal{font-size:13px;opacity:.8;border-top:1px solid #4a2a16;padding-top:16px;margin-top:8px}
+.credits{margin-top:8px}
+.credits summary{cursor:pointer;font-weight:800}
+.credits ul{margin-top:8px;font-size:13px;opacity:.85}
 .shade{position:fixed;inset:0;background:rgba(43,22,8,.45);z-index:40;display:none}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);z-index:41;display:none;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
 body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow:hidden}
 .dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
-.dh button{background:none;border:0;font-size:26px;cursor:pointer;color:var(--ink);width:40px;height:40px}
+.dh button{background:none;border:0;font-size:28px;cursor:pointer;color:var(--ink);width:44px;height:44px}
 .db{flex:1;overflow:auto;padding:16px 20px}
 .cart{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .cart li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center}
 .cart img{width:64px;height:64px;object-fit:cover;border-radius:10px}
 .cart .q{display:flex;align-items:center;gap:4px;margin-top:4px}
-.q button{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Nunito;cursor:pointer}
+.q button{width:32px;height:32px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:800 16px Nunito,sans-serif;cursor:pointer}
 .q b{min-width:22px;text-align:center}
-.amt{white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+.amt{white-space:nowrap;font-weight:800}
 .df{border-top:1px solid var(--line);padding:14px 20px 20px;display:grid;gap:8px}
-.tl{display:flex;justify-content:space-between;font-size:15px}
+.tl{display:flex;justify-content:space-between;font-size:15px;gap:12px}
 .tl.big{font:600 20px Fredoka,sans-serif}
-.co{display:none;gap:10px}.co.show{display:grid}
-@media(min-width:1000px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:900px){.hero .wrap,.offer .wrap,.whole .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}.strip .wrap,footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.hero img{order:-1;aspect-ratio:16/10}}
-@media(max-width:640px){.nav{display:none}.form .r{grid-template-columns:minmax(0,1fr)}.ctas .btn{flex:1 1 100%}.strip .wrap{grid-template-columns:minmax(0,1fr);gap:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card .body{padding:10px 12px 12px}.price{font-size:17px}.add{padding:0 12px;font-size:14px}.card .desc{display:none}}
+.co{display:none}.co.show{display:grid;gap:10px}
+.sticky{display:flex;position:fixed;z-index:28;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));min-height:52px;border-radius:16px;box-shadow:0 10px 28px rgba(43,22,8,.28)}
+.sticky.off,body.open .sticky{display:none}
+@media(min-width:720px){
+  .nav{display:flex;margin-inline-start:auto}
+  .cartbtn{margin-inline-start:0}
+  .ctas{flex-direction:row;flex-wrap:wrap}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .form .r{grid-template-columns:1fr 1fr}
+  .trust .pair,.quotes,.steps{grid-template-columns:1fr 1fr}
+  footer.band .wrap{grid-template-columns:1.3fr 1fr 1fr 1fr}
+  .sticky{display:none}
+  body{padding-bottom:0}
+}
+@media(max-width:719px){
+  body{padding-bottom:88px}
+  .quotes{grid-template-columns:1fr}
+}
+@media(min-width:980px){
+  .hero{padding-top:18px}
+  .hero-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px;align-items:center}
+  .hero img{aspect-ratio:4/3;border-radius:28px}
+  .strip .wrap{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+  .card.feat{grid-column:span 3}
+  .card{grid-column:span 2}
+  .offer .split,.whole .split,.faq .split{grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .steps,.trust .pair{grid-template-columns:repeat(3,1fr)}
+  .trust .pair{grid-template-columns:1fr 1fr}
+  .quotes{grid-template-columns:repeat(3,1fr)}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="bar">Free home delivery over Rs 3,000 · Restaurants and cafés: <a href="#sample">request a free sample box</a></div>
+<a class="skip" href="#shop">Skip to the breads</a>
+<div class="bar"><a href="#shop">Order by 6 PM for tomorrow morning</a> · <a href="#sample">Free sample for kitchens</a></div>
 <header>
  <div class="wrap">
-  <a class="logo" href="#top"><img src="logo.jpg" alt="FUDJ Bakes &amp; More"><span>FUDJ</span></a>
-  <nav class="nav"><a href="#shop">Shop</a><a href="#sample">Free sample</a><a href="#wholesale">Wholesale</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <a class="logo" href="#top"><img src="logo.jpg" alt="FUDJ Bakes &amp; More" width="40" height="40"><span>FUDJ</span></a>
+  <nav class="nav" aria-label="Page">
+   <a href="#shop">Shop</a>
+   <a href="#story">Our bread</a>
+   <a href="#sample">Free sample</a>
+   <a href="#wholesale">Wholesale</a>
+   <a href="#faq">FAQ</a>
+  </nav>
   <button class="btn b-or cartbtn" id="opencart" type="button">Cart <span class="n cc">0</span></button>
  </div>
 </header>
 
 <section class="hero band" id="top">
- <div class="wrap">
+ <div class="wrap hero-grid">
+  <img src="images/hero.webp" alt="Close-up of a glossy brioche torn open, with butter melting through the soft crumb" width="1280" height="720" fetchpriority="high">
   <div>
-   <span class="kicker">Baked fresh, delivered next day</span>
-   <h1>Bakery bread for your table and your kitchen.</h1>
-   <p class="lead">Brioche, sando bread, burger buns, French bread and tortillas. Order a few packs for home, or set up a standing order for your restaurant or café.</p>
-   <div class="ctas"><a class="btn b-or" href="#shop">Shop breads</a><a class="btn b-ghost" href="#sample">Free sample for restaurants</a></div>
+   <span class="kicker">Baked against your order</span>
+   <h1>Tear it while the butter still melts.</h1>
+   <p class="lead">Glossy brioche, pillowy sando loaves, burger buns, French bread and tortillas. In by 6 PM, out tomorrow morning — still the bread you meant to eat.</p>
+   <div class="ctas">
+    <a class="btn b-or" data-wa href="https://wa.me/923000000000" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <a class="btn b-ghost" href="#shop">Shop best sellers</a>
+   </div>
+   <p class="fine"><span class="sample">Placeholder</span> WhatsApp number and prices are not live yet.</p>
   </div>
-  <img src="images/hero.jpg" alt="FUDJ breads on a wooden board" width="1200" height="900">
  </div>
 </section>
 
 <div class="strip">
  <div class="wrap">
-  <div><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M17 9v8l5 3" stroke="var(--or)" stroke-width="3" stroke-linecap="round" fill="none"/></svg>Order by 6 PM, delivered tomorrow</div>
-  <div><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M10 18l5 5 10-11" stroke="var(--or)" stroke-width="3" stroke-linecap="round" fill="none"/></svg>Baked to order, never day-old</div>
-  <div><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="9" y="12" width="16" height="11" rx="2" stroke="var(--or)" stroke-width="3" fill="none"/><path d="M9 16h16" stroke="var(--or)" stroke-width="3"/></svg>Pay cash or transfer on delivery</div>
-  <div><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M11 22c0-6 3-11 6-11s6 5 6 11" stroke="var(--or)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M9 22h16" stroke="var(--or)" stroke-width="3" stroke-linecap="round"/></svg>Trade pricing for businesses</div>
+  <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M17 9v8l5 3" stroke="var(--or)" stroke-width="3" stroke-linecap="round" fill="none"/></svg>Order by 6 PM, delivered tomorrow</div>
+  <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M10 18l5 5 10-11" stroke="var(--or)" stroke-width="3" stroke-linecap="round" fill="none"/></svg>Baked to order, never day-old</div>
+  <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="9" y="12" width="16" height="11" rx="2" stroke="var(--or)" stroke-width="3" fill="none"/><path d="M9 16h16" stroke="var(--or)" stroke-width="3"/></svg>Pay cash or transfer on delivery</div>
+  <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M11 22c0-6 3-11 6-11s6 5 6 11" stroke="var(--or)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M9 22h16" stroke="var(--or)" stroke-width="3" stroke-linecap="round"/></svg>Trade pricing for businesses</div>
  </div>
 </div>
 
 <section class="band" id="shop">
  <div class="wrap">
-  <div class="sechead"><h2>Shop our breads</h2><p class="muted">Five breads, baked in small batches. Choose a pack and add to cart.</p></div>
+  <div class="sechead">
+   <h2>Best sellers</h2>
+   <p class="muted">Five breads, baked in small batches. Start with brioche or the buns, or add a pack of each.</p>
+   <p class="fine"><span class="sample">Placeholder</span> Photos, prices, pack sizes, the Rs 200 delivery fee and free delivery over Rs 3,000 are stand-ins until FUDJ confirms them. The hero is a generated styling photo, not today’s bake.</p>
+  </div>
   <div class="grid" id="prods"></div>
-  <p class="muted" style="font-size:13.5px;margin-top:14px"><span class="sample">Sample</span> Photos, prices and pack sizes are placeholders until FUDJ supplies its own.</p>
+ </div>
+</section>
+
+<section class="story band" id="story">
+ <div class="wrap">
+  <span class="kicker">FUDJ Bakes &amp; More</span>
+  <h2>For the table that notices.</h2>
+  <p>FUDJ is everyday bread with a glossy crust and a soft middle. The loaf you tear before it hits the plate. The bun that holds a burger through service. Not a supermarket loaf that dries in the bag, and not a pastry case you only visit on a weekend.</p>
+  <div class="steps">
+   <div><b>1. Order by 6 PM</b><span class="muted">Home cart or a note on WhatsApp. Tell us the pack and the area.</span></div>
+   <div><b>2. We bake at dawn</b><span class="muted">Against confirmed orders, so nothing sits around from yesterday.</span></div>
+   <div><b>3. Tomorrow morning</b><span class="muted">Packed and out for delivery while it is still the bread you ordered.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band trust" id="trust">
+ <div class="wrap">
+  <div class="sechead">
+   <h2>Packed in the morning. Handed over the same day.</h2>
+   <p class="muted">A bag for the table. A box for the door. Real photos of that kind of handoff — FUDJ’s own packaging shots can replace these.</p>
+  </div>
+  <div class="pair">
+   <figure class="shot">
+    <img src="images/packaging.webp" alt="Sesame buns spilling from a plain kraft bakery bag" width="960" height="720" loading="lazy">
+    <figcaption>Bagged for the table, not left on a shelf.</figcaption>
+   </figure>
+   <figure class="shot">
+    <img src="images/delivery.webp" alt="A courier handing a plain kraft food box to a customer" width="960" height="720" loading="lazy">
+    <figcaption>Handed over at the door. Pay when it arrives.</figcaption>
+   </figure>
+  </div>
+  <div class="quotes">
+   <blockquote>
+    <p>“The brioche did not survive until breakfast. We tore it at the table.”</p>
+    <footer><span class="sample">Placeholder</span> Example line for a home order. Replace with a real review.</footer>
+   </blockquote>
+   <blockquote>
+    <p>“Same bun, every morning. The burgers finally plate the same.”</p>
+    <footer><span class="sample">Placeholder</span> Example line for a restaurant. Replace with a real review.</footer>
+   </blockquote>
+   <blockquote>
+    <p>“The sando loaf is the toast people actually mention.”</p>
+    <footer><span class="sample">Placeholder</span> Example line for a café. Replace with a real review.</footer>
+   </blockquote>
+  </div>
  </div>
 </section>
 
 <section class="offer band" id="sample">
- <div class="wrap">
-  <img src="images/sample-box.jpg" alt="FUDJ free sample box with buns, sando slices and tortillas" width="800" height="600">
+ <div class="wrap split">
+  <img src="images/sample-box.webp" alt="Hands holding a tin of glossy brioche, with a baguette in front" width="960" height="720" loading="lazy">
   <div>
    <span class="kicker">For restaurants, cafés and caterers</span>
-   <h2>Try before you order. Get a free sample box.</h2>
-   <p class="muted" style="margin-top:12px">We'll drop a box at your kitchen so your chef can test our bread with your menu. No charge, no commitment.</p>
-   <ul><li>4 burger buns (sesame and plain)</li><li>Sliced sando bread</li><li>Half a brioche loaf and a baguette</li><li>5 tortillas in the size you choose</li></ul>
+   <h2>Try it on your menu. The sample box is free.</h2>
+   <p class="muted" style="margin-top:12px">We drop a box at your kitchen so the chef can test the bread with your menu. No charge, no commitment.</p>
+   <ul>
+    <li>4 burger buns (sesame and plain)</li>
+    <li>Sliced sando bread</li>
+    <li>Half a brioche loaf and a baguette</li>
+    <li>5 tortillas in the size you choose</li>
+   </ul>
    <form class="panel form" id="sform" novalidate>
     <div class="r"><label>Business name<input id="s-biz" required autocomplete="organization"></label><label>Your name<input id="s-name" required autocomplete="name"></label></div>
     <div class="r"><label>Phone (WhatsApp)<input id="s-phone" type="tel" required autocomplete="tel"></label><label>City and area<input id="s-city" required></label></div>
-    <div><div style="font-weight:700;font-size:14.5px;margin-bottom:6px">Which breads interest you?</div><div class="checks" id="schecks"></div></div>
+    <div><div style="font-weight:800;font-size:14.5px;margin-bottom:6px">Which breads interest you?</div><div class="checks" id="schecks"></div></div>
     <button class="btn b-or" type="submit">Request my free sample box</button>
     <p class="err" id="s-err"></p>
-    <div class="ok" id="s-ok"><b>Great, your request is ready.</b><pre id="s-text"></pre><div class="ctas"><a class="btn b-or" id="s-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn b-ghost" type="button" id="s-copy">Copy</button></div></div>
-    <p class="muted" style="font-size:13px">One box per business. Available in our delivery area <span class="sample">Sample</span>.</p>
+    <div class="ok" id="s-ok"><b>Your request is ready to send.</b><pre id="s-text"></pre><div class="ctas"><a class="btn b-or" id="s-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn b-ghost" type="button" id="s-copy">Copy</button></div></div>
+    <p class="fine">One box per business. Delivery area still to be confirmed. <span class="sample">Placeholder</span></p>
    </form>
   </div>
  </div>
 </section>
 
 <section class="band whole" id="wholesale">
- <div class="wrap">
+ <div class="wrap split">
   <div>
    <h2>Wholesale and standing orders</h2>
    <p class="muted" style="margin-top:12px">Tell us what you serve and how much you need. We reply with trade prices and a delivery schedule within one working day.</p>
    <div class="perks">
-    <div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="var(--tint)"/><path d="M18 9v9l6 4" stroke="var(--or)" stroke-width="3" stroke-linecap="round" fill="none"/></svg><p><b>Early drop before service</b><span class="muted">Daily or on set days, before your doors open.</span></p></div>
-    <div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="var(--tint)"/><path d="M10 19l6 6 10-12" stroke="var(--or)" stroke-width="3" stroke-linecap="round" fill="none"/></svg><p><b>Same size, every batch</b><span class="muted">Weighed dough and set bun sizes for consistent plating.</span></p></div>
-    <div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="var(--tint)"/><path d="M11 13h14M11 18h14M11 23h9" stroke="var(--or)" stroke-width="3" stroke-linecap="round"/></svg><p><b>Volume pricing and invoicing</b><span class="muted">Tiered trade prices, monthly invoices for regular accounts.</span></p></div>
-    <div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="var(--tint)"/><path d="M12 24l12-12M12 12h5M19 24h5" stroke="var(--or)" stroke-width="3" stroke-linecap="round"/></svg><p><b>Custom specs</b><span class="muted">Bun diameter, sesame or plain, pre-sliced loaves, tortilla sizes.</span></p></div>
+    <div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="var(--tint)"/><path d="M18 9v9l6 4" stroke="var(--or)" stroke-width="3" stroke-linecap="round" fill="none"/></svg><p><b>Early drop before service</b><span class="muted">Daily or on set days, before your doors open.</span></p></div>
+    <div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="var(--tint)"/><path d="M10 19l6 6 10-12" stroke="var(--or)" stroke-width="3" stroke-linecap="round" fill="none"/></svg><p><b>Same size, every batch</b><span class="muted">Weighed dough and set bun sizes for consistent plating.</span></p></div>
+    <div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="var(--tint)"/><path d="M11 13h14M11 18h14M11 23h9" stroke="var(--or)" stroke-width="3" stroke-linecap="round"/></svg><p><b>Volume pricing and invoicing</b><span class="muted">Tiered trade prices, monthly invoices for regular accounts.</span></p></div>
+    <div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="var(--tint)"/><path d="M12 24l12-12M12 12h5M19 24h5" stroke="var(--or)" stroke-width="3" stroke-linecap="round"/></svg><p><b>Custom specs</b><span class="muted">Bun diameter, sesame or plain, pre-sliced loaves, tortilla sizes.</span></p></div>
    </div>
   </div>
   <form class="panel form" id="wform" novalidate>
@@ -211,38 +320,56 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
    <div class="r"><label>Email (optional)<input id="w-email" type="email" autocomplete="email"></label><label>City and area<input id="w-city" required></label></div>
    <fieldset><legend>Weekly quantity per product</legend><div class="vol" id="wvol"></div></fieldset>
    <div class="r"><label>Delivery frequency<select id="w-freq"><option>Daily</option><option>3 times a week</option><option>Twice a week</option><option>Weekly</option><option>One-off event order</option></select></label><label>Start date<input id="w-date" type="date"></label></div>
-   <label>Specs or notes (optional)<textarea id="w-notes" rows="2" placeholder="e.g. 4-inch sesame brioche buns, sando loaves sliced 2 cm"></textarea></label>
+   <label>Specs or notes (optional)<textarea id="w-notes" rows="2" placeholder="e.g. 4-inch sesame buns, sando loaves sliced 2 cm"></textarea></label>
    <button class="btn b-or" type="submit">Get my quote</button>
    <p class="err" id="w-err"></p>
-   <div class="ok" id="w-ok"><b>Thanks, here is your request.</b><pre id="w-text"></pre><div class="ctas"><a class="btn b-or" id="w-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn b-ghost" type="button" id="w-copy">Copy</button></div></div>
+   <div class="ok" id="w-ok"><b>Thanks. Here is your request.</b><pre id="w-text"></pre><div class="ctas"><a class="btn b-or" id="w-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn b-ghost" type="button" id="w-copy">Copy</button></div></div>
   </form>
  </div>
 </section>
 
-<section class="band faq" id="faq" style="padding-top:0">
- <div class="wrap">
-  <div><h2>Questions</h2><p class="muted" style="margin-top:10px">Anything else? Message us on WhatsApp and we reply the same day.</p></div>
+<section class="band faq" id="faq">
+ <div class="wrap split">
+  <div><h2>Questions</h2><p class="muted" style="margin-top:10px">Anything else, message us on WhatsApp and we reply the same day.</p></div>
   <div id="faqs"></div>
  </div>
 </section>
 
 <footer class="band" id="contact">
  <div class="wrap">
-  <div><a class="logo" href="#top"><img src="logo.jpg" alt=""><span>FUDJ</span></a><p style="margin-top:12px;opacity:.85">Bakes &amp; More. Fresh bread for homes, restaurants and cafés.</p></div>
-  <div><h3>Shop</h3><ul><li><a href="#shop">All breads</a></li><li><a href="#sample">Free sample box</a></li><li><a href="#wholesale">Wholesale quote</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-  <div><h3>Contact <span class="sample">Sample</span></h3><ul><li><a href="https://wa.me/923000000000" target="_blank" rel="noopener">WhatsApp +92 300 0000000</a></li><li>hello@fudjbakers.example</li><li>Instagram @fudjbakers</li></ul></div>
-  <div><h3>Hours and area <span class="sample">Sample</span></h3><ul><li>Orders: 9 AM to 9 PM daily</li><li>Deliveries: 7 AM to 8 PM</li><li>Delivery area to be confirmed</li></ul></div>
+  <div><a class="logo" href="#top"><img src="logo.jpg" alt="" width="40" height="40"><span>FUDJ</span></a><p style="margin-top:12px">Bakes &amp; More. Fresh bread for homes, restaurants and cafés.</p></div>
+  <div><h3>Shop</h3><ul><li><a href="#shop">Best sellers</a></li><li><a href="#sample">Free sample box</a></li><li><a href="#wholesale">Wholesale quote</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <div><h3>Contact <span class="sample">Placeholder</span></h3><ul><li><a data-wa href="https://wa.me/923000000000" target="_blank" rel="noopener">WhatsApp +92 300 0000000</a></li><li>hello@fudjbakers.example</li><li>Instagram @fudjbakers</li></ul></div>
+  <div><h3>Hours and area <span class="sample">Placeholder</span></h3><ul><li>Orders: 9 AM to 9 PM daily</li><li>Deliveries: 7 AM to 8 PM</li><li>Delivery area to be confirmed</li></ul></div>
  </div>
- <div class="wrap"><p class="legal">© 2026 FUDJ Bakes &amp; More. Items marked Sample are placeholders for this preview.</p></div>
+ <div class="wrap">
+  <details class="credits">
+   <summary>Photo credits</summary>
+   <ul>
+    <li>Hero: generated styling photograph for this preview. Not a photo of FUDJ’s own bread. Replace it.</li>
+    <li>Brioche loaf: Unsplash photo <a href="https://images.unsplash.com/photo-1620921568790-c1cf8984624c">1620921568790-c1cf8984624c</a>, <a href="https://unsplash.com/license">Unsplash License</a>.</li>
+    <li>Sando slices: Unsplash photo <a href="https://images.unsplash.com/photo-1598373182133-52452f7691ef">1598373182133-52452f7691ef</a>, cropped, <a href="https://unsplash.com/license">Unsplash License</a>.</li>
+    <li>Baguettes: Unsplash photo <a href="https://images.unsplash.com/photo-1568471173242-461f0a730452">1568471173242-461f0a730452</a>, <a href="https://unsplash.com/license">Unsplash License</a>.</li>
+    <li>Sesame buns: Zahara on <a href="https://www.pexels.com/photo/freshly-baked-sesame-seed-burger-buns-38433900/">Pexels</a>, <a href="https://www.pexels.com/license/">Pexels License</a>.</li>
+    <li>Kraft bag: Gerardo Pantoja on <a href="https://www.pexels.com/photo/fresh-artisan-bread-in-paper-bag-on-black-surface-30275065/">Pexels</a>, <a href="https://www.pexels.com/license/">Pexels License</a>.</li>
+    <li>Delivery handoff: ROMAN ODINTSOV on <a href="https://www.pexels.com/photo/delivering-food-box-to-a-customer-12725396/">Pexels</a>, <a href="https://www.pexels.com/license/">Pexels License</a>.</li>
+    <li>Brioche tin: Felicity Tai on <a href="https://www.pexels.com/photo/person-holding-a-tray-7966407/">Pexels</a>, <a href="https://www.pexels.com/license/">Pexels License</a>.</li>
+    <li>Flour tortillas: National Cancer Institute, public domain, via <a href="https://commons.wikimedia.org/wiki/File:NCI_flour_tortillas.jpg">Wikimedia Commons</a>.</li>
+   </ul>
+  </details>
+  <p class="legal">© 2026 FUDJ Bakes &amp; More. Items marked Placeholder are not live: the WhatsApp number, email, hours, delivery area, prices, pack sizes, delivery fee, free-delivery threshold, photos and the three review lines.</p>
+ </div>
 </footer>
+
+<a class="sticky btn b-or" id="sticky" data-wa href="https://wa.me/923000000000" target="_blank" rel="noopener">Order on WhatsApp</a>
 
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer" aria-label="Your cart">
- <div class="dh"><h3>Your cart</h3><button type="button" id="closecart" aria-label="Close">×</button></div>
+ <div class="dh"><h3>Your cart</h3><button type="button" id="closecart" aria-label="Close cart">×</button></div>
  <div class="db">
   <ul class="cart" id="cart"></ul>
-  <form class="co form" id="rform" novalidate style="margin-top:18px">
-   <h3 style="font-size:18px">Delivery details</h3>
+  <form class="co form" id="rform" novalidate>
+   <h3>Delivery details</h3>
    <div class="r"><label>Name<input id="r-name" required autocomplete="name"></label><label>Phone (WhatsApp)<input id="r-phone" required type="tel" autocomplete="tel"></label></div>
    <label>Address and area<textarea id="r-addr" rows="2" required autocomplete="street-address"></textarea></label>
    <div class="r"><label>Delivery day<input id="r-date" type="date" required></label><label>Time slot<select id="r-slot"><option>Morning, 8 to 11 AM</option><option>Afternoon, 12 to 4 PM</option><option>Evening, 5 to 8 PM</option></select></label></div>
@@ -256,19 +383,21 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
   <div class="tl"><span>Subtotal</span><span id="sub">Rs 0</span></div>
   <div class="tl"><span>Delivery <span class="muted">(free over Rs 3,000)</span></span><span id="del">Rs 0</span></div>
   <div class="tl big"><span>Total</span><span id="tot">Rs 0</span></div>
-  <button class="btn b-or" id="checkout" type="button" style="margin-top:6px">Checkout</button>
+  <button class="btn b-or" id="checkout" type="button">Checkout</button>
  </div>
 </aside>
 
 <script>
 {
+/* PLACEHOLDER — replace WA with FUDJ's real WhatsApp number, digits only, country code first. */
 const WA='923000000000';
+const WA_HELLO='Hi FUDJ, I would like to order bread.';
 const P=[
- {id:'brioche',img:'images/brioche.jpg',name:'Brioche Bread',desc:'Soft, buttery pull-apart loaf. French toast, sliders, breakfast.',packs:[['400 g loaf',650],['2 loaves',1250]]},
- {id:'sando',img:'images/sando.jpg',name:'Sando Bread',desc:'Pillowy Japanese-style milk loaf with a fine, even crumb.',packs:[['Whole, 600 g',550],['Sliced, 600 g',580]]},
- {id:'buns',img:'images/buns.jpg',name:'Burger Buns',desc:'Glossy brioche buns that toast well and hold a juicy patty.',packs:[['4 sesame',480],['4 plain',460],['6 sesame',690]]},
- {id:'french-bread',img:'images/french-bread.jpg',name:'French Bread',desc:'Classic baguette, crackling crust and open crumb.',packs:[['1 baguette',350],['2 pack',650]]},
- {id:'tortillas',img:'images/tortillas.jpg',name:'Tortillas',desc:'Thin flour tortillas that fold without cracking.',packs:[['10 × 8 in',450],['10 × 10 in',550],['10 × 12 in',650]]}
+ {id:'brioche',img:'images/brioche.webp',name:'Brioche Bread',badge:'Start here',desc:'Soft, buttery pull-apart loaf. French toast, sliders, breakfast.',packs:[['400 g loaf',650],['2 loaves',1250]],alt:'Glossy golden brioche loaf on a wooden plate'},
+ {id:'buns',img:'images/buns.webp',name:'Burger Buns',badge:'Start here',desc:'Glossy buns that toast well and hold a juicy patty.',packs:[['4 sesame',480],['4 plain',460],['6 sesame',690]],alt:'Sesame burger buns fresh from the oven'},
+ {id:'sando',img:'images/sando.webp',name:'Sando Bread',desc:'Pillowy Japanese-style milk loaf with a fine, even crumb.',packs:[['Whole, 600 g',550],['Sliced, 600 g',580]],alt:'Thick slices of soft white milk bread'},
+ {id:'french-bread',img:'images/french-bread.webp',name:'French Bread',desc:'Classic baguette, crackling crust and open crumb.',packs:[['1 baguette',350],['2 pack',650]],alt:'Close-up of flour-dusted baguettes'},
+ {id:'tortillas',img:'images/tortillas.webp',name:'Tortillas',desc:'Thin flour tortillas that fold without cracking.',packs:[['10 × 8 in',450],['10 × 10 in',550],['10 × 12 in',650]],alt:'Two flour tortillas with light toasted spots'}
 ];
 const rs=n=>'Rs '+n.toLocaleString('en-US');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -277,31 +406,43 @@ const v=id=>$(id).value.trim();
 let cart={};
 try{cart=JSON.parse(localStorage.getItem('fudj-cart')||'{}')||{}}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem('fudj-cart',JSON.stringify(cart))}catch(e){}};
+const waHello='https://wa.me/'+WA+'?text='+encodeURIComponent(WA_HELLO);
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waHello});
 
-$('prods').innerHTML=P.map(p=>`<article class="card">
- <img src="${p.img}" alt="${p.name}" width="800" height="600" loading="lazy">
- <div class="body"><h3>${p.name}</h3><p class="desc">${p.desc}</p>
- <select id="sel-${p.id}" aria-label="${p.name} pack">${p.packs.map((k,i)=>`<option value="${i}">${k[0]}</option>`).join('')}</select>
+$('prods').innerHTML=P.map(p=>`<article class="card${p.badge?' feat':''}">
+ <div class="pic"><img src="${p.img}" alt="${esc(p.alt)}" width="960" height="720" loading="lazy">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}</div>
+ <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
+ <select id="sel-${p.id}" aria-label="${esc(p.name)} pack">${p.packs.map((k,i)=>`<option value="${i}">${esc(k[0])}</option>`).join('')}</select>
  <div class="row2"><span class="price" id="pr-${p.id}">${rs(p.packs[0][1])}</span><button class="btn b-or add" type="button" data-add="${p.id}">Add to cart</button></div></div></article>`).join('');
 P.forEach(p=>$('sel-'+p.id).addEventListener('change',e=>{$('pr-'+p.id).textContent=rs(p.packs[+e.target.value][1])}));
 
 const lines=()=>Object.entries(cart).filter(([,q])=>q>0).map(([k,q])=>{const[id,i]=k.split(':');const p=P.find(x=>x.id===id);const pk=p&&p.packs[+i];return pk?{k,q,p,pack:pk[0],amt:pk[1]*q}:null}).filter(Boolean);
 function render(){
- const L=lines();const sub=L.reduce((a,l)=>a+l.amt,0);const del=sub===0?0:(sub>=3000?0:200);
- $('cart').innerHTML=L.length?L.map(l=>`<li><img src="${l.p.img}" alt=""><div><b>${l.p.name}</b><div class="muted" style="font-size:13.5px">${l.pack}</div><div class="q"><button type="button" data-d="${l.k}" aria-label="Remove one">−</button><b>${l.q}</b><button type="button" data-i="${l.k}" aria-label="Add one">+</button></div></div><div class="amt">${rs(l.amt)}</div></li>`).join(''):'<li class="muted" style="display:block">Your cart is empty. Add a bread from the shop.</li>';
+ const L=lines();const sub=L.reduce((a,l)=>a+l.amt,0);const del=sub===0?0:(sub>=3000?0:200);const n=L.reduce((a,l)=>a+l.q,0);
+ $('cart').innerHTML=L.length?L.map(l=>`<li><img src="${l.p.img}" alt=""><div><b>${esc(l.p.name)}</b><div class="muted" style="font-size:13.5px">${esc(l.pack)}</div><div class="q"><button type="button" data-d="${l.k}" aria-label="Remove one ${esc(l.p.name)}">−</button><b>${l.q}</b><button type="button" data-i="${l.k}" aria-label="Add one ${esc(l.p.name)}">+</button></div></div><div class="amt">${rs(l.amt)}</div></li>`).join(''):'<li class="muted" style="display:block">Your cart is empty. Add a bread from the shop.</li>';
  $('sub').textContent=rs(sub);$('del').textContent=sub===0?'Rs 0':(del?rs(del):'Free');$('tot').textContent=rs(sub+del);
- document.querySelectorAll('.cc').forEach(e=>e.textContent=L.reduce((a,l)=>a+l.q,0));
- $('checkout').disabled=!L.length;$('checkout').style.opacity=L.length?1:.5;
+ document.querySelectorAll('.cc').forEach(e=>e.textContent=n);
+ $('checkout').disabled=!L.length;$('checkout').style.opacity=L.length?1:.55;
+ const st=$('sticky');
+ st.textContent=n?('Checkout · '+n+' in cart'):'Order on WhatsApp';
+ if(!n)st.href=waHello;
+ st.classList.toggle('off', !n && heroInView);
  save();return{L,sub,del};
 }
-const openCart=()=>{document.body.classList.add('open')};
+let heroInView=true;
+const heroOrder=document.querySelector('.hero .b-or');
+if(heroOrder && 'IntersectionObserver' in window){
+ new IntersectionObserver(([en])=>{heroInView=en.isIntersecting;render()},{rootMargin:'0px 0px -70px 0px',threshold:0.2}).observe(heroOrder);
+}
+const openCart=()=>{document.body.classList.add('open');$('closecart').focus()};
 const closeCart=()=>{document.body.classList.remove('open')};
 $('opencart').onclick=openCart;$('closecart').onclick=closeCart;$('shade').onclick=closeCart;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
-$('checkout').onclick=()=>{$('rform').classList.add('show');$('rform').scrollIntoView({behavior:'smooth',block:'start'})};
+$('sticky').addEventListener('click',e=>{if(lines().length){e.preventDefault();openCart()}});
+$('checkout').onclick=()=>{$('rform').classList.add('show');$('r-name').focus()};
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.add){const id=b.dataset.add;const k=id+':'+$('sel-'+id).value;cart[k]=(cart[k]||0)+1;render();b.textContent='Added ✓';setTimeout(()=>b.textContent='Add to cart',1000);openCart()}
+ if(b.dataset.add){const id=b.dataset.add;const k=id+':'+$('sel-'+id).value;cart[k]=(cart[k]||0)+1;render();b.textContent='Added';setTimeout(()=>{b.textContent='Add to cart'},900);openCart()}
  if(b.dataset.i){cart[b.dataset.i]++;render()}
  if(b.dataset.d){cart[b.dataset.d]--;if(cart[b.dataset.d]<=0)delete cart[b.dataset.d];render()}
 });
@@ -322,7 +463,7 @@ $('rform').addEventListener('submit',e=>{
  finish('r-text','r-ok','r-wa','r-copy',t);
 });
 
-$('schecks').innerHTML=P.map(p=>`<label><input type="checkbox" id="sc-${p.id}" checked>${p.name}</label>`).join('');
+$('schecks').innerHTML=P.map(p=>`<label><input type="checkbox" id="sc-${p.id}" checked>${esc(p.name)}</label>`).join('');
 $('sform').addEventListener('submit',e=>{
  e.preventDefault();
  const sel=P.filter(p=>$('sc-'+p.id).checked).map(p=>p.name);
@@ -333,7 +474,7 @@ $('sform').addEventListener('submit',e=>{
  finish('s-text','s-ok','s-wa','s-copy',t);
 });
 
-$('wvol').innerHTML=P.map(p=>`<label><span>${p.name}</span><input type="number" id="wq-${p.id}" min="0" step="10" placeholder="units / week" aria-label="${p.name} units per week"></label>`).join('');
+$('wvol').innerHTML=P.map(p=>`<label><span>${esc(p.name)}</span><input type="number" id="wq-${p.id}" min="0" step="10" placeholder="units / week" aria-label="${esc(p.name)} units per week"></label>`).join('');
 $('wform').addEventListener('submit',e=>{
  e.preventDefault();
  const sel=P.filter(p=>+v('wq-'+p.id)>0);
@@ -353,7 +494,7 @@ const F=[
  ['Can you make custom bun sizes or sliced loaves?','Yes. Tell us the diameter, weight, topping or slice thickness in the quote form.'],
  ['How should I store the bread?','Sealed at room temperature for up to 2 days, or frozen for up to a month. Brioche and sando bread toast well straight from frozen.']
 ];
-$('faqs').innerHTML=F.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+$('faqs').innerHTML=F.map(([q,a])=>`<details class="qa"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 render();
 }
 </script>
