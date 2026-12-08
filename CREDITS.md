@@ -30,6 +30,6 @@ Free to use, including commercially. Attribution is not required. License: https
 `logo.jpg` is the existing FUDJ mark and was not replaced.
 
 ## Sweets (added 2026-12-08)
-- `images/cheesecake.webp` — Unsplash photo s8_7AqkzCWY (https://unsplash.com/photos/s8_7AqkzCWY), cropped 960×720, Unsplash License.
+- `images/cheesecake.webp` — Basque cheesecake, Unsplash photo Qv86wgHErmc (https://unsplash.com/photos/Qv86wgHErmc), cropped 960×720, Unsplash License.
 - `images/cookies.webp` — Unsplash photo Ms9xBg3Gtr8 (https://unsplash.com/photos/Ms9xBg3Gtr8), cropped 960×720, Unsplash License.
 - `images/lotus.webp` — Unsplash photo 1777401845650-318b6fd65041 (https://unsplash.com/s/photos/biscoff-cookies), cropped 960×720, Unsplash License.
