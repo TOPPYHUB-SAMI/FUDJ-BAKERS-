@@ -33,3 +33,4 @@ Free to use, including commercially. Attribution is not required. License: https
 - `images/cheesecake.webp` — Basque cheesecake, Unsplash photo Qv86wgHErmc (https://unsplash.com/photos/Qv86wgHErmc), cropped 960×720, Unsplash License.
 - `images/cookies.webp` — Unsplash photo Ms9xBg3Gtr8 (https://unsplash.com/photos/Ms9xBg3Gtr8), cropped 960×720, Unsplash License.
 - `images/lotus.webp` — Unsplash photo 1777401845650-318b6fd65041 (https://unsplash.com/s/photos/biscoff-cookies), cropped 960×720, Unsplash License.
+- `images/bag.webp` — bread in a paper bag, Unsplash photo XNNurImW1xM (https://unsplash.com/photos/XNNurImW1xM), cropped 960×1200, Unsplash License.
