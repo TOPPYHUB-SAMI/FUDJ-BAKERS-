@@ -376,7 +376,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
      <a class="btn b-or" href="#shop">Shop the breads</a>
      <a class="btn b-ghost" href="#sample">Free sample for kitchens</a>
     </div>
-    <div class="from"><div><b>Rs 250</b>from, per loaf</div><div><b>6 PM</b>order cutoff</div><div><b>Next day</b>delivery</div></div>
+    <div class="from"><div><b>Rs 300</b>from, per loaf</div><div><b>6 PM</b>order cutoff</div><div><b>Next day</b>delivery</div></div>
     <p class="fine">Cash or bank transfer on delivery.</p>
    </div>
   </div>
@@ -404,7 +404,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
    <p class="muted">Start with the brioche or the buns, or add a pack of each. Choose a pack size, add to cart, and check out on WhatsApp.</p>
   </div>
   <div class="grid" id="prods"></div>
-  <p class="fine" style="margin-top:18px"><span class="sample">Placeholder</span> Photos, the brioche loaf, tortilla and bread box prices, the Rs 200 delivery fee and free delivery over Rs 3,000 are stand-ins until FUDJ confirms them.</p>
+  <p class="fine" style="margin-top:18px">Home prices. Restaurants and cafés get trade prices, see <a href="#trade">For restaurants</a>. <span class="sample">Placeholder</span> Photos, the bread box price, the Rs 200 delivery fee and free delivery over Rs 3,000 are stand-ins until FUDJ confirms them.</p>
  </div>
 </section>
 
@@ -417,7 +417,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
    <p class="muted">Basque cloud cheesecake, three milk cake, triple chocolate cookies and Lotus cookies. Add a box to the bread order, or send one to the office.</p>
   </div>
   <div class="grid" id="sweetgrid"></div>
-  <p class="fine" style="margin-top:18px"><span class="sample">Placeholder</span> Sweets photos are stand-ins. Prices are FUDJ's retail prices.</p>
+  <p class="fine" style="margin-top:18px">Home prices. Trade prices for restaurants are in the <a href="#pricelist">trade sheet</a>. <span class="sample">Placeholder</span> Sweets photos are stand-ins.</p>
  </div>
 </section>
 
@@ -562,7 +562,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
    <h2>Trade price list and spec sheet</h2>
    <p class="muted" style="margin-top:12px">One page with every product, size, weight, pack count, shelf life and storage note, plus trade prices by volume. Print it for the kitchen or forward it to your buyer.</p>
    <div class="dl"><a class="btn b-or" href="FUDJ-trade-price-list.pdf" target="_blank" rel="noopener">Download PDF</a><a class="btn b-ghost" href="trade-price-list.html" target="_blank" rel="noopener">View in browser</a></div>
-   <p class="fine"><span class="sample">Placeholder</span> Trade prices in the sheet are draft figures until FUDJ confirms them.</p>
+   <p class="fine">Trade prices are FUDJ's confirmed figures, about 17% below the home prices on this page. <span class="sample">Placeholder</span> Minimum order, delivery days and payment terms are still to be confirmed.</p>
   </div>
   <div class="panel">
    <h3 id="tradefaq">Trade FAQ</h3>
@@ -672,16 +672,16 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
 const WA='923034455341';
 const WA_HELLO='Hi FUDJ, I would like to order bread.';
 const P=[
- {id:'brioche',img:'images/brioche.webp',name:'Brioche Bread',badge:'Best seller',desc:'Soft, buttery pull-apart loaf. French toast, sliders, breakfast.',uses:['French toast','Breakfast'],packs:[['400 g loaf',650],['2 loaves',1250]],ph:true,store:'Sealed at room temperature 2 days, or freeze up to a month. Toast slices straight from frozen.',alt:'Glossy golden brioche loaf on a wooden plate'},
- {id:'buns',img:'images/buns.webp',name:'Burger Buns',badge:'Best seller',desc:'Potato, brioche or sesame. Rs 55 to 60 a bun, sold in packs of 6 and 12.',uses:['Burgers','Sliders','Hot dogs'],packs:[['Potato bun, pack of 6',330],['Brioche bun, pack of 6',360],['Sesame bun, pack of 6',360],['Potato bun, pack of 12',660],['Brioche bun, pack of 12',720],['Sesame bun, pack of 12',720]],store:'Keep bagged 2 days, or freeze. Split and toast cut-side down for 30 seconds before serving.',alt:'Sesame burger buns fresh from the oven'},
- {id:'sando',img:'images/sando.webp',name:'Sando Bread',desc:'Pillowy Japanese-style milk loaf with a fine, even crumb.',uses:['Katsu sando','Toast'],packs:[['Whole loaf',300],['Sliced 2 cm',300]],store:'Sealed 2 days at room temperature. Freezes well sliced; toast from frozen.',alt:'Thick slices of soft white milk bread'},
- {id:'sandwich',img:'images/sandwich.webp',name:'Sandwich Bread',badge:'New',desc:'Everyday soft white loaf, sliced for sandwiches and toast.',uses:['Sandwiches','Toast'],packs:[['Sliced loaf',250],['2 loaves',500]],store:'Sealed 3 days at room temperature, or freeze sliced and toast from frozen.',alt:'Golden sandwich loaf with a slice cut'},
- {id:'french-bread',img:'images/french-bread.webp',name:'French Bread',desc:'Classic loaf, crackling crust and open crumb.',uses:['Subs','Garlic bread'],packs:[['1 loaf',290],['2 loaves',580]],store:'Best on the day. Refresh in a 200°C oven for 4 minutes; freeze whole for up to 2 weeks.',alt:'Close-up of flour-dusted baguettes'},
- {id:'tortillas',img:'images/tortillas.webp',name:'Tortillas',desc:'Thin flour tortillas that fold without cracking.',uses:['Wraps','Shawarma','Quesadillas'],packs:[['10 × 8 in',450],['10 × 10 in',550],['10 × 12 in',650]],ph:true,store:'Keep chilled up to 5 days or frozen up to 2 months. Warm 15 seconds a side on a dry pan before serving.',alt:'Two flour tortillas with light toasted spots'},
- {id:'cheesecake',cat:'sweet',img:'images/cheesecake.webp',name:'Basque Cloud Cheesecake',badge:'New',desc:'Crustless, baked hot so the top caramelises deep brown while the centre stays soft as a cloud. 2 lb, 8 slices.',uses:['Dessert','Celebrations'],packs:[['Whole, 2 lb, 8 slices',3999],['Slice',500]],store:'Keep chilled up to 4 days. Take it out 20 minutes before serving for the softest centre.',alt:'Basque burnt cheesecake with a caramelised top, one slice cut'},
- {id:'milkcake',cat:'sweet',img:'images/milkcake.webp',name:'Three Milk Cake',badge:'New',desc:'Light sponge soaked in three milks, finished with whipped cream. 2 lb, serves 8 to 10.',uses:['Dessert','Celebrations'],packs:[['Whole, 2 lb',3499]],store:'Keep chilled and eat within 3 days. Serve cold, straight from the fridge.',alt:'Slices of milk-soaked sponge cake with cream on a tray'},
- {id:'cookies',cat:'sweet',img:'images/cookies.webp',name:'Triple Chocolate Cookies',badge:'New',desc:'Dark cocoa dough with milk and white chocolate chunks. Crisp edge, soft middle. Rs 299 each.',uses:['Gift box','Office treats'],packs:[['Single',299],['Box of 6',1794],['Box of 12',3588]],store:'Airtight tin, 5 days. Ten seconds in the microwave brings the middle back to gooey.',alt:'Chocolate chunk cookies with melted chocolate on parchment'},
- {id:'lotus',cat:'sweet',img:'images/lotus.webp',name:'Lotus Cookies',badge:'New',desc:'Brown-butter cookie with a Lotus Biscoff centre and a biscuit pressed on top. Rs 270 each.',uses:['Gift box','With coffee'],packs:[['Single',270],['Box of 6',1620],['Box of 12',3240]],store:'Airtight tin, 5 days. Best slightly warm.',alt:'Lotus Biscoff stuffed cookies on a cooling rack'},
+ {id:'brioche',img:'images/brioche.webp',name:'Brioche Bread',badge:'Best seller',desc:'Soft, buttery pull-apart loaf. French toast, sliders, breakfast.',uses:['French toast','Breakfast'],packs:[['400 g loaf',360],['2 loaves',720]],store:'Sealed at room temperature 2 days, or freeze up to a month. Toast slices straight from frozen.',alt:'Glossy golden brioche loaf on a wooden plate'},
+ {id:'buns',img:'images/buns.webp',name:'Burger Buns',badge:'Best seller',desc:'Potato, brioche or sesame. Rs 65 to 70 a bun, sold in packs of 6 and 12.',uses:['Burgers','Sliders','Hot dogs'],packs:[['Potato bun, pack of 6',390],['Brioche bun, pack of 6',420],['Sesame bun, pack of 6',420],['Potato bun, pack of 12',780],['Brioche bun, pack of 12',840],['Sesame bun, pack of 12',840]],store:'Keep bagged 2 days, or freeze. Split and toast cut-side down for 30 seconds before serving.',alt:'Sesame burger buns fresh from the oven'},
+ {id:'sando',img:'images/sando.webp',name:'Sando Bread',desc:'Pillowy Japanese-style milk loaf with a fine, even crumb.',uses:['Katsu sando','Toast'],packs:[['Whole loaf',360],['Sliced 2 cm',360]],store:'Sealed 2 days at room temperature. Freezes well sliced; toast from frozen.',alt:'Thick slices of soft white milk bread'},
+ {id:'sandwich',img:'images/sandwich.webp',name:'Sandwich Bread',badge:'New',desc:'Everyday soft white loaf, sliced for sandwiches and toast.',uses:['Sandwiches','Toast'],packs:[['Sliced loaf',300],['2 loaves',600]],store:'Sealed 3 days at room temperature, or freeze sliced and toast from frozen.',alt:'Golden sandwich loaf with a slice cut'},
+ {id:'french-bread',img:'images/french-bread.webp',name:'French Bread',desc:'Classic loaf, crackling crust and open crumb.',uses:['Subs','Garlic bread'],packs:[['1 loaf',350],['2 loaves',700]],store:'Best on the day. Refresh in a 200°C oven for 4 minutes; freeze whole for up to 2 weeks.',alt:'Close-up of flour-dusted baguettes'},
+ {id:'tortillas',img:'images/tortillas.webp',name:'Tortillas',desc:'Thin 12-inch flour tortillas that fold without cracking. Pack of 6.',uses:['Wraps','Shawarma','Quesadillas'],packs:[['6 × 12 in',470]],store:'Keep chilled up to 5 days or frozen up to 2 months. Warm 15 seconds a side on a dry pan before serving.',alt:'Two flour tortillas with light toasted spots'},
+ {id:'cheesecake',cat:'sweet',img:'images/cheesecake.webp',name:'Basque Cloud Cheesecake',badge:'New',desc:'Crustless, baked hot so the top caramelises deep brown while the centre stays soft as a cloud. 2 lb, 8 slices, or by the slice (minimum 3).',uses:['Dessert','Celebrations'],packs:[['3 slices',1800],['4 slices',2400],['Whole, 2 lb, 8 slices',4800]],store:'Keep chilled up to 4 days. Take it out 20 minutes before serving for the softest centre.',alt:'Basque burnt cheesecake with a caramelised top, one slice cut'},
+ {id:'milkcake',cat:'sweet',img:'images/milkcake.webp',name:'Three Milk Cake',badge:'New',desc:'Light sponge soaked in three milks, finished with whipped cream. 2 lb, serves 8 to 10.',uses:['Dessert','Celebrations'],packs:[['Whole, 2 lb',4200]],store:'Keep chilled and eat within 3 days. Serve cold, straight from the fridge.',alt:'Slices of milk-soaked sponge cake with cream on a tray'},
+ {id:'cookies',cat:'sweet',img:'images/cookies.webp',name:'Triple Chocolate Cookies',badge:'New',desc:'Dark cocoa dough with milk and white chocolate chunks. Crisp edge, soft middle. Rs 360 each.',uses:['Gift box','Office treats'],packs:[['Single',360],['Box of 6',2160],['Box of 12',4320]],store:'Airtight tin, 5 days. Ten seconds in the microwave brings the middle back to gooey.',alt:'Chocolate chunk cookies with melted chocolate on parchment'},
+ {id:'lotus',cat:'sweet',img:'images/lotus.webp',name:'Lotus Cookies',badge:'New',desc:'Brown-butter cookie with a Lotus Biscoff centre and a biscuit pressed on top. Rs 325 each.',uses:['Gift box','With coffee'],packs:[['Single',325],['Box of 6',1950],['Box of 12',3900]],store:'Airtight tin, 5 days. Best slightly warm.',alt:'Lotus Biscoff stuffed cookies on a cooling rack'},
  {id:'box',wide:true,img:'images/packaging.webp',name:'Weekly Bread Box',badge:'New',desc:'A box every week for the family, with 2 free brioche buns inside. Pause or change it by WhatsApp.',uses:['Weekly','Free add-on'],packs:[['Small: 1 brioche, 1 sando, 6 buns',1500],['Family: 2 brioche, 1 sando, 12 buns, 10 tortillas',2600]],ph:true,store:'Delivered on the same weekday each week. Freeze what you will not eat in 2 days.',alt:'Sesame buns in a kraft bakery bag'}
 ];
 const rs=n=>'Rs '+n.toLocaleString('en-US');
