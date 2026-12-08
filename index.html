@@ -17,61 +17,79 @@
 <link rel="preload" as="image" href="images/hero.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffaf5,#1b100a);--card:light-dark(#fff,#261710);--ink:light-dark(#2b1608,#f7eadf);--soft:light-dark(#705543,#cdb3a0);--line:light-dark(#efe1d3,#43291b);--or:#ff7420;--ord:#e2600f;--tint:light-dark(#fff1e6,#33200f);--br:#8f4517;--shadow:light-dark(0 10px 30px rgba(43,22,8,.08),0 10px 30px rgba(0,0,0,.35))}
+:root{color-scheme:light dark;--bg:light-dark(#fffbf7,#1b100a);--card:light-dark(#fff,#261710);--ink:light-dark(#2b1608,#f7eadf);--soft:light-dark(#705543,#cdb3a0);--line:light-dark(#efe1d3,#43291b);--or:#ff7420;--ord:#e2600f;--tint:light-dark(#fff1e6,#33200f);--br:#8f4517;--shadow:light-dark(0 8px 24px rgba(43,22,8,.07),0 10px 30px rgba(0,0,0,.35));--glow:0 8px 20px rgba(255,116,32,.28)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,8vw,58px)}
-h2{font-size:clamp(28px,4vw,40px)}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.02}
+h2{font-size:clamp(30px,4vw,44px)}
 h3{font-size:20px}
 p{margin:0}
 a{color:inherit}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;color:#2b1608;padding:8px 12px;border-radius:8px;z-index:80}
 .skip:focus{left:8px}
-.wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}
-.band{padding-block:clamp(36px,6vw,76px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:0;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
-.b-or{background:var(--or);color:#fff}.b-or:hover{background:var(--ord)}
-.b-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.b-ghost:hover{background:var(--tint)}
+.wrap{width:min(1160px,calc(100% - 32px));margin-inline:auto}
+.band{padding-block:clamp(48px,7vw,96px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none;text-align:center;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.b-or{background:var(--or);color:#fff;box-shadow:var(--glow)}.b-or:hover{background:var(--ord)}
+.b-ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.b-ghost:hover{background:var(--tint)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .muted{color:var(--soft)}
-.sample{display:inline-block;background:#fff3a8;color:#5a3a00;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:800;letter-spacing:.01em;vertical-align:middle}
-.kicker{display:inline-block;background:var(--tint);color:var(--ord);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;margin-bottom:12px}
+.sample{display:inline-block;background:light-dark(#fdf3cf,#4a3a10);color:light-dark(#7a5a00,#ffe08a);border-radius:6px;padding:0 6px;font-size:11.5px;font-weight:800;vertical-align:middle}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--ord);font-weight:800;font-size:14px;margin-bottom:14px}
+.kicker::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--or)}
+.spr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.spr rect{opacity:.6}
+@media(max-width:979px){.spr{display:none}}
 .bar{background:var(--or);color:#fff;font-size:14.5px;font-weight:800;text-align:center;padding:8px 16px}
 .bar a{color:#fff}
 header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:12px 22px;min-height:64px}
+header .wrap{display:flex;align-items:center;gap:12px 26px;min-height:72px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px Fredoka,sans-serif}
-.logo img{width:40px;height:40px;border-radius:10px}
-.nav{display:none;gap:18px;font-weight:800;font-size:15px}
+.logo img{width:44px;height:44px;border-radius:12px}
+.nav{display:none;gap:26px;font-weight:700;font-size:15.5px}
 .nav a{text-decoration:none;padding:8px 0}.nav a:hover{color:var(--ord)}
 .cartbtn{margin-inline-start:auto;min-height:44px;padding:0 14px}
 .cartbtn .n{background:#fff;color:var(--ord);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 6px}
-.hero{padding-top:8px}
+.hero{padding-top:8px;background:linear-gradient(180deg,var(--tint) 0%,var(--bg) 100%);position:relative;overflow:hidden}
+.hero .wrap{position:relative}
 .hero-grid{display:grid;gap:22px}
-.hero img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:22px}
-.hero .lead{font-size:17.5px;margin:14px 0 18px;max-width:36em}
+.hero .ph{position:relative}
+.hero img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:24px;box-shadow:0 24px 60px rgba(43,22,8,.18)}
+.hero .tag{position:absolute;left:16px;bottom:16px;background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
+.hero .tag i{width:10px;height:10px;border-radius:50%;background:var(--or);display:inline-block}
+.from{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.from div{font-size:14px;color:var(--soft)}
+.from b{display:block;font:600 24px Fredoka,sans-serif;color:var(--ink)}
+.hero .lead{font-size:18.5px;margin:18px 0 26px;max-width:32em;color:var(--soft)}
 .ctas{display:flex;flex-direction:column;gap:10px}
 .fine{margin-top:12px;font-size:13px;color:var(--soft)}
-.strip{border-block:1px solid var(--line);background:var(--card)}
-.strip .wrap{display:grid;gap:12px;padding-block:16px}
-.strip div{display:flex;gap:10px;align-items:center;font-weight:800;font-size:14.5px}
+.strip{background:var(--ink);color:var(--bg)}
+.strip svg circle{fill:rgba(255,255,255,.1)}
+.strip .wrap{display:grid;gap:12px;padding-block:18px}
+.strip div{display:flex;gap:12px;align-items:center;font-weight:700;font-size:15px}
 .strip svg{width:34px;height:34px;flex:none}
-.sechead{display:grid;gap:8px;margin-bottom:18px}
+.sechead{display:grid;gap:8px;margin-bottom:28px;max-width:46em}
+.sechead .muted{font-size:17px}
 .grid{display:grid;gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(43,22,8,.12)}
+.card:hover img{transform:scale(1.03)}
 .pic{position:relative}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.badge{position:absolute;top:10px;left:10px;background:#fff;color:#8f4517;border-radius:999px;padding:4px 10px;font:800 12.5px Nunito,sans-serif}
-.card .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pic{overflow:hidden}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.badge{position:absolute;top:12px;left:12px;background:var(--or);color:#fff;border-radius:999px;padding:5px 12px;font:800 12.5px Nunito,sans-serif;box-shadow:var(--glow)}
+.card .body{padding:18px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card .desc{font-size:14.5px;color:var(--soft)}
 .row2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px}
-.price{font:600 22px Fredoka,sans-serif}
-.add{min-height:44px;padding:0 14px}
-input,select,textarea{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:8px 12px;width:100%}
+.price{font:600 24px Fredoka,sans-serif}
+.add{min-height:44px;padding:0 18px;box-shadow:none}
+input,select,textarea{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:8px 14px;width:100%;transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--or) 50%,var(--line))}
 label{display:grid;gap:4px;font-weight:800;font-size:14.5px}
 .form{display:grid;gap:12px}
 .form .r{display:grid;gap:12px}
@@ -79,24 +97,28 @@ label{display:grid;gap:4px;font-weight:800;font-size:14.5px}
 .ok{display:none;background:light-dark(#edfadf,#1f3312);border:1.5px solid #8fd65a;border-radius:14px;padding:14px}
 .ok.show{display:grid;gap:10px}
 .ok pre{white-space:pre-wrap;font:13.5px/1.5 ui-monospace,monospace;margin:0;max-height:200px;overflow:auto}
-.story{background:var(--tint)}
+.story{background:var(--tint);position:relative;overflow:hidden}
+.story .wrap{position:relative}
 .story p{margin-top:12px;font-size:17.5px;max-width:40em}
 .steps{display:grid;gap:12px;margin-top:22px}
-.steps div{background:var(--card);border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
+.steps div{background:var(--card);border-radius:18px;padding:18px 20px 18px;border:1px solid var(--line);display:grid;gap:4px;box-shadow:var(--shadow)}
+.steps i{font:600 15px Fredoka,sans-serif;font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;margin-bottom:6px}
 .steps b{display:block;font-family:Fredoka,sans-serif;font-size:18px}
 .trust .pair{display:grid;gap:14px}
-.shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
 .shot img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .shot figcaption{padding:12px 14px 14px;font-weight:800}
 .quotes{display:grid;gap:12px;margin-top:16px}
-blockquote{margin:0;background:var(--card);border:1.5px dashed var(--line);border-radius:18px;padding:16px}
+blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+blockquote::before{content:"★★★★★";display:block;color:var(--or);letter-spacing:2px;font-size:14px;margin-bottom:8px}
 blockquote p{font-size:16.5px}
 blockquote footer{margin-top:10px;font-size:13.5px;color:var(--soft)}
-.offer{background:var(--tint)}
+.offer{background:var(--tint);position:relative;overflow:hidden}
+.offer .wrap{position:relative}
 .offer .split,.whole .split,.faq .split{display:grid;gap:22px}
-.offer img,.story-aside img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.offer img,.story-aside img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:0 20px 50px rgba(43,22,8,.15)}
 .offer ul{margin:14px 0 18px;padding-left:18px;display:grid;gap:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
 .checks{display:flex;flex-wrap:wrap;gap:8px}
 .checks label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
 .checks input{width:18px;height:18px;min-height:0;accent-color:var(--or)}
@@ -116,7 +138,7 @@ details.qa summary::-webkit-details-marker{display:none}
 details.qa summary::after{content:"+";font:600 22px Fredoka,sans-serif;color:var(--or)}
 details.qa[open] summary::after{content:"–"}
 details.qa p{padding:0 0 14px;color:var(--soft)}
-footer.band{background:#2b1608;color:#f1dfd0}
+footer.band{background:#2b1608;color:#f1dfd0;border-top:6px solid var(--or)}
 footer.band .wrap{display:grid;gap:22px}
 footer.band h3{font-size:17px;margin-bottom:8px;color:#fff}
 footer.band ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -126,7 +148,7 @@ footer.band a{text-decoration:none}footer.band a:hover{text-decoration:underline
 .credits summary{cursor:pointer;font-weight:800}
 .credits ul{margin-top:8px;font-size:13px;opacity:.85}
 .shade{position:fixed;inset:0;background:rgba(43,22,8,.45);z-index:40;display:none}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);z-index:41;display:none;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);border-radius:24px 0 0 24px;background:var(--card);z-index:41;display:none;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
 body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow:hidden}
 .dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
 .dh button{background:none;border:0;font-size:28px;cursor:pointer;color:var(--ink);width:44px;height:44px}
@@ -162,8 +184,10 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
 }
 @media(min-width:980px){
   .hero{padding-top:18px}
-  .hero-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px;align-items:center}
-  .hero img{aspect-ratio:4/3;border-radius:28px}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding-block:8px 0}
+  .hero.band{padding-block:40px 64px}
+  .hero .ph{order:2}
+  .hero img{aspect-ratio:5/4;border-radius:32px}
   .strip .wrap{grid-template-columns:repeat(4,1fr)}
   .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
   .card.feat{grid-column:span 3}
@@ -194,17 +218,19 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
 </header>
 
 <section class="hero band" id="top">
+ <svg class="spr" data-spr="14" aria-hidden="true"></svg>
  <div class="wrap hero-grid">
-  <img src="images/hero.webp" alt="Close-up of a glossy brioche torn open, with butter melting through the soft crumb" width="1280" height="720" fetchpriority="high">
+  <div class="ph"><img src="images/hero.webp" alt="Close-up of a glossy brioche torn open, with butter melting through the soft crumb" width="1280" height="720" fetchpriority="high"><span class="tag"><i></i>Baked fresh every morning</span></div>
   <div>
-   <span class="kicker">Baked against your order</span>
+   <span class="kicker">Bakes &amp; More</span>
    <h1>Tear it while the butter still melts.</h1>
-   <p class="lead">Glossy brioche, pillowy sando loaves, burger buns, French bread and tortillas. In by 6 PM, out tomorrow morning — still the bread you meant to eat.</p>
+   <p class="lead">Glossy brioche, pillowy sando loaves, burger buns, French bread and tortillas. In by 6 PM, out tomorrow morning.</p>
    <div class="ctas">
-    <a class="btn b-or" data-wa href="https://wa.me/923000000000" target="_blank" rel="noopener">Order on WhatsApp</a>
-    <a class="btn b-ghost" href="#shop">Shop best sellers</a>
+    <a class="btn b-or" href="#shop">Shop the breads</a>
+    <a class="btn b-ghost" href="#sample">Free sample for kitchens</a>
    </div>
-   <p class="fine"><span class="sample">Placeholder</span> WhatsApp number and prices are not live yet.</p>
+   <div class="from"><div><b>Rs 350</b>from, per pack</div><div><b>6 PM</b>order cutoff</div><div><b>Next day</b>delivery</div></div>
+   <p class="fine"><span class="sample">Placeholder</span> Number and prices are not live yet.</p>
   </div>
  </div>
 </section>
@@ -221,23 +247,25 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
 <section class="band" id="shop">
  <div class="wrap">
   <div class="sechead">
-   <h2>Best sellers</h2>
-   <p class="muted">Five breads, baked in small batches. Start with brioche or the buns, or add a pack of each.</p>
-   <p class="fine"><span class="sample">Placeholder</span> Photos, prices, pack sizes, the Rs 200 delivery fee and free delivery over Rs 3,000 are stand-ins until FUDJ confirms them. The hero is a generated styling photo, not today’s bake.</p>
+   <span class="kicker">The shop</span>
+   <h2>Five breads, baked in small batches.</h2>
+   <p class="muted">Start with the brioche or the buns, or add a pack of each. Choose a pack size, add to cart, and check out on WhatsApp.</p>
   </div>
   <div class="grid" id="prods"></div>
+  <p class="fine" style="margin-top:18px"><span class="sample">Placeholder</span> Photos, prices, pack sizes, the Rs 200 delivery fee and free delivery over Rs 3,000 are stand-ins until FUDJ confirms them.</p>
  </div>
 </section>
 
 <section class="story band" id="story">
+ <svg class="spr" data-spr="10" aria-hidden="true"></svg>
  <div class="wrap">
-  <span class="kicker">FUDJ Bakes &amp; More</span>
+  <span class="kicker">How it works</span>
   <h2>For the table that notices.</h2>
   <p>FUDJ is everyday bread with a glossy crust and a soft middle. The loaf you tear before it hits the plate. The bun that holds a burger through service. Not a supermarket loaf that dries in the bag, and not a pastry case you only visit on a weekend.</p>
   <div class="steps">
-   <div><b>1. Order by 6 PM</b><span class="muted">Home cart or a note on WhatsApp. Tell us the pack and the area.</span></div>
-   <div><b>2. We bake at dawn</b><span class="muted">Against confirmed orders, so nothing sits around from yesterday.</span></div>
-   <div><b>3. Tomorrow morning</b><span class="muted">Packed and out for delivery while it is still the bread you ordered.</span></div>
+   <div><i>1</i><b>Order by 6 PM</b><span class="muted">Home cart or a note on WhatsApp. Tell us the pack and the area.</span></div>
+   <div><i>2</i><b>We bake at dawn</b><span class="muted">Against confirmed orders, so nothing sits around from yesterday.</span></div>
+   <div><i>3</i><b>Tomorrow morning</b><span class="muted">Packed and out for delivery while it is still the bread you ordered.</span></div>
   </div>
  </div>
 </section>
@@ -245,8 +273,9 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
 <section class="band trust" id="trust">
  <div class="wrap">
   <div class="sechead">
+   <span class="kicker">Delivery</span>
    <h2>Packed in the morning. Handed over the same day.</h2>
-   <p class="muted">A bag for the table. A box for the door. Real photos of that kind of handoff — FUDJ’s own packaging shots can replace these.</p>
+   <p class="muted">A bag for the table, a box for the door. Pay when it arrives.</p>
   </div>
   <div class="pair">
    <figure class="shot">
@@ -276,6 +305,7 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
 </section>
 
 <section class="offer band" id="sample">
+ <svg class="spr" data-spr="10" aria-hidden="true"></svg>
  <div class="wrap split">
   <img src="images/sample-box.webp" alt="Hands holding a tin of glossy brioche, with a baguette in front" width="960" height="720" loading="lazy">
   <div>
@@ -304,6 +334,7 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
 <section class="band whole" id="wholesale">
  <div class="wrap split">
   <div>
+   <span class="kicker">For businesses</span>
    <h2>Wholesale and standing orders</h2>
    <p class="muted" style="margin-top:12px">Tell us what you serve and how much you need. We reply with trade prices and a delivery schedule within one working day.</p>
    <div class="perks">
@@ -330,7 +361,7 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
 
 <section class="band faq" id="faq">
  <div class="wrap split">
-  <div><h2>Questions</h2><p class="muted" style="margin-top:10px">Anything else, message us on WhatsApp and we reply the same day.</p></div>
+  <div><span class="kicker">FAQ</span><h2>Questions, answered</h2><p class="muted" style="margin-top:10px">Anything else, message us on WhatsApp and we reply the same day.</p></div>
   <div id="faqs"></div>
  </div>
 </section>
@@ -393,8 +424,8 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
 const WA='923000000000';
 const WA_HELLO='Hi FUDJ, I would like to order bread.';
 const P=[
- {id:'brioche',img:'images/brioche.webp',name:'Brioche Bread',badge:'Start here',desc:'Soft, buttery pull-apart loaf. French toast, sliders, breakfast.',packs:[['400 g loaf',650],['2 loaves',1250]],alt:'Glossy golden brioche loaf on a wooden plate'},
- {id:'buns',img:'images/buns.webp',name:'Burger Buns',badge:'Start here',desc:'Glossy buns that toast well and hold a juicy patty.',packs:[['4 sesame',480],['4 plain',460],['6 sesame',690]],alt:'Sesame burger buns fresh from the oven'},
+ {id:'brioche',img:'images/brioche.webp',name:'Brioche Bread',badge:'Best seller',desc:'Soft, buttery pull-apart loaf. French toast, sliders, breakfast.',packs:[['400 g loaf',650],['2 loaves',1250]],alt:'Glossy golden brioche loaf on a wooden plate'},
+ {id:'buns',img:'images/buns.webp',name:'Burger Buns',badge:'Best seller',desc:'Glossy buns that toast well and hold a juicy patty.',packs:[['4 sesame',480],['4 plain',460],['6 sesame',690]],alt:'Sesame burger buns fresh from the oven'},
  {id:'sando',img:'images/sando.webp',name:'Sando Bread',desc:'Pillowy Japanese-style milk loaf with a fine, even crumb.',packs:[['Whole, 600 g',550],['Sliced, 600 g',580]],alt:'Thick slices of soft white milk bread'},
  {id:'french-bread',img:'images/french-bread.webp',name:'French Bread',desc:'Classic baguette, crackling crust and open crumb.',packs:[['1 baguette',350],['2 pack',650]],alt:'Close-up of flour-dusted baguettes'},
  {id:'tortillas',img:'images/tortillas.webp',name:'Tortillas',desc:'Thin flour tortillas that fold without cracking.',packs:[['10 × 8 in',450],['10 × 10 in',550],['10 × 12 in',650]],alt:'Two flour tortillas with light toasted spots'}
@@ -494,6 +525,10 @@ const F=[
  ['Can you make custom bun sizes or sliced loaves?','Yes. Tell us the diameter, weight, topping or slice thickness in the quote form.'],
  ['How should I store the bread?','Sealed at room temperature for up to 2 days, or frozen for up to a month. Brioche and sando bread toast well straight from frozen.']
 ];
+const SC=['#72ecf6','#42b4f5','#b8ff8c','#c866e6','#ee717b','#ffd166'];
+document.querySelectorAll('.spr').forEach((svg,si)=>{const n=+svg.dataset.spr||10;let seed=11+si*7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+ const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;let o='';for(let i=0;i<n;i++){const side=r()<.5;const x=side?r()*W*.09:W-r()*W*.09,y=r()*H,a=r()*180,len=16+r()*16;o+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${len.toFixed(0)}" height="7" rx="3.5" fill="${SC[i%SC.length]}" transform="rotate(${a.toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`}svg.innerHTML=o};
+ const sro=new ResizeObserver(draw);sro.observe(svg)});
 $('faqs').innerHTML=F.map(([q,a])=>`<details class="qa"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 render();
 }
