@@ -346,6 +346,11 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
 .card.wide{grid-column:1/-1;flex-direction:row;align-items:stretch}.card.wide .pic{width:42%;flex:none}.card.wide .pic img{height:100%;aspect-ratio:auto;object-fit:cover}.card.wide .body{padding:28px 32px;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;align-content:center}.card.wide h3{grid-column:1/-1;font-size:30px}.card.wide .desc{grid-column:1/-1;font-size:16px;max-width:46em}.card.wide .uses{grid-column:1/-1}.card.wide details{grid-column:1/-1}.card.wide select{grid-column:1}.card.wide .row2{grid-column:2;margin-top:0;padding-top:0}}
 @media(min-width:720px) and (max-width:979px){.sweets .grid{grid-template-columns:1fr 1fr}}
 @media(min-width:980px){#prods{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}#prods .card h3{font-size:22px}#prods .card.wide h3{font-size:30px}}
+
+.b-wa{background:#25D366;color:#fff;box-shadow:0 10px 24px rgba(37,211,102,.32);display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.b-wa::before{content:"";width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3.3 4.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.5 0 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4l-.5-.3-1.9-.9c-.2-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a6.8 6.8 0 0 1-3.4-3c-.2-.4.3-.4.8-1.4.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3.3 4.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.5 0 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4l-.5-.3-1.9-.9c-.2-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a6.8 6.8 0 0 1-3.4-3c-.2-.4.3-.4.8-1.4.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5z'/%3E%3C/svg%3E") center/contain no-repeat}
+.b-wa:hover{background:#1ebe5b;color:#fff;box-shadow:0 14px 30px rgba(37,211,102,.4)}
+.sticky.b-wa{background:#25D366}
 </style>
 </head>
 <body>
@@ -458,7 +463,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
     <div class="dfacts">
      <div><b>Rs 200</b><span>delivery, free over Rs 3,000</span><span class="sample">Placeholder</span></div>
      <div><b>Mon to Sat</b><span>trade drops before 10 AM, homes daily</span><span class="sample">Placeholder</span></div>
-     <div><b>Your area?</b><span>Send your location and we confirm the slot.</span><a class="btn b-ghost" data-wa href="https://wa.me/923034455341" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+     <div><b>Your area?</b><span>Send your location and we confirm the slot.</span><a class="btn b-wa" data-wa href="https://wa.me/923034455341" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
     </div>
    </div>
   </div>
@@ -516,7 +521,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
     <div><div style="font-weight:800;font-size:14.5px;margin-bottom:6px">Which breads interest you?</div><div class="checks" id="schecks"></div></div>
     <button class="btn b-or" type="submit">Request my free sample box</button>
     <p class="err" id="s-err"></p>
-    <div class="ok" id="s-ok"><b>Your request is ready to send.</b><pre id="s-text"></pre><div class="ctas"><a class="btn b-or" id="s-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn b-ghost" type="button" id="s-copy">Copy</button></div></div>
+    <div class="ok" id="s-ok"><b>Your request is ready to send.</b><pre id="s-text"></pre><div class="ctas"><a class="btn b-wa" id="s-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn b-ghost" type="button" id="s-copy">Copy</button></div></div>
     <p class="fine">One box per business. Delivery area still to be confirmed. <span class="sample">Placeholder</span></p>
    </form>
   </div>
@@ -596,7 +601,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
    <label>Specs or notes (optional)<textarea id="w-notes" rows="2" placeholder="e.g. 4-inch sesame buns, sando loaves sliced 2 cm"></textarea></label>
    <button class="btn b-or" type="submit">Get my quote</button>
    <p class="err" id="w-err"></p>
-   <div class="ok" id="w-ok"><b>Thanks. Here is your request.</b><pre id="w-text"></pre><div class="ctas"><a class="btn b-or" id="w-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn b-ghost" type="button" id="w-copy">Copy</button></div></div>
+   <div class="ok" id="w-ok"><b>Thanks. Here is your request.</b><pre id="w-text"></pre><div class="ctas"><a class="btn b-wa" id="w-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn b-ghost" type="button" id="w-copy">Copy</button></div></div>
   </form>
  </div>
 </section>
@@ -643,7 +648,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
  </div>
 </footer>
 
-<a class="sticky btn b-or" id="sticky" data-wa href="https://wa.me/923034455341" target="_blank" rel="noopener">Order on WhatsApp</a>
+<a class="sticky btn b-wa" id="sticky" data-wa href="https://wa.me/923034455341" target="_blank" rel="noopener">Order on WhatsApp</a>
 
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer" aria-label="Your cart">
@@ -656,16 +661,16 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
    <label>Address and area<textarea id="r-addr" rows="2" required autocomplete="street-address"></textarea></label>
    <div class="r"><label>Delivery day<input id="r-date" type="date" required></label><label>Time slot<select id="r-slot"><option>Morning, 8 to 11 AM</option><option>Afternoon, 12 to 4 PM</option><option>Evening, 5 to 8 PM</option></select></label></div>
    <label>Notes (optional)<input id="r-notes" placeholder="Slice the sando loaf, gate code, etc."></label>
-   <button class="btn b-or" type="submit">Place order on WhatsApp</button>
+   <button class="btn b-wa" type="submit">Place order on WhatsApp</button>
    <p class="err" id="r-err"></p>
-   <div class="ok" id="r-ok"><b>Your order is ready to send.</b><pre id="r-text"></pre><div class="ctas"><a class="btn b-or" id="r-wa" href="#" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn b-ghost" type="button" id="r-copy">Copy</button></div></div>
+   <div class="ok" id="r-ok"><b>Your order is ready to send.</b><pre id="r-text"></pre><div class="ctas"><a class="btn b-wa" id="r-wa" href="#" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn b-ghost" type="button" id="r-copy">Copy</button></div></div>
   </form>
  </div>
  <div class="df">
   <div class="tl"><span>Subtotal</span><span id="sub">Rs 0</span></div>
   <div class="tl"><span>Delivery <span class="muted">(free over Rs 3,000)</span></span><span id="del">Rs 0</span></div>
   <div class="tl big"><span>Total</span><span id="tot">Rs 0</span></div>
-  <button class="btn b-or" id="checkout" type="button">Checkout</button>
+  <button class="btn b-wa" id="checkout" type="button">Checkout on WhatsApp</button>
  </div>
 </aside>
 
