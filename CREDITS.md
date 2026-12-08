@@ -36,3 +36,5 @@ Free to use, including commercially. Attribution is not required. License: https
 - `images/bag.webp` — bread in a paper bag, Unsplash photo XNNurImW1xM (https://unsplash.com/photos/XNNurImW1xM), cropped 960×1200, Unsplash License.
 - `images/milkcake.webp` — three milk cake, Unsplash photo Cd-q-bnmmRo (https://unsplash.com/photos/Cd-q-bnmmRo), cropped 960×720, Unsplash License.
 - `images/sandwich.webp` — sandwich loaf, Unsplash photo vmW8plyvmaA (https://unsplash.com/photos/vmW8plyvmaA), cropped 960×720, Unsplash License.
+- `images/multigrain.webp` — Unsplash photo 1706954622635-939539dd9246, cropped 960×720, Unsplash License.
+- `images/bran.webp` — Unsplash photo 1664805254685-d0a511377eee, cropped 960×720, Unsplash License.

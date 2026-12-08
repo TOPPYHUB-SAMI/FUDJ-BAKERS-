@@ -345,6 +345,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
 @media(min-width:980px){.sweets .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.sweets .card h3{font-size:22px}
 .card.wide{grid-column:1/-1;flex-direction:row;align-items:stretch}.card.wide .pic{width:42%;flex:none}.card.wide .pic img{height:100%;aspect-ratio:auto;object-fit:cover}.card.wide .body{padding:28px 32px;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;align-content:center}.card.wide h3{grid-column:1/-1;font-size:30px}.card.wide .desc{grid-column:1/-1;font-size:16px;max-width:46em}.card.wide .uses{grid-column:1/-1}.card.wide details{grid-column:1/-1}.card.wide select{grid-column:1}.card.wide .row2{grid-column:2;margin-top:0;padding-top:0}}
 @media(min-width:720px) and (max-width:979px){.sweets .grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){#prods{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}#prods .card h3{font-size:22px}#prods .card.wide h3{font-size:30px}}
 </style>
 </head>
 <body>
@@ -385,7 +386,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
   <div class="ph"><div class="mosaic"><img src="images/buns.webp" alt="Glossy sesame brioche burger buns on a tray" width="960" height="720" fetchpriority="high"><img src="images/sando.webp" alt="Sliced sando milk loaf" width="960" height="720" loading="eager"><img src="images/cheesecake.webp" alt="Basque cloud cheesecake with a caramelised top" width="960" height="720" loading="eager"></div><span class="tag"><i></i>Bread by morning, sweets by afternoon</span><span class="sticker"><b>6 PM</b>order by, for tomorrow</span></div>
  </div>
 </section>
-<div class="ticker" aria-hidden="true"><div><span>Brioche</span><span>Sando bread</span><span>Sandwich bread</span><span>Burger buns</span><span>French bread</span><span>Tortillas</span><span>Basque cheesecake</span><span>Three milk cake</span><span>Triple chocolate cookies</span><span>Lotus cookies</span><span>Baked to order</span><span>Next-day delivery</span><span>Brioche</span><span>Sando bread</span><span>Sandwich bread</span><span>Burger buns</span><span>French bread</span><span>Tortillas</span><span>Basque cheesecake</span><span>Three milk cake</span><span>Triple chocolate cookies</span><span>Lotus cookies</span><span>Baked to order</span><span>Next-day delivery</span></div></div>
+<div class="ticker" aria-hidden="true"><div><span>Brioche</span><span>Sando bread</span><span>Sandwich bread</span><span>Multigrain</span><span>Bran bread</span><span>Burger buns</span><span>French bread</span><span>Tortillas</span><span>Basque cheesecake</span><span>Three milk cake</span><span>Triple chocolate cookies</span><span>Lotus cookies</span><span>Baked to order</span><span>Next-day delivery</span><span>Brioche</span><span>Sando bread</span><span>Sandwich bread</span><span>Multigrain</span><span>Bran bread</span><span>Burger buns</span><span>French bread</span><span>Tortillas</span><span>Basque cheesecake</span><span>Three milk cake</span><span>Triple chocolate cookies</span><span>Lotus cookies</span><span>Baked to order</span><span>Next-day delivery</span></div></div>
 
 <div class="strip">
  <div class="wrap">
@@ -400,7 +401,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
  <div class="wrap">
   <div class="sechead row">
    <span class="kicker">The shop</span>
-   <h2>Six breads, baked in small batches.</h2>
+   <h2>Eight breads, baked in small batches.</h2>
    <p class="muted">Start with the brioche or the buns, or add a pack of each. Choose a pack size, add to cart, and check out on WhatsApp.</p>
   </div>
   <div class="grid" id="prods"></div>
@@ -619,6 +620,8 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
    <summary>Photo credits</summary>
    <ul>
     <li>Hero: the buns, sando and cheesecake photos below, reused.</li>
+    <li>Multigrain: Unsplash photo <a href="https://unsplash.com/photos/photo-1706954622635-939539dd9246">1706954622635</a>, <a href="https://unsplash.com/license">Unsplash License</a>.</li>
+    <li>Bran loaf: Unsplash photo <a href="https://unsplash.com/photos/photo-1664805254685-d0a511377eee">1664805254685</a>, <a href="https://unsplash.com/license">Unsplash License</a>.</li>
     <li>Three milk cake: Unsplash photo <a href="https://unsplash.com/photos/Cd-q-bnmmRo">Cd-q-bnmmRo</a>, <a href="https://unsplash.com/license">Unsplash License</a>.</li>
     <li>Sandwich loaf: Unsplash photo <a href="https://unsplash.com/photos/vmW8plyvmaA">vmW8plyvmaA</a>, <a href="https://unsplash.com/license">Unsplash License</a>.</li>
     <li>Bread in a paper bag: Unsplash photo <a href="https://unsplash.com/photos/XNNurImW1xM">XNNurImW1xM</a>, <a href="https://unsplash.com/license">Unsplash License</a>.</li>
@@ -676,6 +679,8 @@ const P=[
  {id:'buns',img:'images/buns.webp',name:'Burger Buns',badge:'Best seller',desc:'Potato, brioche or sesame. Rs 65 to 70 a bun, sold in packs of 6 and 12.',uses:['Burgers','Sliders','Hot dogs'],packs:[['Potato bun, pack of 6',390],['Brioche bun, pack of 6',420],['Sesame bun, pack of 6',420],['Potato bun, pack of 12',780],['Brioche bun, pack of 12',840],['Sesame bun, pack of 12',840]],store:'Keep bagged 2 days, or freeze. Split and toast cut-side down for 30 seconds before serving.',alt:'Sesame burger buns fresh from the oven'},
  {id:'sando',img:'images/sando.webp',name:'Sando Bread',desc:'Pillowy Japanese-style milk loaf with a fine, even crumb.',uses:['Katsu sando','Toast'],packs:[['Whole loaf',360],['Sliced 2 cm',360]],store:'Sealed 2 days at room temperature. Freezes well sliced; toast from frozen.',alt:'Thick slices of soft white milk bread'},
  {id:'sandwich',img:'images/sandwich.webp',name:'Sandwich Bread',badge:'New',desc:'Everyday soft white loaf, sliced for sandwiches and toast.',uses:['Sandwiches','Toast'],packs:[['Sliced loaf',300],['2 loaves',600]],store:'Sealed 3 days at room temperature, or freeze sliced and toast from frozen.',alt:'Golden sandwich loaf with a slice cut'},
+ {id:'multigrain',img:'images/multigrain.webp',name:'Multigrain Bread',badge:'New',desc:'Soft brown loaf packed with seeds and whole grains. Sliced.',uses:['Toast','Sandwiches'],packs:[['Sliced loaf',360],['2 loaves',720]],store:'Sealed 3 days at room temperature, or freeze sliced and toast from frozen.',alt:'Stacked slices of seeded multigrain bread'},
+ {id:'bran',img:'images/bran.webp',name:'Bran Bread',badge:'New',desc:'High-fibre wheat bran loaf with a light, even crumb. Sliced.',uses:['Breakfast','Toast'],packs:[['Sliced loaf',335],['2 loaves',670]],store:'Sealed 3 days at room temperature, or freeze sliced and toast from frozen.',alt:'Brown bran loaf on a wooden board'},
  {id:'french-bread',img:'images/french-bread.webp',name:'French Bread',desc:'Classic loaf, crackling crust and open crumb.',uses:['Subs','Garlic bread'],packs:[['1 loaf',350],['2 loaves',700]],store:'Best on the day. Refresh in a 200°C oven for 4 minutes; freeze whole for up to 2 weeks.',alt:'Close-up of flour-dusted baguettes'},
  {id:'tortillas',img:'images/tortillas.webp',name:'Tortillas',desc:'Thin 12-inch flour tortillas that fold without cracking. Pack of 6.',uses:['Wraps','Shawarma','Quesadillas'],packs:[['6 × 12 in',470]],store:'Keep chilled up to 5 days or frozen up to 2 months. Warm 15 seconds a side on a dry pan before serving.',alt:'Two flour tortillas with light toasted spots'},
  {id:'cheesecake',cat:'sweet',img:'images/cheesecake.webp',name:'Basque Cloud Cheesecake',badge:'New',desc:'Crustless, baked hot so the top caramelises deep brown while the centre stays soft as a cloud. 2 lb, 8 slices, or by the slice (minimum 3).',uses:['Dessert','Celebrations'],packs:[['3 slices',1800],['4 slices',2400],['Whole, 2 lb, 8 slices',4800]],store:'Keep chilled up to 4 days. Take it out 20 minutes before serving for the softest centre.',alt:'Basque burnt cheesecake with a caramelised top, one slice cut'},
