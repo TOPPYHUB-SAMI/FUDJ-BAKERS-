@@ -85,6 +85,35 @@ header .wrap{display:flex;align-items:center;gap:12px 26px;min-height:72px}
 .badge{position:absolute;top:12px;left:12px;background:var(--or);color:#fff;border-radius:999px;padding:5px 12px;font:800 12.5px Nunito,sans-serif;box-shadow:var(--glow)}
 .card .body{padding:18px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card .desc{font-size:14.5px;color:var(--soft)}
+.card details{font-size:13.5px;color:var(--soft)}
+.card details summary{cursor:pointer;font-weight:800;color:var(--ord);list-style:none}
+.card details summary::-webkit-details-marker{display:none}
+.card details p{margin-top:4px}
+.card .uses{display:flex;flex-wrap:wrap;gap:6px}
+.card .uses span{font-size:12.5px;font-weight:700;background:var(--tint);color:var(--ord);border-radius:999px;padding:2px 9px}
+.trade-head{background:var(--ink);color:var(--bg);position:relative;overflow:hidden}
+.trade-head .wrap{position:relative;display:grid;gap:22px}
+.trade-head h2{color:#fff;font-size:clamp(32px,4.4vw,50px)}
+.trade-head .muted{color:#d9c2b0}
+.subnav{display:flex;flex-wrap:wrap;gap:8px}
+.subnav a{text-decoration:none;font-weight:800;font-size:14.5px;border:1.5px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:9px 16px}
+.subnav a:hover{background:var(--or);border-color:var(--or)}
+.terms{display:grid;gap:14px}
+.terms div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 18px}
+.terms b{display:block;font:600 26px Fredoka,sans-serif;color:#fff;line-height:1.1}
+.terms span{font-size:14px;color:#d9c2b0}
+.terms .sample{margin-top:6px}
+.bunsz{display:grid;gap:12px;margin-top:18px}
+.bunsz div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.bunsz b{display:block;font:600 20px Fredoka,sans-serif}
+.bunsz small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.bunsz em{font-style:normal;display:inline-block;margin-top:8px;font-size:13px;font-weight:800;color:var(--ord)}
+.dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.standing{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow);display:grid;gap:12px}
+.standing ol{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--soft)}
+.tfaq{display:grid;gap:0}
+@media(min-width:720px){.terms{grid-template-columns:repeat(2,1fr)}.bunsz{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.terms{grid-template-columns:repeat(2,1fr)}.bunsz{grid-template-columns:repeat(4,1fr)}.trade-head .wrap{grid-template-columns:1.1fr .9fr;align-items:center}}
 .row2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px}
 .price{font:600 24px Fredoka,sans-serif}
 .add{min-height:44px;padding:0 18px;box-shadow:none}
@@ -115,7 +144,7 @@ blockquote p{font-size:16.5px}
 blockquote footer{margin-top:10px;font-size:13.5px;color:var(--soft)}
 .offer{background:var(--tint);position:relative;overflow:hidden}
 .offer .wrap{position:relative}
-.offer .split,.whole .split,.faq .split{display:grid;gap:22px}
+.offer .split,.whole .split,.faq .split,.story .split,#pricelist .split{display:grid;gap:22px}
 .offer img,.story-aside img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:0 20px 50px rgba(43,22,8,.15)}
 .offer ul{margin:14px 0 18px;padding-left:18px;display:grid;gap:6px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
@@ -190,9 +219,9 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
   .hero img{aspect-ratio:5/4;border-radius:32px}
   .strip .wrap{grid-template-columns:repeat(4,1fr)}
   .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
-  .card.feat{grid-column:span 3}
+  .card.feat{grid-column:span 2}
   .card{grid-column:span 2}
-  .offer .split,.whole .split,.faq .split{grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .offer .split,.whole .split,.faq .split,.story .split,#pricelist .split{grid-template-columns:1fr 1fr;gap:40px;align-items:start}
   .steps,.trust .pair{grid-template-columns:repeat(3,1fr)}
   .trust .pair{grid-template-columns:1fr 1fr}
   .quotes{grid-template-columns:repeat(3,1fr)}
@@ -209,8 +238,7 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
   <nav class="nav" aria-label="Page">
    <a href="#shop">Shop</a>
    <a href="#story">Our bread</a>
-   <a href="#sample">Free sample</a>
-   <a href="#wholesale">Wholesale</a>
+   <a href="#trade"><b>For restaurants</b></a>
    <a href="#faq">FAQ</a>
   </nav>
   <button class="btn b-or cartbtn" id="opencart" type="button">Cart <span class="n cc">0</span></button>
@@ -304,6 +332,23 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
  </div>
 </section>
 
+<section class="trade-head band" id="trade">
+ <div class="wrap">
+  <div>
+   <span class="kicker">For restaurants, cafés and caterers</span>
+   <h2>The trade door. Same bread, every service.</h2>
+   <p class="muted" style="margin-top:12px;font-size:17px;max-width:36em">Standing orders, trade pricing, buns sized for your menu and a free sample box to start. Everything a chef asks before calling, answered here.</p>
+   <div class="subnav" style="margin-top:20px"><a href="#sample">Free sample box</a><a href="#buns">Bun sizes</a><a href="#standing">Standing orders</a><a href="#pricelist">Price list &amp; spec sheet</a><a href="#tradefaq">Trade FAQ</a><a href="#wholesale">Get a quote</a></div>
+  </div>
+  <div class="terms">
+   <div><b>Rs 2,500</b><span>minimum trade order</span><br><span class="sample">Placeholder</span></div>
+   <div><b>6 PM</b><span>cut-off for next-morning delivery</span></div>
+   <div><b>Mon to Sat</b><span>delivery days, before 10 AM</span><br><span class="sample">Placeholder</span></div>
+   <div><b>Cash or weekly invoice</b><span>pay on delivery, or move to weekly invoicing after 2 weeks</span><br><span class="sample">Placeholder</span></div>
+  </div>
+ </div>
+</section>
+
 <section class="offer band" id="sample">
  <svg class="spr" data-spr="10" aria-hidden="true"></svg>
  <div class="wrap split">
@@ -331,6 +376,55 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
  </div>
 </section>
 
+<section class="band" id="buns">
+ <div class="wrap">
+  <div class="sechead"><span class="kicker">Buns by size</span><h2>Pick the bun by the dish, not by guesswork.</h2><p class="muted">Four sizes, sesame or plain, all brioche dough. Same weight every batch so your plating stays consistent.</p></div>
+  <div class="bunsz">
+   <div><b>Slider, 2.5 in</b><small>About 30 g. Sliders, kids' burgers, canapés.</small><em>Packs of 12</em></div>
+   <div><b>Burger, 4 in</b><small>About 60 g. The standard smash or chicken burger bun.</small><em>Packs of 6, 12 or 24</em></div>
+   <div><b>Burger, 5 in</b><small>About 85 g. Double patties, loaded burgers, big stack menus.</small><em>Packs of 6 or 12</em></div>
+   <div><b>Hot dog, 6 in</b><small>About 70 g, side-split. Hot dogs, lobster rolls, sausage subs.</small><em>Packs of 6 or 12</em></div>
+  </div>
+  <p class="fine" style="margin-top:14px"><span class="sample">Placeholder</span> Weights and pack counts are proposed specs for FUDJ to confirm. Custom diameters and toppings on request.</p>
+ </div>
+</section>
+
+<section class="band story" id="standing" style="padding-top:0">
+ <div class="wrap split" style="padding-top:clamp(48px,7vw,96px)">
+  <div>
+   <span class="kicker">Standing orders</span>
+   <h2>Same order every day or week. Change it with one message.</h2>
+   <p class="muted" style="margin-top:12px">Most of our restaurant partners set a standing order once and forget about it. We bake it against your list every morning, and you only message us when something changes.</p>
+   <div class="dl"><a class="btn b-or" href="#wholesale">Set up a standing order</a><a class="btn b-ghost" href="#sample">Try a sample box first</a></div>
+  </div>
+  <div class="standing">
+   <h3>How it works</h3>
+   <ol>
+    <li>Tell us your daily or weekly list in the quote form, or on WhatsApp.</li>
+    <li>We confirm trade prices, delivery days and a drop-off time before service.</li>
+    <li>Bread arrives on your days. Change, pause or add to the order by WhatsApp before 6 PM the day before.</li>
+    <li>Pay cash on delivery to start, then move to a weekly invoice. <span class="sample">Placeholder</span></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pricelist">
+ <div class="wrap split">
+  <div>
+   <span class="kicker">Downloads</span>
+   <h2>Trade price list and spec sheet</h2>
+   <p class="muted" style="margin-top:12px">One page with every product, size, weight, pack count, shelf life and storage note, plus trade prices by volume. Print it for the kitchen or forward it to your buyer.</p>
+   <div class="dl"><a class="btn b-or" href="FUDJ-trade-price-list.pdf" target="_blank" rel="noopener">Download PDF</a><a class="btn b-ghost" href="trade-price-list.html" target="_blank" rel="noopener">View in browser</a></div>
+   <p class="fine"><span class="sample">Placeholder</span> Trade prices in the sheet are draft figures until FUDJ confirms them.</p>
+  </div>
+  <div class="panel">
+   <h3 id="tradefaq">Trade FAQ</h3>
+   <div class="tfaq" id="tfaqs"></div>
+  </div>
+ </div>
+</section>
+
 <section class="band whole" id="wholesale">
  <div class="wrap split">
   <div>
@@ -350,7 +444,8 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
    <div class="r"><label>Contact name<input id="w-name" required autocomplete="name"></label><label>Phone (WhatsApp)<input id="w-phone" required type="tel" autocomplete="tel"></label></div>
    <div class="r"><label>Email (optional)<input id="w-email" type="email" autocomplete="email"></label><label>City and area<input id="w-city" required></label></div>
    <fieldset><legend>Weekly quantity per product</legend><div class="vol" id="wvol"></div></fieldset>
-   <div class="r"><label>Delivery frequency<select id="w-freq"><option>Daily</option><option>3 times a week</option><option>Twice a week</option><option>Weekly</option><option>One-off event order</option></select></label><label>Start date<input id="w-date" type="date"></label></div>
+   <div class="r"><label>Order type<select id="w-kind"><option>Standing order, daily</option><option>Standing order, weekly</option><option>One-off order</option><option>Not sure yet, send me prices</option></select></label><label>Delivery days<select id="w-freq"><option>Every day, Mon to Sat</option><option>3 days a week</option><option>2 days a week</option><option>Once a week</option><option>Single date</option></select></label></div>
+   <label>Start date<input id="w-date" type="date"></label>
    <label>Specs or notes (optional)<textarea id="w-notes" rows="2" placeholder="e.g. 4-inch sesame buns, sando loaves sliced 2 cm"></textarea></label>
    <button class="btn b-or" type="submit">Get my quote</button>
    <p class="err" id="w-err"></p>
@@ -369,7 +464,7 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
 <footer class="band" id="contact">
  <div class="wrap">
   <div><a class="logo" href="#top"><img src="logo.jpg" alt="" width="40" height="40"><span>FUDJ</span></a><p style="margin-top:12px">Bakes &amp; More. Fresh bread for homes, restaurants and cafés.</p></div>
-  <div><h3>Shop</h3><ul><li><a href="#shop">Best sellers</a></li><li><a href="#sample">Free sample box</a></li><li><a href="#wholesale">Wholesale quote</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <div><h3>Shop</h3><ul><li><a href="#shop">Best sellers</a></li><li><a href="#trade">For restaurants</a></li><li><a href="#sample">Free sample box</a></li><li><a href="FUDJ-trade-price-list.pdf">Trade price list (PDF)</a></li><li><a href="#wholesale">Wholesale quote</a></li><li><a href="#faq">FAQ</a></li></ul></div>
   <div><h3>Contact</h3><ul><li><a data-wa href="https://wa.me/923034455341" target="_blank" rel="noopener">WhatsApp +92 303 4455341</a></li><li>hello@fudjbakers.example</li><li>Instagram @fudjbakers</li></ul></div>
   <div><h3>Hours and area <span class="sample">Placeholder</span></h3><ul><li>Orders: 9 AM to 9 PM daily</li><li>Deliveries: 7 AM to 8 PM</li><li>Delivery area to be confirmed</li></ul></div>
  </div>
@@ -424,11 +519,12 @@ body.open .shade{display:block}body.open .drawer{display:flex}body.open{overflow
 const WA='923034455341';
 const WA_HELLO='Hi FUDJ, I would like to order bread.';
 const P=[
- {id:'brioche',img:'images/brioche.webp',name:'Brioche Bread',badge:'Best seller',desc:'Soft, buttery pull-apart loaf. French toast, sliders, breakfast.',packs:[['400 g loaf',650],['2 loaves',1250]],alt:'Glossy golden brioche loaf on a wooden plate'},
- {id:'buns',img:'images/buns.webp',name:'Burger Buns',badge:'Best seller',desc:'Glossy buns that toast well and hold a juicy patty.',packs:[['4 sesame',480],['4 plain',460],['6 sesame',690]],alt:'Sesame burger buns fresh from the oven'},
- {id:'sando',img:'images/sando.webp',name:'Sando Bread',desc:'Pillowy Japanese-style milk loaf with a fine, even crumb.',packs:[['Whole, 600 g',550],['Sliced, 600 g',580]],alt:'Thick slices of soft white milk bread'},
- {id:'french-bread',img:'images/french-bread.webp',name:'French Bread',desc:'Classic baguette, crackling crust and open crumb.',packs:[['1 baguette',350],['2 pack',650]],alt:'Close-up of flour-dusted baguettes'},
- {id:'tortillas',img:'images/tortillas.webp',name:'Tortillas',desc:'Thin flour tortillas that fold without cracking.',packs:[['10 × 8 in',450],['10 × 10 in',550],['10 × 12 in',650]],alt:'Two flour tortillas with light toasted spots'}
+ {id:'brioche',img:'images/brioche.webp',name:'Brioche Bread',badge:'Best seller',desc:'Soft, buttery pull-apart loaf. French toast, sliders, breakfast.',uses:['French toast','Breakfast'],packs:[['400 g loaf',650],['2 loaves',1250]],store:'Sealed at room temperature 2 days, or freeze up to a month. Toast slices straight from frozen.',alt:'Glossy golden brioche loaf on a wooden plate'},
+ {id:'buns',img:'images/buns.webp',name:'Brioche Burger Buns',badge:'Best seller',desc:'Glossy buns that toast well and hold a juicy patty. Pick by size.',uses:['Sliders','Burgers','Hot dogs'],packs:[['4 in burger, 6 sesame',690],['4 in burger, 6 plain',660],['5 in burger, 6 sesame',790],['Slider 2.5 in, 12 plain',720],['Hot dog 6 in, 6',690]],store:'Keep bagged 2 days, or freeze. Split and toast cut-side down for 30 seconds before serving.',alt:'Sesame burger buns fresh from the oven'},
+ {id:'sando',img:'images/sando.webp',name:'Sando Bread',desc:'Pillowy Japanese-style milk loaf with a fine, even crumb.',uses:['Katsu sando','Toast'],packs:[['Whole, 600 g',550],['Sliced 2 cm, 600 g',580]],store:'Sealed 2 days at room temperature. Freezes well sliced; toast from frozen.',alt:'Thick slices of soft white milk bread'},
+ {id:'french-bread',img:'images/french-bread.webp',name:'French Bread',desc:'Classic baguette, crackling crust and open crumb.',uses:['Subs','Garlic bread'],packs:[['1 baguette',350],['2 pack',650]],store:'Best on the day. Refresh in a 200°C oven for 4 minutes; freeze whole for up to 2 weeks.',alt:'Close-up of flour-dusted baguettes'},
+ {id:'tortillas',img:'images/tortillas.webp',name:'Tortillas',desc:'Thin flour tortillas that fold without cracking.',uses:['Wraps','Shawarma','Quesadillas'],packs:[['10 × 8 in',450],['10 × 10 in',550],['10 × 12 in',650]],store:'Keep chilled up to 5 days or frozen up to 2 months. Warm 15 seconds a side on a dry pan before serving.',alt:'Two flour tortillas with light toasted spots'},
+ {id:'box',img:'images/packaging.webp',name:'Weekly Bread Box',badge:'New',desc:'A box every week for the family, with 2 free brioche buns inside. Pause or change it by WhatsApp.',uses:['Weekly','Free add-on'],packs:[['Small: 1 brioche, 1 sando, 6 buns',1500],['Family: 2 brioche, 1 sando, 12 buns, 10 tortillas',2600]],store:'Delivered on the same weekday each week. Freeze what you will not eat in 2 days.',alt:'Sesame buns in a kraft bakery bag'}
 ];
 const rs=n=>'Rs '+n.toLocaleString('en-US');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -442,7 +538,7 @@ document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waHello});
 
 $('prods').innerHTML=P.map(p=>`<article class="card${p.badge?' feat':''}">
  <div class="pic"><img src="${p.img}" alt="${esc(p.alt)}" width="960" height="720" loading="lazy">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}</div>
- <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
+ <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p><div class="uses">${(p.uses||[]).map(u=>`<span>${esc(u)}</span>`).join('')}</div><details><summary>Storage and reheating</summary><p>${esc(p.store)}</p></details>
  <select id="sel-${p.id}" aria-label="${esc(p.name)} pack">${p.packs.map((k,i)=>`<option value="${i}">${esc(k[0])}</option>`).join('')}</select>
  <div class="row2"><span class="price" id="pr-${p.id}">${rs(p.packs[0][1])}</span><button class="btn b-or add" type="button" data-add="${p.id}">Add to cart</button></div></div></article>`).join('');
 P.forEach(p=>$('sel-'+p.id).addEventListener('change',e=>{$('pr-'+p.id).textContent=rs(p.packs[+e.target.value][1])}));
@@ -512,10 +608,19 @@ $('wform').addEventListener('submit',e=>{
  const miss=[['w-biz','business name'],['w-name','contact name'],['w-phone','phone'],['w-city','city and area']].filter(([i])=>!v(i)).map(x=>x[1]);
  if(!sel.length)miss.push('a weekly quantity for at least one product');
  if(!check('w-err',miss))return;
- const t=['FUDJ wholesale quote request',`Business: ${v('w-biz')} (${v('w-type')})`,`Contact: ${v('w-name')}, ${v('w-phone')}${v('w-email')?', '+v('w-email'):''}`,`Location: ${v('w-city')}`,'Weekly quantities:',...sel.map(p=>`• ${p.name}: ${v('wq-'+p.id)}`),`Frequency: ${v('w-freq')}`,v('w-date')?`Start: ${v('w-date')}`:'',v('w-notes')?`Notes: ${v('w-notes')}`:''].filter(Boolean).join('\n');
+ const t=['FUDJ wholesale quote request',`Business: ${v('w-biz')} (${v('w-type')})`,`Contact: ${v('w-name')}, ${v('w-phone')}${v('w-email')?', '+v('w-email'):''}`,`Location: ${v('w-city')}`,'Weekly quantities:',...sel.map(p=>`• ${p.name}: ${v('wq-'+p.id)}`),`Order type: ${v('w-kind')}`,`Delivery days: ${v('w-freq')}`,v('w-date')?`Start: ${v('w-date')}`:'',v('w-notes')?`Notes: ${v('w-notes')}`:''].filter(Boolean).join('\n');
  finish('w-text','w-ok','w-wa','w-copy',t);
 });
 
+const TF=[
+ ['What is the minimum trade order?','Rs 2,500 per delivery to start. Standing orders below that can be grouped into fewer delivery days. (Placeholder until FUDJ confirms.)'],
+ ['When do I need to order by?','6 PM for next-morning delivery. Standing orders only need a message when something changes.'],
+ ['Which days do you deliver, and where?','Monday to Saturday, dropped before 10 AM. Delivery areas are being finalised; tell us your area in the quote form and we will confirm. (Placeholder.)'],
+ ['How do I pay?','Cash or bank transfer on delivery for the first two weeks, then a weekly invoice for regular accounts. (Placeholder.)'],
+ ['Can I get custom sizes or a sliced loaf?','Yes. Bun diameter, weight, sesame or plain, slice thickness and tortilla size can all be set on your standing order.'],
+ ['Do you supply frozen or par-baked bread?','Not yet. Tell us in the notes if you would want it; we are gauging demand before adding a frozen range.']
+];
+$('tfaqs').innerHTML=TF.map(([q,a])=>`<details class="qa"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 const F=[
  ['Where do you deliver?','We are confirming our delivery area for launch. Enter your address at checkout and we will confirm on WhatsApp whether we can reach you.'],
  ['How fresh is the bread?','We bake against confirmed orders. Orders placed by 6 PM are baked early the next morning and delivered the same day.'],
