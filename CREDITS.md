@@ -28,3 +28,8 @@ Free to use, including commercially. Attribution is not required. License: https
 - `images/tortillas.webp` — National Cancer Institute, public domain, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:NCI_flour_tortillas.jpg
 
 `logo.jpg` is the existing FUDJ mark and was not replaced.
+
+## Sweets (added 2026-12-08)
+- `images/cheesecake.webp` — Unsplash photo s8_7AqkzCWY (https://unsplash.com/photos/s8_7AqkzCWY), cropped 960×720, Unsplash License.
+- `images/cookies.webp` — Unsplash photo Ms9xBg3Gtr8 (https://unsplash.com/photos/Ms9xBg3Gtr8), cropped 960×720, Unsplash License.
+- `images/lotus.webp` — Unsplash photo 1777401845650-318b6fd65041 (https://unsplash.com/s/photos/biscoff-cookies), cropped 960×720, Unsplash License.

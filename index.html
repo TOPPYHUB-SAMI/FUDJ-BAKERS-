@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FUDJ Bakers — soft bread, baked for tomorrow</title>
+<title>FUDJ Bakers — bread, cheesecake and cookies, baked for tomorrow</title>
 <meta name="description" content="Brioche, sando loaves, burger buns, French bread and tortillas from FUDJ Bakes &amp; More. Order by 6 PM and it is baked for tomorrow morning. Home orders and free sample boxes for restaurants.">
 <meta property="og:title" content="FUDJ Bakers — soft bread, baked for tomorrow">
-<meta property="og:description" content="Tear-apart brioche, sando loaves, burger buns, French bread and tortillas. Order by 6 PM for tomorrow morning.">
+<meta property="og:description" content="Tear-apart brioche, sando loaves, burger buns, French bread, tortillas, baked cheesecake and cookies. Order by 6 PM for tomorrow morning.">
 <meta property="og:image" content="https://fudjbakers.com/images/buns.webp">
 <meta property="og:url" content="https://fudjbakers.com/">
 <meta property="og:type" content="website">
@@ -280,6 +280,46 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker div{animation:none}.js .rv{opacity:1;transform:none;transition:none}.card,.btn,.card img{transition:none}}
 
 .hero .mosaic{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:16/11;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow2);background:var(--tint)}.hero .mosaic img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:18px;box-shadow:none;display:block}.hero .mosaic img:first-child{grid-row:1/3}@media(min-width:980px){.hero .mosaic{aspect-ratio:5/4;border-radius:var(--r) 0 0 var(--r)}}@media(max-width:720px){.hero .mosaic{gap:6px;aspect-ratio:4/3}.hero .mosaic img{border-radius:12px}}
+
+/* editorial pass */
+.band{padding-block:clamp(64px,9vw,132px)}
+.hero.band{padding-top:clamp(36px,5vw,72px);padding-bottom:0}
+.hero-ed{position:relative}
+.hero-ed h1{font-size:clamp(50px,9.4vw,138px);line-height:.92;letter-spacing:-.035em;max-width:9.6em;margin:16px 0 0}
+.hero-ed h1 em{font-style:normal;color:var(--or)}
+.hero-row{display:grid;gap:28px;margin-top:clamp(26px,3.6vw,48px);align-items:start}
+.hero-row .lead{margin:0;font-size:clamp(18px,1.55vw,23px);max-width:30em;color:var(--soft)}
+.hero-row .ctas{margin:0 0 22px}
+.hero-row .from{margin-top:0}
+.hero-strip{margin-top:clamp(36px,5.5vw,76px);padding:0 clamp(12px,2vw,28px) clamp(40px,6vw,88px)}
+.hero-strip .ph{position:relative;margin:0;order:0}
+.hero-strip .mosaic{display:grid;grid-template-columns:1.55fr 1fr 1fr;grid-template-rows:1fr;gap:clamp(8px,1.2vw,16px);aspect-ratio:auto;height:clamp(240px,40vw,560px);border-radius:0;overflow:visible;box-shadow:none;background:none}
+.hero-strip .mosaic img{border-radius:clamp(18px,2vw,28px);box-shadow:var(--shadow2);height:100%;width:100%}
+.hero-strip .mosaic img:first-child{grid-row:auto}
+.hero-strip .tag{left:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);font-size:15px;padding:12px 18px}
+.hero-strip .sticker{top:-22px;right:clamp(10px,2vw,28px);width:124px;height:124px;font-size:15px}
+@media(min-width:980px){.hero-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:72px}.hero-row>div{justify-self:end;width:100%;max-width:520px}}
+@media(max-width:720px){.hero-strip .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;height:auto}.hero-strip .mosaic img:first-child{grid-column:1/3;aspect-ratio:4/3}.hero-strip .mosaic img:not(:first-child){aspect-ratio:1}.hero-strip .sticker{width:96px;height:96px;font-size:12px;top:-14px;right:8px}.hero-strip .tag{font-size:13px;padding:9px 14px}}
+.sweets{background:var(--ink);color:#f3e6da;position:relative;overflow:hidden}
+.sweets::before{content:"";position:absolute;left:-10vw;bottom:-40%;width:60vw;height:120%;background:radial-gradient(closest-side,rgba(255,116,32,.22),transparent 70%);pointer-events:none}
+.sweets .wrap{position:relative}
+.sweets h2{color:#fff}
+.sweets .kicker{color:var(--butter)}
+.sweets .muted,.sweets .desc,.sweets .card details{color:#d9c3b2}
+.sweets .card{background:#3a2113;color:#f3e6da;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.sweets .card:hover{box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.sweets .card h3,.sweets .price,.sweets .card details summary{color:#fff}
+.sweets .uses span{background:rgba(255,255,255,.08);color:var(--butter)}
+.sweets select{background:#2b1608;color:#fff;border-color:rgba(255,255,255,.18)}
+.sweets .fine{color:#c9b1a0}
+.sweets .spr{opacity:.9}
+.grid .rv:nth-child(2){transition-delay:.08s}.grid .rv:nth-child(3){transition-delay:.16s}.grid .rv:nth-child(4){transition-delay:.06s}.grid .rv:nth-child(5){transition-delay:.14s}.grid .rv:nth-child(6){transition-delay:.22s}
+.steps .rv:nth-child(2),.bunsz .rv:nth-child(2),.terms .rv:nth-child(2){transition-delay:.1s}.steps .rv:nth-child(3),.bunsz .rv:nth-child(3),.terms .rv:nth-child(3){transition-delay:.2s}.bunsz .rv:nth-child(4),.terms .rv:nth-child(4){transition-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.js .hero-ed>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.js .hero-ed>h1{animation-delay:.08s}.js .hero-ed>.hero-row{animation-delay:.2s}
+.js .hero-strip{animation:rise 1s cubic-bezier(.2,.8,.2,1) .32s both}
+@media(prefers-reduced-motion:reduce){.js .hero-ed>*,.js .hero-strip{animation:none}}
 </style>
 </head>
 <body>
@@ -290,6 +330,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
   <a class="logo" href="#top"><img src="logo.jpg" alt="FUDJ Bakes &amp; More" width="40" height="40"><span>FUDJ</span></a>
   <nav class="nav" aria-label="Page">
    <a href="#shop">Shop</a>
+   <a href="#sweets">Sweets</a>
    <a href="#story">Our bread</a>
    <a href="#trade"><b>For restaurants</b></a>
    <a href="#faq">FAQ</a>
@@ -300,22 +341,26 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
 
 <section class="hero band" id="top">
  <svg class="spr" data-spr="14" aria-hidden="true"></svg>
- <div class="wrap hero-grid">
-  <div class="ph"><div class="mosaic"><img src="images/buns.webp" alt="Glossy sesame brioche burger buns on a tray" width="960" height="720" fetchpriority="high"><img src="images/sando.webp" alt="Sliced sando milk loaf" width="960" height="720" loading="eager"><img src="images/french-bread.webp" alt="French baguettes with a crackling crust" width="960" height="720" loading="eager"></div><span class="tag"><i></i>Baked fresh every morning</span><span class="sticker"><b>6 PM</b>order by, for tomorrow</span></div>
-  <div>
-   <span class="kicker">Bakes &amp; More</span>
-   <h1>Tear it while the butter still melts.</h1>
-   <p class="lead">Glossy brioche, pillowy sando loaves, burger buns, French bread and tortillas. In by 6 PM, out tomorrow morning.</p>
-   <div class="ctas">
-    <a class="btn b-or" href="#shop">Shop the breads</a>
-    <a class="btn b-ghost" href="#sample">Free sample for kitchens</a>
+ <div class="wrap hero-ed">
+  <span class="kicker">Bakes &amp; More · Fresh every morning</span>
+  <h1>Tear it while the <em>butter</em> still melts.</h1>
+  <div class="hero-row">
+   <p class="lead">Glossy brioche, pillowy sando loaves, burger buns, French bread and tortillas. Now with baked cheesecake and cookies. In by 6 PM, out tomorrow morning.</p>
+   <div>
+    <div class="ctas">
+     <a class="btn b-or" href="#shop">Shop the breads</a>
+     <a class="btn b-ghost" href="#sample">Free sample for kitchens</a>
+    </div>
+    <div class="from"><div><b>Rs 350</b>from, per pack</div><div><b>6 PM</b>order cutoff</div><div><b>Next day</b>delivery</div></div>
+    <p class="fine"><span class="sample">Placeholder</span> Prices are not final yet.</p>
    </div>
-   <div class="from"><div><b>Rs 350</b>from, per pack</div><div><b>6 PM</b>order cutoff</div><div><b>Next day</b>delivery</div></div>
-   <p class="fine"><span class="sample">Placeholder</span> Prices are not final yet.</p>
   </div>
  </div>
+ <div class="hero-strip">
+  <div class="ph"><div class="mosaic"><img src="images/buns.webp" alt="Glossy sesame brioche burger buns on a tray" width="960" height="720" fetchpriority="high"><img src="images/sando.webp" alt="Sliced sando milk loaf" width="960" height="720" loading="eager"><img src="images/cheesecake.webp" alt="Slice of baked cheesecake with berries" width="960" height="720" loading="eager"></div><span class="tag"><i></i>Bread by morning, sweets by afternoon</span><span class="sticker"><b>6 PM</b>order by, for tomorrow</span></div>
+ </div>
 </section>
-<div class="ticker" aria-hidden="true"><div><span>Brioche</span><span>Sando bread</span><span>Burger buns</span><span>French bread</span><span>Tortillas</span><span>Baked to order</span><span>Next-day delivery</span><span>Free sample for kitchens</span><span>Brioche</span><span>Sando bread</span><span>Burger buns</span><span>French bread</span><span>Tortillas</span><span>Baked to order</span><span>Next-day delivery</span><span>Free sample for kitchens</span></div></div>
+<div class="ticker" aria-hidden="true"><div><span>Brioche</span><span>Sando bread</span><span>Burger buns</span><span>French bread</span><span>Tortillas</span><span>Cheesecake</span><span>Triple chocolate cookies</span><span>Lotus cookies</span><span>Baked to order</span><span>Next-day delivery</span><span>Brioche</span><span>Sando bread</span><span>Burger buns</span><span>French bread</span><span>Tortillas</span><span>Cheesecake</span><span>Triple chocolate cookies</span><span>Lotus cookies</span><span>Baked to order</span><span>Next-day delivery</span></div></div>
 
 <div class="strip">
  <div class="wrap">
@@ -335,6 +380,19 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
   </div>
   <div class="grid" id="prods"></div>
   <p class="fine" style="margin-top:18px"><span class="sample">Placeholder</span> Photos, prices, pack sizes, the Rs 200 delivery fee and free delivery over Rs 3,000 are stand-ins until FUDJ confirms them.</p>
+ </div>
+</section>
+
+<section class="band sweets" id="sweets">
+ <svg class="spr" data-spr="8" aria-hidden="true"></svg>
+ <div class="wrap">
+  <div class="sechead row">
+   <span class="kicker">Bakes &amp; More</span>
+   <h2>The sweet side. Baked the same morning.</h2>
+   <p class="muted">Baked cheesecake, triple chocolate cookies and Lotus cookies. Add a box to the bread order, or send one to the office.</p>
+  </div>
+  <div class="grid" id="sweetgrid"></div>
+  <p class="fine" style="margin-top:18px"><span class="sample">Placeholder</span> Sweets photos, prices and box sizes are stand-ins until FUDJ confirms them.</p>
  </div>
 </section>
 
@@ -518,7 +576,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
 <footer class="band" id="contact">
  <div class="wrap">
   <div><a class="logo" href="#top"><img src="logo.jpg" alt="" width="40" height="40"><span>FUDJ</span></a><p style="margin-top:12px">Bakes &amp; More. Fresh bread for homes, restaurants and cafés.</p></div>
-  <div><h3>Shop</h3><ul><li><a href="#shop">Best sellers</a></li><li><a href="#trade">For restaurants</a></li><li><a href="#sample">Free sample box</a></li><li><a href="FUDJ-trade-price-list.pdf">Trade price list (PDF)</a></li><li><a href="#wholesale">Wholesale quote</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <div><h3>Shop</h3><ul><li><a href="#shop">Best sellers</a></li><li><a href="#sweets">Cheesecake and cookies</a></li><li><a href="#trade">For restaurants</a></li><li><a href="#sample">Free sample box</a></li><li><a href="FUDJ-trade-price-list.pdf">Trade price list (PDF)</a></li><li><a href="#wholesale">Wholesale quote</a></li><li><a href="#faq">FAQ</a></li></ul></div>
   <div><h3>Contact</h3><ul><li><a data-wa href="https://wa.me/923034455341" target="_blank" rel="noopener">WhatsApp +92 303 4455341</a></li><li>hello@fudjbakers.example</li><li>Instagram @fudjbakers</li></ul></div>
   <div><h3>Hours and area <span class="sample">Placeholder</span></h3><ul><li>Orders: 9 AM to 9 PM daily</li><li>Deliveries: 7 AM to 8 PM</li><li>Delivery area to be confirmed</li></ul></div>
  </div>
@@ -526,7 +584,10 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
   <details class="credits">
    <summary>Photo credits</summary>
    <ul>
-    <li>Hero: the buns, sando and baguette photos below, reused.</li>
+    <li>Hero: the buns, sando and cheesecake photos below, reused.</li>
+    <li>Cheesecake: Unsplash photo <a href="https://unsplash.com/photos/s8_7AqkzCWY">s8_7AqkzCWY</a>, <a href="https://unsplash.com/license">Unsplash License</a>.</li>
+    <li>Triple chocolate cookies: Unsplash photo <a href="https://unsplash.com/photos/Ms9xBg3Gtr8">Ms9xBg3Gtr8</a>, <a href="https://unsplash.com/license">Unsplash License</a>.</li>
+    <li>Lotus cookies: Unsplash photo <a href="https://unsplash.com/photos/photo-1777401845650-318b6fd65041">1777401845650</a>, <a href="https://unsplash.com/license">Unsplash License</a>.</li>
     <li>Brioche loaf: Unsplash photo <a href="https://images.unsplash.com/photo-1620921568790-c1cf8984624c">1620921568790-c1cf8984624c</a>, <a href="https://unsplash.com/license">Unsplash License</a>.</li>
     <li>Sando slices: Unsplash photo <a href="https://images.unsplash.com/photo-1598373182133-52452f7691ef">1598373182133-52452f7691ef</a>, cropped, <a href="https://unsplash.com/license">Unsplash License</a>.</li>
     <li>Baguettes: Unsplash photo <a href="https://images.unsplash.com/photo-1568471173242-461f0a730452">1568471173242-461f0a730452</a>, <a href="https://unsplash.com/license">Unsplash License</a>.</li>
@@ -579,6 +640,9 @@ const P=[
  {id:'sando',img:'images/sando.webp',name:'Sando Bread',desc:'Pillowy Japanese-style milk loaf with a fine, even crumb.',uses:['Katsu sando','Toast'],packs:[['Whole, 600 g',550],['Sliced 2 cm, 600 g',580]],store:'Sealed 2 days at room temperature. Freezes well sliced; toast from frozen.',alt:'Thick slices of soft white milk bread'},
  {id:'french-bread',img:'images/french-bread.webp',name:'French Bread',desc:'Classic baguette, crackling crust and open crumb.',uses:['Subs','Garlic bread'],packs:[['1 baguette',350],['2 pack',650]],store:'Best on the day. Refresh in a 200°C oven for 4 minutes; freeze whole for up to 2 weeks.',alt:'Close-up of flour-dusted baguettes'},
  {id:'tortillas',img:'images/tortillas.webp',name:'Tortillas',desc:'Thin flour tortillas that fold without cracking.',uses:['Wraps','Shawarma','Quesadillas'],packs:[['10 × 8 in',450],['10 × 10 in',550],['10 × 12 in',650]],store:'Keep chilled up to 5 days or frozen up to 2 months. Warm 15 seconds a side on a dry pan before serving.',alt:'Two flour tortillas with light toasted spots'},
+ {id:'cheesecake',cat:'sweet',img:'images/cheesecake.webp',name:'Baked Cheesecake',badge:'New',desc:'Dense, creamy New York style on a buttery biscuit base. Plain, with berry compote on the side.',uses:['Dessert','Celebrations'],packs:[['Slice',650],['Whole 8 in, 12 slices',4200]],store:'Keep chilled up to 4 days. Take it out 20 minutes before serving.',alt:'Slice of baked cheesecake with berries on a black plate'},
+ {id:'cookies',cat:'sweet',img:'images/cookies.webp',name:'Triple Chocolate Cookies',badge:'New',desc:'Dark cocoa dough with milk and white chocolate chunks. Crisp edge, soft middle.',uses:['Gift box','Office treats'],packs:[['Box of 6',900],['Box of 12',1700]],store:'Airtight tin, 5 days. Ten seconds in the microwave brings the middle back to gooey.',alt:'Chocolate chunk cookies with melted chocolate on parchment'},
+ {id:'lotus',cat:'sweet',img:'images/lotus.webp',name:'Lotus Cookies',badge:'New',desc:'Brown-butter cookie with a Lotus Biscoff centre and a biscuit pressed on top.',uses:['Gift box','With coffee'],packs:[['Box of 6',950],['Box of 12',1800]],store:'Airtight tin, 5 days. Best slightly warm.',alt:'Lotus Biscoff stuffed cookies on a cooling rack'},
  {id:'box',img:'images/packaging.webp',name:'Weekly Bread Box',badge:'New',desc:'A box every week for the family, with 2 free brioche buns inside. Pause or change it by WhatsApp.',uses:['Weekly','Free add-on'],packs:[['Small: 1 brioche, 1 sando, 6 buns',1500],['Family: 2 brioche, 1 sando, 12 buns, 10 tortillas',2600]],store:'Delivered on the same weekday each week. Freeze what you will not eat in 2 days.',alt:'Sesame buns in a kraft bakery bag'}
 ];
 const rs=n=>'Rs '+n.toLocaleString('en-US');
@@ -591,11 +655,12 @@ const save=()=>{try{localStorage.setItem('fudj-cart',JSON.stringify(cart))}catch
 const waHello='https://wa.me/'+WA+'?text='+encodeURIComponent(WA_HELLO);
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waHello});
 
-$('prods').innerHTML=P.map(p=>`<article class="card${p.badge?' feat':''}">
+const card=p=>`<article class="card${p.badge?' feat':''}">
  <div class="pic"><img src="${p.img}" alt="${esc(p.alt)}" width="960" height="720" loading="lazy">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}</div>
  <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p><div class="uses">${(p.uses||[]).map(u=>`<span>${esc(u)}</span>`).join('')}</div><details><summary>Storage and reheating</summary><p>${esc(p.store)}</p></details>
  <select id="sel-${p.id}" aria-label="${esc(p.name)} pack">${p.packs.map((k,i)=>`<option value="${i}">${esc(k[0])}</option>`).join('')}</select>
- <div class="row2"><span class="price" id="pr-${p.id}">${rs(p.packs[0][1])}</span><button class="btn b-or add" type="button" data-add="${p.id}">Add to cart</button></div></div></article>`).join('');
+ <div class="row2"><span class="price" id="pr-${p.id}">${rs(p.packs[0][1])}</span><button class="btn b-or add" type="button" data-add="${p.id}">Add to cart</button></div></div></article>`;
+$('prods').innerHTML=P.filter(p=>p.cat!=='sweet').map(card).join('');$('sweetgrid').innerHTML=P.filter(p=>p.cat==='sweet').map(card).join('');
 P.forEach(p=>$('sel-'+p.id).addEventListener('change',e=>{$('pr-'+p.id).textContent=rs(p.packs[+e.target.value][1])}));
 
 const lines=()=>Object.entries(cart).filter(([,q])=>q>0).map(([k,q])=>{const[id,i]=k.split(':');const p=P.find(x=>x.id===id);const pk=p&&p.packs[+i];return pk?{k,q,p,pack:pk[0],amt:pk[1]*q}:null}).filter(Boolean);
