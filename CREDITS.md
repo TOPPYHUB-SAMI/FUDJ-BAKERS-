@@ -4,7 +4,7 @@ FUDJ’s own product photos should replace every image here. Until then, the sit
 
 ## Generated
 
-- `images/hero.webp` — generated styling photograph of a brioche tear with melting butter. It is not a photograph of FUDJ’s bread. Replace it before launch.
+- `images/hero.webp` — no longer used on the site (kept in the folder only).
 
 ## Unsplash License
 
