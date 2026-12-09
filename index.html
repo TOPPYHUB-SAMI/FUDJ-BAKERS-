@@ -351,11 +351,41 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
 .b-wa::before{content:"";width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3.3 4.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.5 0 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4l-.5-.3-1.9-.9c-.2-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a6.8 6.8 0 0 1-3.4-3c-.2-.4.3-.4.8-1.4.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3.3 4.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.5 0 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4l-.5-.3-1.9-.9c-.2-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a6.8 6.8 0 0 1-3.4-3c-.2-.4.3-.4.8-1.4.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5z'/%3E%3C/svg%3E") center/contain no-repeat}
 .b-wa:hover{background:#1ebe5b;color:#fff;box-shadow:0 14px 30px rgba(37,211,102,.4)}
 .sticky.b-wa{background:#25D366}
+
+/* 2026-12-09 review fixes */
+@media(max-width:719px){
+ header .wrap{flex-wrap:wrap;min-height:0;padding-top:10px;padding-bottom:0;row-gap:4px}
+ header .logo img{width:34px;height:34px}
+ .nav{display:flex;order:3;width:100%;gap:6px;overflow-x:auto;scrollbar-width:none;font-size:14px;padding:2px 0 10px;margin-inline:-4px}
+ .nav::-webkit-scrollbar{display:none}
+ .nav a{flex:none;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+ .nav a::after{display:none}
+ .nav a[href="#trade"]{background:var(--ink);border-color:var(--ink)}.nav a[href="#trade"] b{color:#fff}
+ header .cartbtn{margin-inline-start:auto;min-height:44px}
+ .bar a+a,.bar .dot{display:none}
+ #prods,.sweets .grid{grid-template-columns:1fr 1fr;gap:10px}
+ #prods .card .body,.sweets .card .body{padding:12px 12px 14px;gap:8px}
+ #prods .card h3,.sweets .card h3{font-size:17px;line-height:1.15}
+ #prods .card .desc,.sweets .card .desc{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #prods .card .uses,.sweets .card .uses,#prods .card details,.sweets .card details{display:none}
+ #prods .card select,.sweets .card select{min-height:40px;font-size:13px;padding:0 8px;border-radius:12px}
+ #prods .row2,.sweets .row2{flex-direction:column;align-items:stretch;gap:8px}
+ #prods .price,.sweets .price{font-size:20px}
+ #prods .add,.sweets .add{min-height:42px;padding:0 10px;font-size:14px;width:100%}
+ .badge{top:8px;left:8px;padding:4px 9px;font-size:11px}
+ .card:hover{transform:none}
+}
+@media(min-width:980px){.hero-ed h1{font-size:clamp(50px,7.6vw,118px)}.hero.band{padding-top:clamp(28px,3.4vw,52px)}.hero-strip{margin-top:clamp(28px,3.4vw,48px)}}
+.wa-line{margin-top:14px;font-size:14.5px;font-weight:700;color:var(--soft)}
+.wa-line a{color:#128c4b;text-decoration:underline;text-underline-offset:3px}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.cc.bump{animation:bump .45s ease}
+.add.done{background:#25D366;border-color:#25D366}
 </style>
 </head>
 <body>
 <a class="skip" href="#shop">Skip to the breads</a>
-<div class="bar"><a href="#shop">Order by 6 PM for tomorrow morning</a> · <a href="#sample">Free sample for kitchens</a></div>
+<div class="bar"><a href="#shop">Order by 6 PM for tomorrow morning</a><span class="dot"> · </span><a href="#sample">Free sample for kitchens</a></div>
 <header>
  <div class="wrap">
   <a class="logo" href="#top"><img src="logo.jpg" alt="FUDJ Bakes &amp; More" width="40" height="40"><span>FUDJ</span></a>
@@ -383,7 +413,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
      <a class="btn b-ghost" href="#sample">Free sample for kitchens</a>
     </div>
     <div class="from"><div><b>Rs 300</b>from, per loaf</div><div><b>6 PM</b>order cutoff</div><div><b>Next day</b>delivery</div></div>
-    <p class="fine">Cash or bank transfer on delivery.</p>
+    <p class="wa-line">Rather message? <a data-wa href="https://wa.me/923034455341" target="_blank" rel="noopener">Order on WhatsApp, 0303 445 5341</a>. Pay cash or transfer on delivery.</p>
    </div>
   </div>
  </div>
@@ -410,7 +440,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
    <p class="muted">Start with the brioche or the buns, or add a pack of each. Choose a pack size, add to cart, and check out on WhatsApp.</p>
   </div>
   <div class="grid" id="prods"></div>
-  <p class="fine" style="margin-top:18px">Home prices. Restaurants and cafés get trade prices, see <a href="#trade">For restaurants</a>. <span class="sample">Placeholder</span> Photos, the bread box price, the Rs 200 delivery fee and free delivery over Rs 3,000 are stand-ins until FUDJ confirms them.</p>
+  <p class="fine" style="margin-top:18px">Home prices. Restaurants and cafés get trade prices, see <a href="#trade">For restaurants</a>. Delivery fee for your area is confirmed on WhatsApp with your order.</p>
  </div>
 </section>
 
@@ -423,7 +453,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
    <p class="muted">Basque cloud cheesecake, three milk cake, triple chocolate cookies and Lotus cookies. Add a box to the bread order, or send one to the office.</p>
   </div>
   <div class="grid" id="sweetgrid"></div>
-  <p class="fine" style="margin-top:18px">Home prices. Trade prices for restaurants are in the <a href="#pricelist">trade sheet</a>. <span class="sample">Placeholder</span> Sweets photos are stand-ins.</p>
+  <p class="fine" style="margin-top:18px">Home prices. Trade prices for restaurants are in the <a href="#pricelist">trade sheet</a>.</p>
  </div>
 </section>
 
@@ -461,25 +491,11 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
      <li><b>Door</b><div><span>Pay on arrival</span><p>Cash or bank transfer when you have the bread in hand. No prepayment.</p></div></li>
     </ol>
     <div class="dfacts">
-     <div><b>Rs 200</b><span>delivery, free over Rs 3,000</span><span class="sample">Placeholder</span></div>
-     <div><b>Mon to Sat</b><span>trade drops before 10 AM, homes daily</span><span class="sample">Placeholder</span></div>
+     <div><b>By area</b><span>Delivery fee confirmed on WhatsApp before we bake. No surprises at the door.</span></div>
+     <div><b>Mornings</b><span>Restaurants before service, homes through the morning.</span></div>
      <div><b>Your area?</b><span>Send your location and we confirm the slot.</span><a class="btn b-wa" data-wa href="https://wa.me/923034455341" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
     </div>
    </div>
-  </div>
-  <div class="quotes">
-   <blockquote>
-    <p>“The brioche did not survive until breakfast. We tore it at the table.”</p>
-    <footer><span class="sample">Placeholder</span> Example line for a home order. Replace with a real review.</footer>
-   </blockquote>
-   <blockquote>
-    <p>“Same bun, every morning. The burgers finally plate the same.”</p>
-    <footer><span class="sample">Placeholder</span> Example line for a restaurant. Replace with a real review.</footer>
-   </blockquote>
-   <blockquote>
-    <p>“The sando loaf is the toast people actually mention.”</p>
-    <footer><span class="sample">Placeholder</span> Example line for a café. Replace with a real review.</footer>
-   </blockquote>
   </div>
  </div>
 </section>
@@ -493,10 +509,10 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
    <div class="subnav" style="margin-top:20px"><a href="#sample">Free sample box</a><a href="#buns">Bun sizes</a><a href="#standing">Standing orders</a><a href="#pricelist">Price list &amp; spec sheet</a><a href="#tradefaq">Trade FAQ</a><a href="#wholesale">Get a quote</a></div>
   </div>
   <div class="terms">
-   <div><b>Rs 2,500</b><span>minimum trade order</span><br><span class="sample">Placeholder</span></div>
+   <div><b>Free</b><span>sample box for your kitchen, no commitment</span></div>
    <div><b>6 PM</b><span>cut-off for next-morning delivery</span></div>
-   <div><b>Mon to Sat</b><span>delivery days, before 10 AM</span><br><span class="sample">Placeholder</span></div>
-   <div><b>Cash or weekly invoice</b><span>pay on delivery, or move to weekly invoicing after 2 weeks</span><br><span class="sample">Placeholder</span></div>
+   <div><b>Trade prices</b><span>below home prices, in the PDF price list</span></div>
+   <div><b>One message</b><span>to change, pause or add to a standing order</span></div>
   </div>
  </div>
 </section>
@@ -522,7 +538,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
     <button class="btn b-or" type="submit">Request my free sample box</button>
     <p class="err" id="s-err"></p>
     <div class="ok" id="s-ok"><b>Your request is ready to send.</b><pre id="s-text"></pre><div class="ctas"><a class="btn b-wa" id="s-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn b-ghost" type="button" id="s-copy">Copy</button></div></div>
-    <p class="fine">One box per business. Delivery area still to be confirmed. <span class="sample">Placeholder</span></p>
+    <p class="fine">One box per business. We confirm your area and drop day on WhatsApp.</p>
    </form>
   </div>
  </div>
@@ -537,7 +553,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
    <div><b>Burger, 5 in</b><small>About 85 g. Double patties, loaded burgers, big stack menus.</small><em>Packs of 6 or 12</em></div>
    <div><b>Hot dog, 6 in</b><small>About 70 g, side-split. Hot dogs, lobster rolls, sausage subs.</small><em>Packs of 6 or 12</em></div>
   </div>
-  <p class="fine" style="margin-top:14px"><span class="sample">Placeholder</span> Weights and pack counts are proposed specs for FUDJ to confirm. Custom diameters and toppings on request.</p>
+  <p class="fine" style="margin-top:14px">Weights are a guide and confirmed with your quote. Custom diameters and toppings on request.</p>
  </div>
 </section>
 
@@ -555,7 +571,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
     <li>Tell us your daily or weekly list in the quote form, or on WhatsApp.</li>
     <li>We confirm trade prices, delivery days and a drop-off time before service.</li>
     <li>Bread arrives on your days. Change, pause or add to the order by WhatsApp before 6 PM the day before.</li>
-    <li>Pay cash on delivery to start, then move to a weekly invoice. <span class="sample">Placeholder</span></li>
+    <li>Pay cash or transfer on delivery. Regular accounts can ask about invoicing.</li>
    </ol>
   </div>
  </div>
@@ -568,7 +584,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
    <h2>Trade price list and spec sheet</h2>
    <p class="muted" style="margin-top:12px">One page with every product, size, weight, pack count, shelf life and storage note, plus trade prices by volume. Print it for the kitchen or forward it to your buyer.</p>
    <div class="dl"><a class="btn b-or" href="FUDJ-trade-price-list.pdf" target="_blank" rel="noopener">Download PDF</a><a class="btn b-ghost" href="trade-price-list.html" target="_blank" rel="noopener">View in browser</a></div>
-   <p class="fine">Trade prices are FUDJ's confirmed figures, about 17% below the home prices on this page. <span class="sample">Placeholder</span> Minimum order, delivery days and payment terms are still to be confirmed.</p>
+   <p class="fine">Trade prices are about 17% below the home prices on this page. Minimum order and delivery days are set with your quote.</p>
   </div>
   <div class="panel">
    <h3 id="tradefaq">Trade FAQ</h3>
@@ -586,7 +602,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
    <div class="perks">
     <div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="var(--tint)"/><path d="M18 9v9l6 4" stroke="var(--or)" stroke-width="3" stroke-linecap="round" fill="none"/></svg><p><b>Early drop before service</b><span class="muted">Daily or on set days, before your doors open.</span></p></div>
     <div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="var(--tint)"/><path d="M10 19l6 6 10-12" stroke="var(--or)" stroke-width="3" stroke-linecap="round" fill="none"/></svg><p><b>Same size, every batch</b><span class="muted">Weighed dough and set bun sizes for consistent plating.</span></p></div>
-    <div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="var(--tint)"/><path d="M11 13h14M11 18h14M11 23h9" stroke="var(--or)" stroke-width="3" stroke-linecap="round"/></svg><p><b>Volume pricing and invoicing</b><span class="muted">Tiered trade prices, monthly invoices for regular accounts.</span></p></div>
+    <div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="var(--tint)"/><path d="M11 13h14M11 18h14M11 23h9" stroke="var(--or)" stroke-width="3" stroke-linecap="round"/></svg><p><b>Volume pricing and invoicing</b><span class="muted">Trade prices in the PDF list. Regular accounts can ask about invoicing.</span></p></div>
     <div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="var(--tint)"/><path d="M12 24l12-12M12 12h5M19 24h5" stroke="var(--or)" stroke-width="3" stroke-linecap="round"/></svg><p><b>Custom specs</b><span class="muted">Bun diameter, sesame or plain, pre-sliced loaves, tortilla sizes.</span></p></div>
    </div>
   </div>
@@ -617,8 +633,8 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
  <div class="wrap">
   <div><a class="logo" href="#top"><img src="logo.jpg" alt="" width="40" height="40"><span>FUDJ</span></a><p style="margin-top:12px">Bakes &amp; More. Fresh bread for homes, restaurants and cafés.</p></div>
   <div><h3>Shop</h3><ul><li><a href="#shop">Best sellers</a></li><li><a href="#sweets">Cheesecake and cookies</a></li><li><a href="#trade">For restaurants</a></li><li><a href="#sample">Free sample box</a></li><li><a href="FUDJ-trade-price-list.pdf">Trade price list (PDF)</a></li><li><a href="#wholesale">Wholesale quote</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-  <div><h3>Contact</h3><ul><li><a data-wa href="https://wa.me/923034455341" target="_blank" rel="noopener">WhatsApp +92 303 4455341</a></li><li>hello@fudjbakers.example</li><li>Instagram @fudjbakers</li></ul></div>
-  <div><h3>Hours and area <span class="sample">Placeholder</span></h3><ul><li>Orders: 9 AM to 9 PM daily</li><li>Deliveries: 7 AM to 8 PM</li><li>Delivery area to be confirmed</li></ul></div>
+  <div><h3>Contact</h3><ul><li><a data-wa href="https://wa.me/923034455341" target="_blank" rel="noopener">WhatsApp +92 303 4455341</a></li><li>Instagram @fudjbakers</li></ul></div>
+  <div><h3>Ordering</h3><ul><li>Order by 6 PM for next morning</li><li>Pay cash or transfer on delivery</li><li><a href="#sample">Restaurants: free sample box</a></li></ul></div>
  </div>
  <div class="wrap foot2">
   <details class="credits">
@@ -644,7 +660,7 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
    </ul>
   </details>
   <p class="wordmark" aria-hidden="true">FUDJ</p>
-  <p class="legal">© 2026 FUDJ Bakes &amp; More. Items marked Placeholder are not live: email, hours, delivery area, prices, pack sizes, delivery fee, free-delivery threshold, photos and the three review lines.</p>
+  <p class="legal">© 2026 FUDJ Bakes &amp; More. Product photos are for illustration.</p>
  </div>
 </footer>
 
@@ -668,8 +684,8 @@ body.open .shade{display:block}body.open .drawer{display:flex;animation:slide .3
  </div>
  <div class="df">
   <div class="tl"><span>Subtotal</span><span id="sub">Rs 0</span></div>
-  <div class="tl"><span>Delivery <span class="muted">(free over Rs 3,000)</span></span><span id="del">Rs 0</span></div>
-  <div class="tl big"><span>Total</span><span id="tot">Rs 0</span></div>
+  <div class="tl"><span>Delivery</span><span id="del">Rs 0</span></div>
+  <div class="tl big"><span>Bread total</span><span id="tot">Rs 0</span></div>
   <button class="btn b-wa" id="checkout" type="button">Checkout on WhatsApp</button>
  </div>
 </aside>
@@ -692,7 +708,7 @@ const P=[
  {id:'milkcake',cat:'sweet',img:'images/milkcake.webp',name:'Three Milk Cake',badge:'New',desc:'Light sponge soaked in three milks, finished with whipped cream. 2 lb, serves 8 to 10.',uses:['Dessert','Celebrations'],packs:[['Whole, 2 lb',4200]],store:'Keep chilled and eat within 3 days. Serve cold, straight from the fridge.',alt:'Slices of milk-soaked sponge cake with cream on a tray'},
  {id:'cookies',cat:'sweet',img:'images/cookies.webp',name:'Triple Chocolate Cookies',badge:'New',desc:'Dark cocoa dough with milk and white chocolate chunks. Crisp edge, soft middle. Rs 360 each.',uses:['Gift box','Office treats'],packs:[['Single',360],['Box of 6',2160],['Box of 12',4320]],store:'Airtight tin, 5 days. Ten seconds in the microwave brings the middle back to gooey.',alt:'Chocolate chunk cookies with melted chocolate on parchment'},
  {id:'lotus',cat:'sweet',img:'images/lotus.webp',name:'Lotus Cookies',badge:'New',desc:'Brown-butter cookie with a Lotus Biscoff centre and a biscuit pressed on top. Rs 325 each.',uses:['Gift box','With coffee'],packs:[['Single',325],['Box of 6',1950],['Box of 12',3900]],store:'Airtight tin, 5 days. Best slightly warm.',alt:'Lotus Biscoff stuffed cookies on a cooling rack'},
- {id:'box',wide:true,img:'images/packaging.webp',name:'Weekly Bread Box',badge:'New',desc:'A box every week for the family, with 2 free brioche buns inside. Pause or change it by WhatsApp.',uses:['Weekly','Free add-on'],packs:[['Small: 1 brioche, 1 sando, 6 buns',1500],['Family: 2 brioche, 1 sando, 12 buns, 10 tortillas',2600]],ph:true,store:'Delivered on the same weekday each week. Freeze what you will not eat in 2 days.',alt:'Sesame buns in a kraft bakery bag'}
+ {id:'box',hidden:true,wide:true,img:'images/packaging.webp',name:'Weekly Bread Box',badge:'New',desc:'A box every week for the family, with 2 free brioche buns inside. Pause or change it by WhatsApp.',uses:['Weekly','Free add-on'],packs:[['Small: 1 brioche, 1 sando, 6 buns',1500],['Family: 2 brioche, 1 sando, 12 buns, 10 tortillas',2600]],ph:true,store:'Delivered on the same weekday each week. Freeze what you will not eat in 2 days.',alt:'Sesame buns in a kraft bakery bag'}
 ];
 const rs=n=>'Rs '+n.toLocaleString('en-US');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -709,14 +725,14 @@ const card=p=>`<article class="card${p.badge?' feat':''}${p.wide?' wide':''}">
  <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p><div class="uses">${(p.uses||[]).map(u=>`<span>${esc(u)}</span>`).join('')}</div><details><summary>Storage and reheating</summary><p>${esc(p.store)}</p></details>
  <select id="sel-${p.id}" aria-label="${esc(p.name)} pack">${p.packs.map((k,i)=>`<option value="${i}">${esc(k[0])}</option>`).join('')}</select>
  <div class="row2"><span class="price" id="pr-${p.id}">${rs(p.packs[0][1])}${p.ph?' <span class="sample">Placeholder</span>':''}</span><button class="btn b-or add" type="button" data-add="${p.id}">Add to cart</button></div></div></article>`;
-$('prods').innerHTML=P.filter(p=>p.cat!=='sweet').map(card).join('');$('sweetgrid').innerHTML=P.filter(p=>p.cat==='sweet').map(card).join('');
-P.forEach(p=>$('sel-'+p.id).addEventListener('change',e=>{$('pr-'+p.id).innerHTML=rs(p.packs[+e.target.value][1])+(p.ph?' <span class="sample">Placeholder</span>':'')}));
+$('prods').innerHTML=P.filter(p=>p.cat!=='sweet'&&!p.hidden).map(card).join('');$('sweetgrid').innerHTML=P.filter(p=>p.cat==='sweet').map(card).join('');
+P.filter(p=>!p.hidden).forEach(p=>$('sel-'+p.id).addEventListener('change',e=>{$('pr-'+p.id).innerHTML=rs(p.packs[+e.target.value][1])+(p.ph?' <span class="sample">Placeholder</span>':'')}));
 
 const lines=()=>Object.entries(cart).filter(([,q])=>q>0).map(([k,q])=>{const[id,i]=k.split(':');const p=P.find(x=>x.id===id);const pk=p&&p.packs[+i];return pk?{k,q,p,pack:pk[0],amt:pk[1]*q}:null}).filter(Boolean);
 function render(){
- const L=lines();const sub=L.reduce((a,l)=>a+l.amt,0);const del=sub===0?0:(sub>=3000?0:200);const n=L.reduce((a,l)=>a+l.q,0);
+ const L=lines();const sub=L.reduce((a,l)=>a+l.amt,0);const del=0;const n=L.reduce((a,l)=>a+l.q,0);
  $('cart').innerHTML=L.length?L.map(l=>`<li><img src="${l.p.img}" alt=""><div><b>${esc(l.p.name)}</b><div class="muted" style="font-size:13.5px">${esc(l.pack)}</div><div class="q"><button type="button" data-d="${l.k}" aria-label="Remove one ${esc(l.p.name)}">−</button><b>${l.q}</b><button type="button" data-i="${l.k}" aria-label="Add one ${esc(l.p.name)}">+</button></div></div><div class="amt">${rs(l.amt)}</div></li>`).join(''):'<li class="muted" style="display:block">Your cart is empty. Add a bread from the shop.</li>';
- $('sub').textContent=rs(sub);$('del').textContent=sub===0?'Rs 0':(del?rs(del):'Free');$('tot').textContent=rs(sub+del);
+ $('sub').textContent=rs(sub);$('del').textContent='Confirmed on WhatsApp';$('tot').textContent=rs(sub+del);
  document.querySelectorAll('.cc').forEach(e=>e.textContent=n);
  $('checkout').disabled=!L.length;$('checkout').style.opacity=L.length?1:.55;
  const st=$('sticky');
@@ -738,7 +754,7 @@ $('sticky').addEventListener('click',e=>{if(lines().length){e.preventDefault();o
 $('checkout').onclick=()=>{$('rform').classList.add('show');$('r-name').focus()};
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.add){const id=b.dataset.add;const k=id+':'+$('sel-'+id).value;cart[k]=(cart[k]||0)+1;render();b.textContent='Added';setTimeout(()=>{b.textContent='Add to cart'},900);openCart()}
+ if(b.dataset.add){const id=b.dataset.add;const k=id+':'+$('sel-'+id).value;cart[k]=(cart[k]||0)+1;render();b.textContent='Added ✓';b.classList.add('done');document.querySelectorAll('.cc').forEach(c=>{c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')});setTimeout(()=>{b.textContent='Add to cart';b.classList.remove('done')},1400);if(innerWidth>=720)openCart()}
  if(b.dataset.i){cart[b.dataset.i]++;render()}
  if(b.dataset.d){cart[b.dataset.d]--;if(cart[b.dataset.d]<=0)delete cart[b.dataset.d];render()}
 });
@@ -755,14 +771,14 @@ $('rform').addEventListener('submit',e=>{
  const miss=[['r-name','your name'],['r-phone','a phone number'],['r-addr','an address']].filter(([i])=>!v(i)).map(x=>x[1]);
  if(!L.length)miss.unshift('at least one bread');
  if(!check('r-err',miss))return;
- const t=['New FUDJ home order',...L.map(l=>`• ${l.q} x ${l.p.name} (${l.pack}) = ${rs(l.amt)}`),`Subtotal: ${rs(sub)}`,`Delivery: ${del?rs(del):'Free'}`,`Total: ${rs(sub+del)}`,`Name: ${v('r-name')}`,`Phone: ${v('r-phone')}`,`Address: ${v('r-addr')}`,`Delivery: ${v('r-date')}, ${v('r-slot')}`,v('r-notes')?`Notes: ${v('r-notes')}`:''].filter(Boolean).join('\n');
+ const t=['New FUDJ home order',...L.map(l=>`• ${l.q} x ${l.p.name} (${l.pack}) = ${rs(l.amt)}`),`Subtotal: ${rs(sub)}`,`Delivery fee: please confirm for my area`,`Name: ${v('r-name')}`,`Phone: ${v('r-phone')}`,`Address: ${v('r-addr')}`,`Delivery: ${v('r-date')}, ${v('r-slot')}`,v('r-notes')?`Notes: ${v('r-notes')}`:''].filter(Boolean).join('\n');
  finish('r-text','r-ok','r-wa','r-copy',t);
 });
 
-$('schecks').innerHTML=P.map(p=>`<label><input type="checkbox" id="sc-${p.id}" checked>${esc(p.name)}</label>`).join('');
+$('schecks').innerHTML=P.filter(p=>!p.hidden).map(p=>`<label><input type="checkbox" id="sc-${p.id}">${esc(p.name)}</label>`).join('');
 $('sform').addEventListener('submit',e=>{
  e.preventDefault();
- const sel=P.filter(p=>$('sc-'+p.id).checked).map(p=>p.name);
+ const sel=P.filter(p=>!p.hidden&&$('sc-'+p.id).checked).map(p=>p.name);
  const miss=[['s-biz','business name'],['s-name','your name'],['s-phone','phone'],['s-city','city and area']].filter(([i])=>!v(i)).map(x=>x[1]);
  if(!sel.length)miss.push('at least one bread');
  if(!check('s-err',miss))return;
@@ -770,10 +786,10 @@ $('sform').addEventListener('submit',e=>{
  finish('s-text','s-ok','s-wa','s-copy',t);
 });
 
-$('wvol').innerHTML=P.map(p=>`<label><span>${esc(p.name)}</span><input type="number" id="wq-${p.id}" min="0" step="10" placeholder="units / week" aria-label="${esc(p.name)} units per week"></label>`).join('');
+$('wvol').innerHTML=P.filter(p=>!p.hidden).map(p=>`<label><span>${esc(p.name)}</span><input type="number" id="wq-${p.id}" min="0" step="10" placeholder="/ week" aria-label="${esc(p.name)} units per week"></label>`).join('');
 $('wform').addEventListener('submit',e=>{
  e.preventDefault();
- const sel=P.filter(p=>+v('wq-'+p.id)>0);
+ const sel=P.filter(p=>!p.hidden&&+v('wq-'+p.id)>0);
  const miss=[['w-biz','business name'],['w-name','contact name'],['w-phone','phone'],['w-city','city and area']].filter(([i])=>!v(i)).map(x=>x[1]);
  if(!sel.length)miss.push('a weekly quantity for at least one product');
  if(!check('w-err',miss))return;
@@ -782,10 +798,10 @@ $('wform').addEventListener('submit',e=>{
 });
 
 const TF=[
- ['What is the minimum trade order?','Rs 2,500 per delivery to start. Standing orders below that can be grouped into fewer delivery days. (Placeholder until FUDJ confirms.)'],
+ ['What is the minimum trade order?','It depends on your area and how often we deliver. Send the quote form and we reply with a minimum and schedule within one working day.'],
  ['When do I need to order by?','6 PM for next-morning delivery. Standing orders only need a message when something changes.'],
- ['Which days do you deliver, and where?','Monday to Saturday, dropped before 10 AM. Delivery areas are being finalised; tell us your area in the quote form and we will confirm. (Placeholder.)'],
- ['How do I pay?','Cash or bank transfer on delivery for the first two weeks, then a weekly invoice for regular accounts. (Placeholder.)'],
+ ['Which days do you deliver, and where?','Morning drops before service. Tell us your area in the quote form and we confirm your days and drop-off time.'],
+ ['How do I pay?','Cash or bank transfer on delivery. Regular accounts can ask about invoicing.'],
  ['Can I get custom sizes or a sliced loaf?','Yes. Bun diameter, weight, sesame or plain, slice thickness and tortilla size can all be set on your standing order.'],
  ['Do you supply frozen or par-baked bread?','Not yet. Tell us in the notes if you would want it; we are gauging demand before adding a frozen range.']
 ];
@@ -793,7 +809,7 @@ $('tfaqs').innerHTML=TF.map(([q,a])=>`<details class="qa"><summary>${esc(q)}</su
 const F=[
  ['Where do you deliver?','We are confirming our delivery area for launch. Enter your address at checkout and we will confirm on WhatsApp whether we can reach you.'],
  ['How fresh is the bread?','We bake against confirmed orders. Orders placed by 6 PM are baked early the next morning and delivered the same day.'],
- ['How do I pay?','Cash on delivery or bank transfer for home orders. Wholesale accounts can move to monthly invoicing after the first few deliveries.'],
+ ['How do I pay?','Cash on delivery or bank transfer for home orders. Regular wholesale accounts can ask about invoicing.'],
  ['How does the free sample box work?','Fill in the short form, we confirm on WhatsApp and deliver one box to your kitchen within a few days. One box per business.'],
  ['Is there a minimum wholesale order?','Minimums depend on your area and delivery frequency. Fill in the quote form and we will suggest the most economical schedule.'],
  ['Can you make custom bun sizes or sliced loaves?','Yes. Tell us the diameter, weight, topping or slice thickness in the quote form.'],
