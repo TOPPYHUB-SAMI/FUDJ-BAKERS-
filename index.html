@@ -656,6 +656,43 @@ body{background:radial-gradient(1100px 420px at 8% -8%,#ffe8d6 0%,transparent 58
 .gtiles a{flex-basis:168px}
 .feature img{object-position:center 62%}
 .ph{border-radius:24px;box-shadow:0 16px 34px -26px #4a251288}
+
+/* 2026-12-19 gifting features */
+.chips2{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}
+.chips2::-webkit-scrollbar{display:none}
+.chips2 a{flex:none;text-decoration:none;background:var(--card);color:var(--ink);border-radius:18px;padding:12px 18px;font-weight:600;font-size:14.5px;box-shadow:0 1px 2px #4a25120d,0 10px 24px -20px #4a251266;display:flex;flex-direction:column;gap:2px;min-width:132px;transition:transform .15s}
+.chips2 a:hover{transform:translateY(-2px)}
+.chips2 a small{font-weight:400;color:var(--mute);font-size:12.5px}
+.chips2 a b{font:700 18px var(--disp);color:var(--or-d)}
+.chips2.who a{flex-direction:row;align-items:center;gap:10px;min-width:0;border-radius:999px;padding:8px 18px 8px 8px}
+.chips2.who i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--blush)}
+.chips2.who i svg{width:20px;height:20px;color:var(--cocoa)}
+.chips2.who a:nth-child(5n+1) i{background:#ffe1e5}.chips2.who a:nth-child(5n+2) i{background:#e3f6fb}.chips2.who a:nth-child(5n+3) i{background:#eef9d9}.chips2.who a:nth-child(5n+4) i{background:#ffe8dc}.chips2.who a:nth-child(5n+5) i{background:#ece8fb}
+.combos{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.combo{background:var(--card);border-radius:22px;padding:14px;box-shadow:0 1px 2px #4a25120d,0 14px 30px -22px #4a251266;display:flex;flex-direction:column;gap:10px}
+.combo .ths{display:flex;gap:6px}
+.combo .ths>*{flex:1;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--blush);min-width:0}
+.combo .ths img{width:100%;height:100%;object-fit:cover;display:block}
+.combo h3{font:700 18px var(--disp);margin:0}
+.combo ul{margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--mute);display:grid;gap:2px}
+.combo .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.combo .ft b{font:700 19px var(--disp)}
+.combo .ft button{min-height:42px;padding:8px 16px}
+@media(max-width:560px){.combos{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding:0 12px 8px}.combos::-webkit-scrollbar{display:none}.combo{flex:0 0 78%}}
+.pc{position:relative}
+.pc .fav{position:absolute;top:8px;right:8px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;background:#ffffffeb!important;color:var(--cocoa)!important;display:grid;place-items:center;box-shadow:0 2px 8px #0002;z-index:2}
+.pc .fav svg{width:18px;height:18px}
+.pc .fav.on{color:#e0245e!important}.pc .fav.on svg{fill:currentColor}
+.favb{position:relative;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:transparent!important;color:var(--cocoa)!important;display:grid;place-items:center;flex:none;text-decoration:none}
+.favb svg{width:22px;height:22px}
+.favb i{position:absolute;top:2px;right:0;background:#e0245e;color:#fff;font:700 10.5px/16px system-ui;min-width:16px;height:16px;border-radius:8px;text-align:center;font-style:normal;padding:0 4px}
+.favb i:empty{display:none}
+.strip .cd b{color:#ffd166}
+.wafab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:34;width:54px;height:54px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px #0006;transition:transform .15s}
+.wafab:hover{transform:scale(1.06)}
+.wafab svg{width:28px;height:28px;fill:#fff}
+body.hasbar .wafab{bottom:calc(84px + env(safe-area-inset-bottom))}
+.abroad{background:#e3f6fb}.abroad .ic{color:#1982c4}
 </style>
 </head>
 <body>
@@ -666,10 +703,11 @@ body{background:radial-gradient(1100px 420px at 8% -8%,#ffe8d6 0%,transparent 58
   <nav class="main" id="nav"><a href="#shop">Shop all</a><a href="#shop-cakes">Cakes</a><a href="#gifts">Gifts</a><a href="#occasions">Occasions</a><a href="#buy">Buy it for me</a><a href="#planner">Birthday planner</a><a href="#track">Track order</a></nav>
   <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search products"></label>
   <span class="sp"></span>
+  <a class="favb" href="#saved" aria-label="Saved gifts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z"/></svg><i id="favCount"></i></a>
   <button class="cartb" id="cartBtn" aria-label="Open cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0"/></svg><span>Cart</span> <i id="cartCount">0</i></button>
   <button class="menub" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  </div>
- <div class="mnav" id="mnav"><a href="#shop">Shop all</a><a href="#gifts">Gifts: balloons, cards, photo mugs, baskets</a><a href="#occasions">Shop by occasion</a><a href="#planner">Birthday planner</a><a href="#studio">Card Studio: design your own card</a><a href="#buy">Buy it for me: anything from any shop</a><a href="#breads">Morning bread</a><a href="#corporate">Corporate gifting</a><a href="#restaurants">For restaurants</a><a href="#track">Track order</a><a href="#faq">Help and FAQ</a><a href="#" id="areaLink">Delivery area: <span id="areaName2"></span></a></div>
+ <div class="mnav" id="mnav"><a href="#shop">Shop all</a><a href="#gifts">Gifts: balloons, cards, photo mugs, baskets</a><a href="#occasions">Shop by occasion</a><a href="#saved">Saved gifts</a><a href="#planner">Birthday planner</a><a href="#studio">Card Studio: design your own card</a><a href="#buy">Buy it for me: anything from any shop</a><a href="#breads">Morning bread</a><a href="#corporate">Corporate gifting</a><a href="#restaurants">For restaurants</a><a href="#track">Track order</a><a href="#faq">Help and FAQ</a><a href="#" id="areaLink">Delivery area: <span id="areaName2"></span></a></div>
 </header>
 
 <main>
@@ -699,6 +737,13 @@ body{background:radial-gradient(1100px 420px at 8% -8%,#ffe8d6 0%,transparent 58
  <section><div class="wrap">
   <div class="shead"><h2>Shop by occasion</h2></div>
   <div class="occ" id="occRow"></div>
+  <div class="shead"><h2>Who is it for?</h2></div>
+  <div class="chips2 who" id="recRow"></div>
+  <div class="shead"><h2>Shop by budget</h2></div>
+  <div class="chips2" id="budRow"></div>
+  <div class="shead"><div><h2>Ready-made surprises</h2><p class="muted small" style="margin:4px 0 0">Cake, balloons and treats together in one tap. Same prices as buying each one.</p></div></div>
+  <div class="combos" id="comboRow"></div>
+  <div class="planb abroad"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg></div><div><b>Sending from abroad?</b>Order from anywhere and we deliver to your family in Lahore. Pay by card or bank transfer and follow the order from your phone.</div><a class="btn dark" href="#faq">How it works</a></div>
  </div></section>
  <section style="padding-top:0"><div class="wrap">
   <div class="feature">
@@ -796,6 +841,7 @@ body{background:radial-gradient(1100px 420px at 8% -8%,#ffe8d6 0%,transparent 58
 <!-- TRACK -->
 <div class="view" id="v-track"><section><div class="wrap" style="max-width:640px" id="trk"></div></section></div>
 </main>
+<a class="wafab" id="wafab" target="_blank" rel="noopener" aria-label="Chat with FUDJ on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.800 14.200c-.200.700-1.400 1.300-2 1.400-.500.100-1.200.100-1.900-.100-.400-.100-1-.300-1.700-.600-3-1.300-4.900-4.300-5-4.500-.200-.200-1.200-1.600-1.200-3s.800-2.200 1-2.500c.300-.300.600-.300.800-.300h.600c.200 0 .400 0 .600.500l.900 2.200c.100.200.100.300 0 .500l-.300.500-.400.500c-.200.100-.300.300-.100.600.100.300.700 1.200 1.500 1.900 1 .900 1.900 1.200 2.200 1.300.300.200.400.100.600 0l.900-1.100c.200-.300.400-.200.600-.100l2 .900c.300.200.500.200.600.400 0 .100 0 .700-.200 1.400z"/></svg></a>
 
 <footer><div class="wrap">
  <div class="cols">
@@ -931,6 +977,9 @@ const OCC=[
  ['Sorry','I am sorry. Can we start again over cake?','M8 15s1.5-2 4-2 4 2 4 2M9 9h.01M15 9h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'],
  ['Eid','Eid Mubarak from all of us.','M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z']
 ];
+const BUDGET=[['1000','Under Rs 1,000','Slices, cards, balloons',0,1000],['2500','Under Rs 2,500','Cakes, cookies, mugs',0,2500],['5000','Under Rs 5,000','Bigger cakes and boxes',0,5000],['luxe','Rs 5,000 and up','Baskets and grand cakes',5000,1e9]];
+const REC=[['her','For her','M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z',['velvet','strawcheese','basque','shortcake','h-classic','b-bouquet','ph-cushion','ch-truffle','card-rose','card-wreath']],['him','For him','M12 3l2.500 5.500L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.500-.500z',['fudge','candles','caramel','cookies','giftbox','ph-mug','ch-bark','card-stars']],['kids','For kids','M12 3a5 5 0 0 1 5 5c0 3-2.500 6-5 6s-5-3-5-6a5 5 0 0 1 5-5zM12 14v7',['drip','fudge','cookies','b-latex','b-num','h-classic','card-kids','card-balloon']],['parents','For parents','M4 11l8-7 8 7v9H4zM10 20v-5h4v5',['tres','caramel','basque','shortcake','ch-dates','ph-frame','h-eid','card-botanic']],['team','For colleagues and teachers','M4 7h16v12H4zM9 7V5h6v2',['cookies','lotus','giftbox','tres','ch-bark','ch-truffle','card-botanic','card-terrazzo']]];
+const COMBOS=[['Birthday surprise',[['fudge',0],['b-latex',0],['x-candles',0]]],['Anniversary evening',[['velvet',0],['b-foil',1],['ch-truffle',0]]],['Thank you box',[['cookies',1],['ch-bark',0],['tres',0]]],['Get well soon',[['shortcake',0],['b-bouquet',0]]],['Eid at home',[['tres',1],['ch-dates',0]]]];
 const AREAS=['DHA','Gulberg','Johar Town','Model Town','Bahria Town','Cantt','Garden Town','Wapda Town','Faisal Town','Valencia'];
 const FEE={DHA:250,Gulberg:250,'Johar Town':300,'Model Town':250,'Bahria Town':400,Cantt:250,'Garden Town':250,'Wapda Town':350,'Faisal Town':300,Valencia:350};
 const FREE=5000, CUT=14, MIDFEE=600, EXPFEE=400, CODE='FUDJ10';
@@ -959,7 +1008,7 @@ const payName={cod:'Cash on delivery',bank:'Bank transfer',wallet:'JazzCash or E
 
 /* ---------- state ---------- */
 const blankCo=()=>({gift:true,f:{},date:'',slot:'',pay:'cod',code:'',card:''});
-const blank=()=>({cart:[],area:'DHA',occ:'',co:blankCo(),orders:[],sel:{},opt:{},st:{},rcpt:{},planning:null,
+const blank=()=>({cart:[],area:'DHA',occ:'',co:blankCo(),orders:[],sel:{},opt:{},st:{},rcpt:{},fav:[],planning:null,
  plan:[{id:'s1',name:'Ammi',rel:'Mother',occ:'Birthday',md:md(addDays(6)),rem:'3',wa:true,sample:1},{id:'s2',name:'Sara and Ali',rel:'Friend',occ:'Anniversary',md:md(addDays(24)),rem:'7',wa:true,sample:1}]});
 let S=blank();
 try{const o=JSON.parse(localStorage.getItem('fudj4')||'null');if(o&&Array.isArray(o.cart))S=Object.assign(blank(),o)}catch(e){}
@@ -1107,7 +1156,7 @@ function card(p){
  const eta=p.bread?'Tomorrow 7 AM':(p.x||p.c==='cards')?'':(hourNow()<CUT?'Today':'Tomorrow');
  const btn=p.photo?`<button class="addb" data-go="product-${p.id}">Personalise</button>`:p.build?`<button class="addb" data-go="product-${p.id}">Build</button>`:p.note?`<button class="addb" data-go="product-${p.id}">Design</button>`:l?`<div class="stp"><button data-cdec="${p.id}" aria-label="One less">−</button><span>${l.qty}</span><button data-cinc="${p.id}" aria-label="One more">+</button></div>`:`<button class="addb" data-cadd="${p.id}">Add</button>`;
  return `<article class="pc" data-card="${p.id}">
- <button class="im" data-go="product-${p.id}" aria-label="View ${esc(p.n)}">${pic(p)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}${eta?`<span class="eta">${eta}</span>`:''}</button>
+ <button class="im" data-go="product-${p.id}" aria-label="View ${esc(p.n)}">${pic(p)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}${eta?`<span class="eta">${eta}</span>`:''}</button><button class="fav${S.fav.includes(p.id)?' on':''}" data-fav="${p.id}" aria-pressed="${S.fav.includes(p.id)}" aria-label="Save ${esc(p.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.500-7 10-7 10z"/></svg></button>
  <div class="bd"><h3 data-go="product-${p.id}">${esc(p.n)}</h3>
  ${p.sz.length>1?`<div class="szs">${p.sz.map((s,i)=>`<button data-csz="${p.id}" data-i="${i}" class="${i===si?'on':''}" aria-label="${esc(s[0])}">${esc(s[0])}</button>`).join('')}</div>`:''}
  <div class="ft"><span class="pr">${p.build?'<small class="muted">From </small>':''}${rs(p.sz[si][1])}</span>${btn}</div></div></article>`;
@@ -1136,8 +1185,19 @@ function renderHome(){
  $('#planb').innerHTML=`<div class="planb"><div class="ic">${icon(CALI)}</div><div><b>Never miss a birthday</b>${up?`${esc(up.name)}'s ${esc(up.occ.toLowerCase())} is ${dIn(up.next)}. Order ahead and pick the day on the calendar.`:'Save the dates that matter and order the gift ahead.'}</div><a class="btn" href="#planner">Open planner</a></div>`;
 }
 function nextSlot(){const h=hourNow();if(h<CUT){const s=SLOTS.find(s=>s[1]>=h+3);if(s)return 'today, '+s[0]}return 'tomorrow, 12 to 2 PM'}
+const pkHour=()=>{try{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).split(':').map(Number);return h%24+m/60}catch(e){return hourNow()}};
+const cutLeft=()=>{const m=Math.floor((CUT-pkHour())*60);return m>0?(m>=60?Math.floor(m/60)+' h ':'')+(m%60)+' min':''};
+function renderStrip(){
+ const cl=cutLeft();
+ $('#strip').innerHTML=`${cl?`<span class="cd">Order in the next <b>${cl}</b> for delivery today</span>`:''}<span>Next slot in <b>${S.area}</b>: <b>${nextSlot()}</b></span><span>Free delivery over <b>${rs(FREE)}</b></span><span>Sending from abroad? We deliver in Lahore</span><span>Demo store, prices are placeholders</span>`;
+}
 function renderStatic(){
- $('#strip').innerHTML=`<span>Next slot in <b>${S.area}</b>: <b>${nextSlot()}</b></span><span>Free delivery over <b>${rs(FREE)}</b></span><span>Demo store, prices are placeholders</span>`;
+ renderStrip();
+ $('#favCount').textContent=S.fav.length||'';
+ $('#wafab').href=wa('Hi FUDJ, I need help choosing a gift.');
+ $('#recRow').innerHTML=REC.map(r=>`<a href="#for-${r[0]}"><i>${icon(r[2])}</i>${r[1]}</a>`).join('');
+ $('#budRow').innerHTML=BUDGET.map(b=>`<a href="#budget-${b[0]}"><b>${b[1]}</b><small>${b[2]}</small></a>`).join('');
+ $('#comboRow').innerHTML=COMBOS.map((c,i)=>{const it=c[1].map(([id,si])=>[byId(id),si]);return `<div class="combo"><div class="ths">${it.map(([p])=>`<div>${thumb(p)}</div>`).join('')}</div><h3>${c[0]}</h3><ul>${it.map(([p,si])=>`<li>${esc(p.n)}${p.sz.length>1?', '+esc(p.sz[si][0]):''}</li>`).join('')}</ul><div class="ft"><b>${rs(it.reduce((s,[p,si])=>s+p.sz[si][1],0))}</b><button data-combo="${i}">Add all ${it.length}</button></div></div>`}).join('');
  $('#slotLine').textContent=`Delivering to ${S.area}. Next slot ${nextSlot()}. Change`;
  $('#areaName2').textContent=S.area;
  $('#trust').innerHTML=TRUST.map(t=>`<div>${icon(t[0])}${t[1]}</div>`).join('');
@@ -1151,16 +1211,19 @@ function renderStatic(){
 }
 
 /* ---------- shop ---------- */
-let shopCat='all',shopOcc='',query='';
+let shopCat='all',shopOcc='',query='',shopBud='',shopRec='',shopFav=false;
 function renderShop(){
- $('#shopCats').innerHTML=catBtns(shopOcc||query?'':shopCat);
+ $('#shopCats').innerHTML=catBtns(shopOcc||query||shopBud||shopRec||shopFav?'':shopCat);
  $('#shopPlan').innerHTML=S.planning?`<div class="planbar"><span>Planning ${esc(S.planning.name)}'s ${esc(S.planning.occ.toLowerCase())}, ${esc(shortLabel(S.planning.date))}. The date is already set at checkout.</span><button class="ghost" data-planx="1">Clear</button></div>`:'';
  let list=SHOPP,title='Shop all',subt=`${SHOPP.length} products. Order by 2 PM for same-day delivery.`;
  if(query){const q=query.toLowerCase();list=SHOPP.filter(p=>(p.n+' '+p.d+' '+p.c+' '+(CATS.find(c=>c[0]===p.c)||['',''])[1]).toLowerCase().includes(q));title=`Results for "${query}"`;subt=list.length+' found'}
+ else if(shopFav){list=SHOPP.filter(p=>S.fav.includes(p.id));title='Saved gifts';subt=list.length?'Saved on this device. Tap the heart again to remove one.':''}
+ else if(shopBud){const b=BUDGET.find(x=>x[0]===shopBud);const g=SHOPP.filter(p=>!p.bread&&!p.x&&!p.build);if(shopBud==='luxe'){list=g.filter(p=>p.sz.some(z=>z[1]>=b[3]));list.forEach(p=>{if(p.sz[S.sel[p.id]??0][1]<b[3])S.sel[p.id]=p.sz.findIndex(z=>z[1]>=b[3])})}else list=g.filter(p=>minP(p)<=b[4]);title='Gifts '+b[1].replace('Under','under').replace('Rs 5,000 and up','from Rs 5,000');subt=list.length+' gifts. Delivery is added at checkout.'}
+ else if(shopRec){const r=REC.find(x=>x[0]===shopRec);list=r[3].map(byId).filter(Boolean);title='Gifts '+r[1].toLowerCase();subt='Our picks. Add a free card with your note at checkout.'}
  else if(shopOcc){list=SHOPP.filter(p=>p.occ?.includes(shopOcc));title=shopOcc+' gifts';subt='Your card note will start with: "'+OCC.find(o=>o[0]===shopOcc)[1]+'"'}
  else if(shopCat!=='all'){list=SHOPP.filter(p=>inCat(p,shopCat));title=CATS.find(c=>c[0]===shopCat)[1];subt={bread:'Order by 6 PM for a 7 to 11 AM drop tomorrow.',extras:'Add these to any cake or box.',gifts:'Balloons, cards, photo gifts, chocolates and baskets. Add them to a cake or send them alone.',cards:'16 designs. Change the words, font, colour and photo here, or open Card Studio to move everything around and add stickers.',personal:'Upload a photo and we print it the same day.',hampers:'Ready-made baskets, or build your own.'}[shopCat]||list.length+' products'}
  $('#shopTitle').textContent=title;$('#shopSub').textContent=subt;
- $('#shopGrid').innerHTML=list.length?sortList(list,$('#shopSort').value).map(card).join(''):`<div class="nores">Nothing matches that. Try "cake", "balloons" or "mug".</div>`;
+ $('#shopGrid').innerHTML=list.length?sortList(list,$('#shopSort').value).map(card).join(''):(shopFav?`<div class="nores">Nothing saved yet. Tap the heart on any gift to keep it here.</div>`:`<div class="nores">Nothing matches that. Try "cake", "balloons" or "mug".</div>`);
 }
 
 /* ---------- product page ---------- */
@@ -1696,12 +1759,15 @@ function renderPlanner(){
 /* ---------- router ---------- */
 function route(){
  closeAll();$('#mnav').classList.remove('show');$('#menuBtn').setAttribute('aria-expanded','false');
- let h=location.hash.slice(1)||'home',v=h,arg='';
+ let h=location.hash.slice(1)||'home',v=h,arg='';shopBud='';shopRec='';shopFav=false;
  if(h==='breads'){location.replace('#shop-bread');return}
  if(h.startsWith('product-')){v='product';arg=h.slice(8)}
  else if(h.startsWith('track-')){v='track';arg=h.slice(6)}
  else if(h.startsWith('shop-')){v='shop';shopCat=CATS.some(c=>c[0]===h.slice(5))?h.slice(5):'all';shopOcc='';query=''}
  else if(h.startsWith('studio')){v='studio';arg=h.slice(7)}
+ else if(h.startsWith('budget-')){v='shop';shopBud=BUDGET.some(b=>b[0]===h.slice(7))?h.slice(7):'';shopOcc='';query='';shopCat='all'}
+ else if(h.startsWith('for-')){v='shop';shopRec=REC.some(r=>r[0]===h.slice(4))?h.slice(4):'';shopOcc='';query='';shopCat='all'}
+ else if(h==='saved'){v='shop';shopFav=true;shopOcc='';query='';shopCat='all'}
  else if(h==='gifts'){v='shop';shopCat='gifts';shopOcc='';query=''}
  else if(h.startsWith('occ-')){v='shop';const o=OCC.find(x=>x[0].toLowerCase().replace(/ /g,'-')===h.slice(4));shopOcc=o?o[0]:'';query=''}
  else if(h==='shop'){if(!query){shopCat='all';shopOcc=''}}
@@ -1723,7 +1789,7 @@ function route(){
  refreshCart();window.scrollTo(0,0);
 }
 const occHash=o=>'occ-'+o.toLowerCase().replace(/ /g,'-');
-function rerenderCurrent(){const h=location.hash.slice(1)||'home';if(h==='home')renderHome();else if(h.startsWith('shop')||h.startsWith('occ-')||h==='gifts')renderShop();else if(h.startsWith('product-')){grabPd();renderProduct(pd?.id||h.slice(8))}else if(h==='checkout'){readCo();renderCheckout()}}
+function rerenderCurrent(){const h=location.hash.slice(1)||'home';if(h==='home')renderHome();else if(h.startsWith('shop')||h.startsWith('occ-')||h==='gifts'||h.startsWith('budget-')||h.startsWith('for-')||h==='saved')renderShop();else if(h.startsWith('product-')){grabPd();renderProduct(pd?.id||h.slice(8))}else if(h==='checkout'){readCo();renderCheckout()}}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
@@ -1732,6 +1798,8 @@ document.addEventListener('click',e=>{
  if(d.cinc){const p=byId(d.cinc);addOne(p.id,S.sel[p.id]??0);rerenderCard(p.id);return}
  if(d.cdec){const p=byId(d.cdec);addOne(p.id,S.sel[p.id]??0,-1);rerenderCard(p.id);return}
  if(d.csz){S.sel[d.csz]=+d.i;save();rerenderCard(d.csz);return}
+ if(d.fav){const i=S.fav.indexOf(d.fav);if(i<0){S.fav.push(d.fav);toast('Saved. Find it under the heart at the top.')}else S.fav.splice(i,1);save();$('#favCount').textContent=S.fav.length||'';if(shopFav&&$('#v-shop').classList.contains('show'))renderShop();else rerenderCard(d.fav);return}
+ if(d.combo){const c=COMBOS[+d.combo];c[1].forEach(([id,si])=>addOne(id,si));c[1].forEach(([id])=>rerenderCard(id));toast(c[0]+' added to cart');openCart();return}
  if(d.go){grabPd();if(t.tagName!=='A'){e.preventDefault();location.hash=d.go}else closeAll();return}
  if(d.cat){if(t.closest('#homeCats')){homeCat=d.cat;renderHome()}else location.hash=d.cat==='all'?'shop':d.cat==='gifts'?'gifts':'shop-'+d.cat;return}
  if(d.occ){S.occ=d.occ;delete S.co.f.note;save();location.hash=occHash(d.occ);return}
@@ -1839,7 +1907,7 @@ document.addEventListener('submit',e=>{
 });
 addEventListener('hashchange',route);
 
-const start=d=>{if(d&&Array.isArray(d.cart))S=Object.assign(blank(),d);renderStatic();route()};
+const start=d=>{if(d&&Array.isArray(d.cart))S=Object.assign(blank(),d);if(!Array.isArray(S.fav))S.fav=[];renderStatic();route();setInterval(renderStrip,60000)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
 </script>
