@@ -9,9 +9,9 @@ a "Buy it for me" service, cart, checkout and a shop-owner orders screen.
 
 FILES
   index.html   The whole site: HTML, CSS and JavaScript in one file.
-  img/         All photos and the logo as separate JPG files.
-               index.html loads them as img/<name>.jpg, so keep this
-               folder next to index.html.
+  img/         Product photos as WebP files, plus the logo and mug JPGs.
+               index.html loads product photos as img/<name>.webp, so keep
+               this folder next to index.html.
   README.txt   This note.
 
 It is a static site. No server, database or build step is needed.
@@ -34,7 +34,7 @@ PLACEHOLDERS TO REPLACE BEFORE GOING LIVE
   - Remove the "Demo store" wording in the footer once real prices and
     details are in.
   - Product photos are placeholder images. Swap in FUDJ's own photos
-    with the same file names in img/ (square or 4:3 works best). Keep
+    with the same file names in img/ (square WebP works best). Keep
     mug.jpg as a front-facing white mug, because customer photos are
     drawn on top of it.
 

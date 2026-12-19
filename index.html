@@ -628,6 +628,33 @@ footer b.lg{display:none}
 .pfo .cdmini a{display:block;text-align:center;padding:4px 0 6px;color:var(--or-d);font-weight:600}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* photo-led storefront */
+body{background:radial-gradient(1100px 420px at 8% -8%,#ffe8d6 0%,transparent 58%),var(--bg)}
+.hero2{background:linear-gradient(118deg,#2c140c 0%,#4a2512 46%,#7a3d1c 100%);color:#fff8f2;border-radius:32px;min-height:0;padding:clamp(22px,3.4vw,40px);grid-template-columns:minmax(0,1.05fr) minmax(240px,.88fr);gap:24px;align-items:center;box-shadow:0 28px 54px -34px #4a2512cc}
+.hero2::before{display:none}
+.hero2 h1{text-shadow:none;letter-spacing:-.03em;max-width:14ch}
+.hero2 p{color:#f4e0d2}
+.hero2 .tagp{background:#ffffff1c;box-shadow:inset 0 0 0 1px #ffffff33;letter-spacing:.22em}
+.hero2 .cta .btn{background:#fff;color:var(--cocoa)}
+.hero2 .cta .btn.dk{background:var(--or);color:#fff}
+.hero2 .live{background:#ffffff14}
+.hero-shot{margin:0;position:relative;justify-self:end;width:min(100%,380px)}
+.hero-shot img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 46%;border-radius:26px;box-shadow:0 28px 48px -26px #000d}
+.hero-shot figcaption{position:absolute;left:14px;bottom:14px;background:#fffaf6f0;color:var(--cocoa);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+@media(max-width:700px){
+ .hero2{grid-template-columns:1fr;min-height:0;padding:22px 18px 18px;gap:16px;border-radius:24px}
+ .hero2 h1{max-width:none;font-size:clamp(32px,9vw,42px)}
+ .hero2 .hm{display:inline}
+ .hero2 p{font-size:15px}
+ .hero-shot{width:100%;justify-self:stretch}
+ .hero-shot img{height:auto;aspect-ratio:1/1;object-position:center 42%;border-radius:20px}
+}
+.pc .im{background:#f6ebe3}
+.gtiles .th{aspect-ratio:1/1}
+.gtiles a{flex-basis:168px}
+.feature img{object-position:center 62%}
+.ph{border-radius:24px;box-shadow:0 16px 34px -26px #4a251288}
 </style>
 </head>
 <body>
@@ -657,7 +684,7 @@ footer b.lg{display:none}
     <div class="cta"><a class="btn" href="#shop-cakes">Shop cakes</a><a class="btn dk" href="#gifts">Send a gift</a></div>
     <button class="live" id="areaBtn"><i></i><span id="slotLine"></span></button>
    </div>
-   <div class="pics" aria-hidden="true"><img class="p1" src="img/rosecake.jpg" alt=""><img class="p2" src="img/cupbox.jpg" alt=""><img class="p3" src="img/cookiebox.jpg" alt=""></div>
+   <figure class="hero-shot"><img src="img/hero-cake.webp" alt="Chocolate fudge cake with piped chocolate roses" width="1200" height="1400"><figcaption>Chocolate fudge, piped fresh</figcaption></figure>
   </div>
   <div class="trust" id="trust"></div>
   <div id="reorder"></div>
@@ -674,12 +701,12 @@ footer b.lg{display:none}
  </div></section>
  <section style="padding-top:0"><div class="wrap">
   <div class="feature">
-   <img src="img/candles.jpg" alt="Chocolate cake with lit candles in the dark">
+   <img src="img/candles.webp" alt="Chocolate cake with lit candles in the dark" loading="lazy">
    <div class="tx"><h2>Midnight surprise</h2><p>We arrive between 11:30 PM and midnight with the cake, candles and your card. Order by 8 PM.</p><a class="btn" href="#product-candles">Order the midnight cake</a></div>
   </div>
  </div></section>
  <section style="padding-top:0"><div class="wrap two">
-  <div class="ph"><img src="img/brioche.jpg" alt="Glossy brioche loaf"></div>
+  <div class="ph"><img src="img/brioche.webp" alt="Glossy brioche loaf" loading="lazy"></div>
   <div><h2>Morning bread, baked at 4 AM</h2><p class="muted">Order by 6 PM for a 7 to 11 AM drop. Restaurants get trade prices and standing orders.</p><div class="nav2" style="max-width:420px"><a class="btn" href="#shop-bread">Shop bread</a><a class="btn ghost" href="#restaurants">For restaurants</a></div></div>
  </div></section>
 </div>
@@ -708,7 +735,7 @@ footer b.lg{display:none}
 
 <!-- CORPORATE -->
 <div class="view" id="v-corporate"><section><div class="wrap two" style="align-items:start">
- <div><h2>Corporate gifting</h2><p class="muted">Boxes for Eid, year-end and client thank-yous. Branded card, one invoice, and we deliver to every address on your list.</p><div class="ph" style="margin-top:14px"><img src="img/cookiebox.jpg" alt="Box of chocolate chip cookies"></div></div>
+ <div><h2>Corporate gifting</h2><p class="muted">Boxes for Eid, year-end and client thank-yous. Branded card, one invoice, and we deliver to every address on your list.</p><div class="ph" style="margin-top:14px"><img src="img/cookiebox.webp" alt="Open box of triple chocolate cookies" loading="lazy"></div></div>
  <form class="panel" id="corpForm" novalidate>
   <h3>Get a quote</h3>
   <label class="f"><span>Company</span><input id="cCo"></label>
@@ -727,7 +754,7 @@ footer b.lg{display:none}
   <h2>For restaurants and cafés</h2>
   <p class="muted">Standing orders, trade prices below home prices, and a free sample box to try first. Change an order by WhatsApp before 6 PM.</p>
   <table><thead><tr><th>Bun</th><th>Size</th><th>Weight</th><th>Packs</th></tr></thead><tbody id="bunRows"></tbody></table>
-  <div class="ph" style="margin-top:16px"><img src="img/buns.jpg" alt="Sesame burger buns"></div>
+  <div class="ph" style="margin-top:16px"><img src="img/buns.webp" alt="Sesame burger buns" loading="lazy"></div>
  </div>
  <form class="panel" id="tradeForm" novalidate>
   <h3>Free sample box or quote</h3>
@@ -776,7 +803,7 @@ footer b.lg{display:none}
   <div><a href="#occasions">Shop by occasion</a><a href="#corporate">Corporate gifting</a><a href="#restaurants">For restaurants</a><a href="#planner">Birthday planner</a><a href="#buy">Buy it for me</a><a href="#track">Track order</a><a href="#faq">Help and FAQ</a></div>
   <div><a id="footWa" target="_blank" rel="noopener">WhatsApp +92 303 4455341</a><a href="https://instagram.com/fudjbakers" target="_blank" rel="noopener">Instagram @fudjbakers</a></div>
  </div>
- <p class="cr">© 2026 FUDJ Cakes &amp; More. Demo store: prices, fees, times and bank details are placeholders. Product photos are Unsplash stock images, colour-matched for this demo. Sample orders on the owner screen use made-up names.</p>
+ <p class="cr">© 2026 FUDJ Cakes &amp; More. Demo store: prices, fees and times are placeholders. Product photos are licensed stock or generated styling images until FUDJ’s own photos replace them. Sample orders on the owner screen use made-up names.</p>
 </div></footer>
 
 <div class="sbar" id="sbar"><div class="in"><button id="sbarCart"><span id="sbarInfo"></span><small>View cart</small></button><button id="sbarGo">Checkout</button></div></div>
@@ -818,7 +845,7 @@ const seed=(s,i)=>{let h=7;for(const ch of s+':'+i)h=(h*31+ch.charCodeAt(0))>>>0
 const BASKET=800, MAXAHEAD=90, CAP=6;
 const CATS=[['all','All'],['cakes','Cakes'],['gifts','Gifts'],['hampers','Gift baskets'],['balloons','Balloons'],['cards','Cards'],['personal','Photo gifts'],['choc','Chocolates'],['sweets','Cheesecakes'],['cookies','Cookies'],['boxes','Gift boxes'],['extras','Candles and extras'],['bread','Bread']];
 const GIFTC=['hampers','balloons','cards','personal','choc'];
-const GIFTTILES=[['hampers','Gift baskets','From Rs 5,900, or build your own','cupbox'],['balloons','Balloons','Bunches, foil and numbers','balloons2'],['cards','Greeting cards','16 designs, your words and photo',''],['personal','Photo gifts','Mugs, cushions and frames','mug'],['choc','Chocolates','Truffles, dates and bark','truffles']];
+const GIFTTILES=[['hampers','Gift baskets','From Rs 5,900, or build your own','hamper'],['balloons','Balloons','Bunches, foil and numbers','balloons2'],['cards','Greeting cards','16 designs, your words and photo',''],['personal','Photo gifts','Mugs, cushions and frames','mug'],['choc','Chocolates','Truffles, dates and bark','truffles']];
 const CDESC='Folded card printed with your message inside and tucked into the gift.';
 const P=[
  {id:'fudge',c:'cakes',n:'Chocolate Fudge Birthday Cake',d:'Dark chocolate sponge, fudge buttercream, piped roses and a chocolate drip.',img:'rosecake',sz:[['1 lb',1850],['2 lb',3400],['3 lb',4900]],msg:1,occ:['Birthday','Anniversary','Congratulations'],tag:'Best seller',pop:1},
@@ -833,15 +860,15 @@ const P=[
  {id:'caramel',c:'cakes',n:'Dulce de Leche Crunch Cake',d:'Brown sugar sponge, dulce de leche frosting and roasted nut crunch.',img:'caramel',sz:[['1 lb',1900],['2 lb',3500],['3 lb',5000]],msg:1,occ:['Thank you','Eid','Get well'],pop:10},
  {id:'shortcake',c:'cakes',n:'Strawberry Cream Cake',d:'Light sponge, fresh cream and strawberries. Gentle and not too sweet.',img:'shortcake',sz:[['1 lb',1650],['2 lb',3000]],msg:1,occ:['Get well','Thank you','Sorry','Birthday'],pop:11},
  {id:'lotus',c:'cookies',n:'Brown Butter Lotus Cookies',d:'Brown butter dough with a biscoff centre.',img:'cookie1',sz:[['Box of 4',1250],['Box of 6',1800]],occ:['Thank you','Sorry'],pop:12},
- {id:'tres',c:'sweets',n:'Three Milk Cake',d:'Sponge soaked in three milks, topped with whipped cream.',img:'shortcake',sz:[['Single',590],['Tray for 6',2600]],occ:['Eid','Thank you','Get well'],pop:13},
+ {id:'tres',c:'sweets',n:'Three Milk Cake',d:'Sponge soaked in three milks, topped with whipped cream.',img:'milkcake',sz:[['Single',590],['Tray for 6',2600]],occ:['Eid','Thank you','Get well'],pop:13},
  {id:'brioche',c:'bread',n:'Brioche Loaf',d:'Glossy, buttery and pull-apart soft.',img:'brioche',sz:[['Loaf',480]],bread:1,pop:14},
- {id:'sando',c:'bread',n:'Sando Bread',d:'Square, soft and sliced thick for sandwiches.',img:'loaves',sz:[['Loaf',420]],bread:1,pop:15},
+ {id:'sando',c:'bread',n:'Sando Bread',d:'Square, soft and sliced thick for sandwiches.',img:'sando',sz:[['Loaf',420]],bread:1,pop:15},
  {id:'buns',c:'bread',n:'Brioche Burger Buns',d:'Sesame or plain, 4 in.',img:'buns',sz:[['6 pack',520],['12 pack',980]],bread:1,pop:16},
- {id:'multi',c:'bread',n:'Multigrain Loaf',d:'Seeds and grains, soft crumb.',img:'loaves',sz:[['Loaf',450]],bread:1,pop:17},
+ {id:'multi',c:'bread',n:'Multigrain Loaf',d:'Seeds and grains, soft crumb.',img:'multigrain',sz:[['Loaf',450]],bread:1,pop:17},
  /* gift baskets */
  {id:'h-classic',c:'hampers',n:'Celebration Gift Box',d:'A box of a dozen frosted cupcakes with truffles, a balloon and your card. Grand adds a cake, flowers and a photo mug.',img:'cupbox',sz:[['Classic',5900],['Grand',9500]],occ:['Birthday','Anniversary','Congratulations','Eid'],tag:'Ready to gift',pop:4.5,inc:['Frosted cupcakes, box of 12','Assorted truffles, box of 9','Helium balloon','Greeting card with your note']},
  {id:'h-eid',c:'hampers',n:'Eid Mubarak Hamper',d:'Three milk cake, chocolate dates, cookies and an Eid card in a gift box.',img:'chocbox',sz:[['Hamper',7500]],occ:['Eid','Thank you'],pop:30,inc:['Three milk cake, tray for 6','Chocolate coated dates, box of 12','Brown butter lotus cookies, box of 6','Crescent Eid card']},
- {id:'h-build',c:'hampers',n:'Build Your Own Gift Basket',d:'Start with a basket, add what they love, and we wrap it with ribbon and your card.',img:'hamper',pos:'75% 60%',sz:[['Basket',BASKET]],build:1,tag:'New',occ:['Birthday','Thank you','Get well','Congratulations','Eid'],pop:31},
+ {id:'h-build',c:'hampers',n:'Build Your Own Gift Basket',d:'Start with a basket, add what they love, and we wrap it with ribbon and your card.',img:'hamper',sz:[['Basket',BASKET]],build:1,tag:'New',occ:['Birthday','Thank you','Get well','Congratulations','Eid'],pop:31},
  /* balloons */
  {id:'b-latex',c:'balloons',n:'Latex Balloon Bunch',d:'Helium latex balloons tied with ribbon. They float for about 12 hours.',img:'balloons2',sz:[['Bunch of 10',1200],['Bunch of 20',2100]],opt:['Colours',['Rainbow','Pastel','Gold and white','Pink and white','Blue and white']],occ:['Birthday','Congratulations'],tag:'Popular add-on',pop:6.5},
  {id:'b-bouquet',c:'balloons',n:'Pastel Balloon Bouquet',d:'Pastel helium balloons with long ribbons, ready to hand over at the door.',img:'balloons1',sz:[['5 balloons',1800],['8 balloons',2700]],occ:['Birthday','Get well','Congratulations','Thank you'],pop:32},
@@ -944,7 +971,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  DL.save({filename:a.getAttribute('download'),data:dataBlob(href)}).then(()=>toast('Card file saved')).catch(err=>{const c=err&&err.code;if(c==='declined')return;toast(c==='rate_limited'?'One moment, then try again':c==='host_unavailable'?'Open this page on a computer to save the file':'This view cannot save files')})},true);
 
 
-const img=k=>'img/'+k+'.jpg';
+const img=k=>k==='mug'?'img/mug.jpg':'img/'+k+'.webp';
 const byId=id=>P.find(p=>p.id===id);
 const minP=p=>Math.min(...p.sz.map(s=>s[1]));
 const hourNow=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60};
