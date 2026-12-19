@@ -1213,7 +1213,7 @@ function renderStatic(){
 /* ---------- shop ---------- */
 let shopCat='all',shopOcc='',query='',shopBud='',shopRec='',shopFav=false;
 function renderShop(){
- $('#shopCats').innerHTML=catBtns(shopOcc||query||shopBud||shopRec||shopFav?'':shopCat);
+ $('#shopCats').innerHTML=catBtns(shopOcc||query||shopBud||shopRec||shopFav?'':shopCat);{const on=$('#shopCats .on'),bar=$('#shopCats');if(on)bar.scrollLeft=Math.max(0,on.offsetLeft-(bar.clientWidth-on.offsetWidth)/2)}
  $('#shopPlan').innerHTML=S.planning?`<div class="planbar"><span>Planning ${esc(S.planning.name)}'s ${esc(S.planning.occ.toLowerCase())}, ${esc(shortLabel(S.planning.date))}. The date is already set at checkout.</span><button class="ghost" data-planx="1">Clear</button></div>`:'';
  let list=SHOPP,title='Shop all',subt=`${SHOPP.length} products. Order by 2 PM for same-day delivery.`;
  if(query){const q=query.toLowerCase();list=SHOPP.filter(p=>(p.n+' '+p.d+' '+p.c+' '+(CATS.find(c=>c[0]===p.c)||['',''])[1]).toLowerCase().includes(q));title=`Results for "${query}"`;subt=list.length+' found'}
@@ -1801,7 +1801,7 @@ document.addEventListener('click',e=>{
  if(d.fav){const i=S.fav.indexOf(d.fav);if(i<0){S.fav.push(d.fav);toast('Saved. Find it under the heart at the top.')}else S.fav.splice(i,1);save();$('#favCount').textContent=S.fav.length||'';if(shopFav&&$('#v-shop').classList.contains('show'))renderShop();else rerenderCard(d.fav);return}
  if(d.combo){const c=COMBOS[+d.combo];c[1].forEach(([id,si])=>addOne(id,si));c[1].forEach(([id])=>rerenderCard(id));toast(c[0]+' added to cart');openCart();return}
  if(d.go){grabPd();if(t.tagName!=='A'){e.preventDefault();location.hash=d.go}else closeAll();return}
- if(d.cat){if(t.closest('#homeCats')){homeCat=d.cat;renderHome()}else location.hash=d.cat==='all'?'shop':d.cat==='gifts'?'gifts':'shop-'+d.cat;return}
+ if(d.cat){if(t.closest('#homeCats')&&d.cat==='all'){homeCat='all';renderHome()}else location.hash=d.cat==='all'?'shop':d.cat==='gifts'?'gifts':'shop-'+d.cat;return}
  if(d.occ){S.occ=d.occ;delete S.co.f.note;save();location.hash=occHash(d.occ);return}
  if(d.size){grabPd();pd.size=+d.size;renderProduct(pd.id);return}
  if(d.popt!==undefined){grabPd();pd.opt=d.popt;renderProduct(pd.id);return}
