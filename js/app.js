@@ -157,14 +157,14 @@ const FREE=4000, CUT=14, MIDFEE=600, EXPFEE=400, CODE='FUDJ10';
 const SLOTS=[['12 to 2 PM',12],['2 to 4 PM',14],['4 to 6 PM',16],['6 to 8 PM',18],['8 to 10 PM',20]];
 const BSLOT=['7 to 9 AM','9 to 11 AM'];
 const BUNS=[['Slider','2.5 in','30 g','12'],['Burger','4 in','60 g','6, 12, 24'],['Burger','5 in','85 g','6, 12'],['Hot dog','6 in','70 g','6, 12']];
-const TRUST=[['M12 8v4l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','Same day if you order by 2 PM'],['M3 7h13v10H3zM16 10h4l1 3v4h-5','Free delivery over Rs 4,000'],['M4 7h16v13H4zM4 7l8 6 8-6','Free card with every gift'],['M3 5h18v15H3zM3 10h18M8 3v4M16 3v4','Order up to 90 days ahead'],['M3 10h18M5 6h14v12H5z','Preview checkout — payment methods labelled']];
+const TRUST=[['M12 8v4l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','Same day if you order by 2 PM'],['M3 7h13v10H3zM16 10h4l1 3v4h-5','Free delivery over Rs 4,000'],['M4 7h16v13H4zM4 7l8 6 8-6','Free card with every gift'],['M3 5h18v15H3zM3 10h18M8 3v4M16 3v4','Order up to 90 days ahead'],['M3 10h18M5 6h14v12H5z','Secure Shopify Checkout']];
 const FAQ=[
  ['Which areas do you deliver to?','Lahore delivery zones are dispatched from Johar Town: Near Zone, Central Zone and Extended Zone. We use scheduled time slots, and travel time depends on traffic and zone. Fees are Rs 200, Rs 250–300 or Rs 350–400, and delivery is free over Rs 4,000.'],
  ['What is the latest I can order for today?','Order by 2 PM for a same-day slot. Express delivery within 3 hours runs from 9 AM to 5 PM. Midnight delivery can be ordered until 8 PM. Bread orders close at 6 PM for the next morning.'],
  ['Can I order weeks ahead?','Yes. Pick any date up to 90 days ahead on the calendar at checkout. Fully booked days and slots are greyed out. Save birthdays in the Birthday planner and we remind you before each one.'],
  ['Can I send a cake to someone else?','Yes. At checkout choose "Send as a gift", add their name, number and address, and write your note. We print it on a card. Tick "Keep it a surprise" and the rider will not call them ahead.'],
  ['How do photo mugs and cushions work?','Upload a photo on the product page, or send it on WhatsApp after you order. We check every print and send you a picture before it goes out.'],
- ['How can I pay?','Cash on delivery, bank transfer, JazzCash, Easypaisa or card. People abroad can pay by card or transfer when they send a gift to family in Lahore.'],
+ ['How can I pay?','After you fill in delivery details here, you continue to FUDJ Bakers on Shopify to choose cash on delivery, card, or bank transfer. People abroad can pay by card when they send a gift to family in Lahore.'],
  ['Do I need an account?','No. You check out as a guest with your phone number. Your last order is saved on this device so you can order it again in one tap.'],
  ['Can I change or cancel?','Cakes up to 4 hours before your slot. Bread until 6 PM the day before. Message us on WhatsApp with your order number.'],
  ['Do you make custom cakes?','Yes, with 48 hours notice. Send the design, size and date on WhatsApp and we confirm the price.'],
@@ -609,10 +609,10 @@ function sumBox(){
  const sc=giftScene(S.cart,{card:S.co.gift?S.co.card:'',note:S.co.gift?(S.co.f.note??''):''});
  return `<div class="panel sum"><h3>Order summary</h3>${sc?`<a class="pvlink" href="#preview">${sc}<span>See your gift full size</span></a>`:''}${S.cart.map(l=>{const p=byId(l.id);return `<div class="li">${lineThumb(l)}<div><div class="t">${esc(p.n)}</div><small>${l.qty} × ${esc(l.size)}${l.opt&&!p.build?' · '+esc(l.opt):''}${l.msg?' · "'+esc(l.msg)+'"':''}</small></div><div class="p">${rs(lineTotal(l))}</div></div>`}).join('')}
  <div class="coupon"><input id="code" placeholder="Promo code" value="${esc(S.co.code)}" aria-label="Promo code"><button class="ghost" id="applyCode">Apply</button></div>
- <p class="muted small" style="margin:-4px 0 8px">Try FUDJ10 for 10% off (demo).</p>
+ <p class="muted small" style="margin:-4px 0 8px">Discount codes can be entered on Shopify checkout.</p>
  <div class="tot"><span>Subtotal</span><span>${rs(f.s)}</span></div>${f.disc?`<div class="tot" style="color:var(--ok)"><span>Promo FUDJ10</span><span>−${rs(f.disc)}</span></div>`:''}<div class="tot"><span>Delivery to ${esc(S.area)}</span><span>${f.base?rs(f.base):'Free'}</span></div>${f.mid?`<div class="tot"><span>Midnight slot</span><span>${rs(f.mid)}</span></div>`:''}${f.exp?`<div class="tot"><span>Express slot</span><span>${rs(f.exp)}</span></div>`:''}${f.card?`<div class="tot"><span>Designer card</span><span>${rs(f.card)}</span></div>`:''}<div class="tot big"><span>Total</span><span>${rs(f.total)}</span></div>
- <button class="full" id="placeOrder" style="margin-top:12px">Place preview order · ${rs(f.total)}</button>
- <p class="muted small" style="margin:8px 0 0;text-align:center">No account needed. Preview checkout: nothing is charged. Payment methods are placeholders until live credentials are wired.</p></div>`;
+ <button class="full" id="placeOrder" style="margin-top:12px">Continue to Shopify Checkout</button>
+ <p class="muted small" style="margin:8px 0 0;text-align:center">No account needed. You'll confirm payment on FUDJ Bakers Shopify.</p></div>`;
 }
 function readCo(){$$('#co [data-f]').forEach(e=>{S.co.f[e.dataset.f]=e.type==='checkbox'?e.checked:e.value});save()}
 function renderCheckout(){
@@ -626,12 +626,9 @@ function renderCheckout(){
  if(c.slot&&!slotsFor(c.date).some(s=>s.t===c.slot&&s.ok))c.slot='';
  if(!calM)calM=c.date.slice(0,7);
  const sl=slotsFor(c.date),note=F.note??'',notePh=(OCC.find(o=>o[0]===S.occ)?.[1]||'Write an optional card message'),pre=offOf(c.date)>=2;
- const PAY=(c.gift
-  ?[['bank','Bank transfer (preview)','Placeholder: details would be sent after a live order'],['wallet','JazzCash or Easypaisa (preview)','Placeholder request flow'],['card','Debit or credit card (preview)','Placeholder — cards from abroad'],['cod','Recipient cash on delivery','Only if you choose it. Gifts default to sender-paid.']]
-  :[['cod','Cash on delivery (preview)','Pay the rider — placeholder until live'],['bank','Bank transfer (preview)','Placeholder details'],['wallet','JazzCash or Easypaisa (preview)','Placeholder'],['card','Debit or credit card (preview)','Placeholder']]).filter(p=>!(c.gift&&F.unknownAddr&&p[0]==='cod'));
  $('#co').innerHTML=`<div class="crumbs"><a href="#shop">Keep shopping</a></div><div class="co"><div>
  <h2 style="margin:6px 0 12px">Checkout</h2>
- <p class="note">Preview checkout. Payment methods and bank details are placeholders. No live charge is made.</p>
+ <p class="note">Secure Shopify Checkout — you'll be redirected to FUDJ Bakers on Shopify to choose payment (COD, card, or bank transfer) and confirm your order.</p>
  ${S.cart.some(l=>l.decor)?'<p class="note">This order includes decoration. Full setups need 24 hours notice. Supplies are billed at actual cost after you approve the receipts.</p>':''}
  ${hasCustomCake()?'<p class="note">This order includes a custom cake. Earliest delivery is 48 hours from today.</p>':''}
  <div class="blk"><h3><i>1</i>Who is this for?</h3>
@@ -660,7 +657,7 @@ function renderCheckout(){
   <label class="f" style="margin:12px 0 0"><span>Rider instructions (optional)</span><input data-f="notes" value="${v('notes')}" placeholder="Call the guard first"></label>
  </div>
  <div class="blk"><h3><i>3</i>Add a gift <span class="muted small" style="font:400 13px 'Plus Jakarta Sans',sans-serif">optional</span></h3><div class="minis">${ADDONS.map(a=>mini(byId(a))).join('')}</div></div>
- <div class="blk"><h3><i>4</i>Payment</h3><div class="pay">${PAY.map(p=>`<label><input type="radio" name="pay" value="${p[0]}" ${c.pay===p[0]?'checked':''}><span><b>${p[1]}</b><small>${p[2]}</small></span></label>`).join('')}</div></div>
+ <div class="blk"><h3><i>4</i>Payment</h3><p class="note" style="margin:0">Secure Shopify Checkout — you'll be redirected to FUDJ Bakers on Shopify to choose payment (COD, card, or bank transfer) and confirm your order.</p></div>
  <div class="err" id="coErr" role="alert"></div>
  </div>${sumBox()}</div>`;
 }
@@ -671,7 +668,6 @@ function validateCo(){
  need('name',F.name,'your name');need('phone',ph(F.phone),'your WhatsApp number');
  if(c.gift){need('rname',F.rname,'their name');need('rphone',ph(F.rphone),'their phone number')}
  if(!(c.gift&&F.unknownAddr))need('addr',F.addr,'the house and street');
- if(c.gift&&F.unknownAddr&&c.pay==='cod'){c.pay='bank';bad.push('a sender-paid payment method')}
  const s=slotsFor(c.date).find(x=>x.t===c.slot);if(!s||!s.ok)bad.push('a delivery time');
  if(S.cart.some(l=>l.decor)&&offOf(c.date)<1)bad.push('a decoration date at least 24 hours ahead');
  if(hasCustomCake()&&offOf(c.date)<2)bad.push('a custom cake date at least 48 hours ahead');
@@ -681,14 +677,24 @@ function validateCo(){
 function placeOrder(){
  if(!validateCo())return;
  const c=S.co,f=fees();
- const no=token();
  if(S.cart.some(l=>l.design))c.card='';
- S.orders.unshift({no,at:Date.now(),date:c.date,items:JSON.parse(JSON.stringify(S.cart)),co:JSON.parse(JSON.stringify(c)),area:S.area,fees:f,day:fullLabel(c.date)});
- S.orders=S.orders.slice(0,10);S.st[no]=0;
+ const buyOnly=S.cart.length>0&&S.cart.every(l=>l.id==='buy'||l.buy);
+ if(buyOnly){
+  const no=token();
+  S.orders.unshift({no,at:Date.now(),date:c.date,items:JSON.parse(JSON.stringify(S.cart)),co:JSON.parse(JSON.stringify(c)),area:S.area,fees:f,day:fullLabel(c.date),concierge:1});
+  S.orders=S.orders.slice(0,10);S.st[no]=0;
+  if(c.gift&&c.f.saveplan&&c.f.rname)S.plan.push({id:'p'+Date.now(),name:c.f.rname,rel:'',occ:S.occ||'Birthday',md:md(c.date),rem:'3',wa:true});
+  S.planning=null;S.cart=[];S.co=Object.assign(blankCo(),{f:{name:c.f.name,phone:c.f.phone,email:c.f.email}});calM=null;save();
+  location.hash='confirmed';
+  return;
+ }
+ let built;
+ try{built=window.FUDJ_SHOPIFY.buildShopifyCheckout({cart:S.cart,co:c,area:S.area,nameOf:id=>byId(id)?.n||id})}
+ catch(err){$('#coErr').textContent=err.message||'This cart could not be sent to Shopify checkout.';return}
  if(c.gift&&c.f.saveplan&&c.f.rname)S.plan.push({id:'p'+Date.now(),name:c.f.rname,rel:'',occ:S.occ||'Birthday',md:md(c.date),rem:'3',wa:true});
- pixel('Purchase',{value:f.total,currency:'PKR',content_ids:S.cart.map(l=>l.id)});
- S.planning=null;S.cart=[];S.co=Object.assign(blankCo(),{f:{name:c.f.name,phone:c.f.phone,email:c.f.email}});calM=null;save();
- location.hash='confirmed';
+ save();
+ pixel('InitiateCheckout',{value:built.total,currency:'PKR',num_items:built.lines.reduce((s,l)=>s+l.qty,0),content_ids:built.lines.map(l=>l.id)});
+ window.location.href=built.url;
 }
 function orderText(o){
  const F=o.co.f,L=[`FUDJ order ${o.no}`,''];
@@ -701,14 +707,14 @@ function orderText(o){
 const trackHtml=(step,buy)=>`<div class="track">${(buy?CSTAGES:STAGES).map((t,i)=>`<div class="${i<=step?'on':''}"><i></i><span><b>${t[0]}</b><small>${t[1]}</small></span></div>`).join('')}</div>`;
 function renderConfirmed(){
  const o=S.orders[0];if(!o){location.hash='home';return}
- const bank=o.co.pay==='bank'?`<div class="receipt"><p class="lbl">Bank transfer</p><p class="small" style="margin:0">We will send the account details on WhatsApp. Use order ${o.no} as the reference. Do not transfer until those details arrive.</p></div>`:'';
+ const bank=o.concierge?'':(o.co.pay==='bank'?`<div class="receipt"><p class="lbl">Bank transfer</p><p class="small" style="margin:0">We will send the account details on WhatsApp. Use order ${o.no} as the reference. Do not transfer until those details arrive.</p></div>`:'');
  const extra=o.fees.base+o.fees.mid+o.fees.exp+(o.fees.card||0);
- $('#conf').innerHTML=`<div class="done"><div class="ok">${icon('M5 12l5 5L20 7')}</div><h2>Thank you, your order is in</h2><p class="muted">${o.co.gift?`We'll deliver to ${esc(o.co.f.rname)} on `:'Arriving '}${esc(o.day)}, ${esc(o.co.slot)}.${offOf(o.date)>=2?' We confirm on WhatsApp the day before.':''}${o.items.some(l=>l.buy)?' For Buy it for me, we message you the real price before the rider buys.':''}</p><div class="ordno">${o.no}</div>${bank}
- <div class="receipt">${o.items.map(l=>`<div class="tot"><span>${l.qty} × ${esc(byId(l.id).n)}, ${esc(l.size)}</span><span>${rs(lineTotal(l))}</span></div>`).join('')}${o.fees.disc?`<div class="tot"><span>Promo</span><span>−${rs(o.fees.disc)}</span></div>`:''}<div class="tot"><span>Delivery, slot and card</span><span>${rs(extra)}</span></div><div class="tot big"><span>Total, ${payName[o.co.pay].toLowerCase()}</span><span>${rs(o.fees.total)}</span></div></div>
+ $('#conf').innerHTML=`<div class="done"><div class="ok">${icon('M5 12l5 5L20 7')}</div><h2>${o.concierge?'Concierge request received':'Thank you, your order is in'}</h2><p class="muted">${o.concierge?'This Buy it for me request has no Shopify payment yet. We message you on WhatsApp with the real shop price before the rider buys.':(o.co.gift?`We'll deliver to ${esc(o.co.f.rname)} on `:'Arriving ')+esc(o.day)+', '+esc(o.co.slot)+'.'}${!o.concierge&&offOf(o.date)>=2?' We confirm on WhatsApp the day before.':''}${!o.concierge&&o.items.some(l=>l.buy)?' For Buy it for me, we message you the real price before the rider buys.':''}</p><div class="ordno">${o.no}</div>${bank}
+ <div class="receipt">${o.items.map(l=>`<div class="tot"><span>${l.qty} × ${esc(byId(l.id).n)}, ${esc(l.size)}</span><span>${rs(lineTotal(l))}</span></div>`).join('')}${o.fees.disc?`<div class="tot"><span>Promo</span><span>−${rs(o.fees.disc)}</span></div>`:''}<div class="tot"><span>Delivery, slot and card</span><span>${rs(extra)}</span></div><div class="tot big"><span>${o.concierge?'Estimate':'Total, '+(payName[o.co.pay]||'Shopify checkout').toLowerCase()}</span><span>${rs(o.fees.total)}</span></div></div>
  <p class="lbl" style="text-align:left">Your gift</p>${giftScene(o.items,{cap:esc((o.co.gift&&o.co.f.rname?'For '+o.co.f.rname:'Your order')+' · '+shortLabel(o.date)+', '+o.co.slot),card:o.co.gift?o.co.card:'',note:o.co.gift?o.co.f.note:''})}
  ${trackHtml(0,o.items.some(l=>l.buy))}
  <div class="nav2"><a class="btn" href="${wa(orderText(o))}" target="_blank" rel="noopener">Send a copy on WhatsApp</a><a class="btn ghost" href="#track-${o.no}">Track this order</a></div>
- <p class="muted small" style="margin-top:12px">Preview order. Tracking on this page is local/demo, stored in this browser. A live backend is not connected yet. Nothing was charged.</p></div>`;
+ <p class="muted small" style="margin-top:12px">${o.concierge?'No Shopify checkout was opened because this request has no catalog items to charge yet.':'Paid catalog orders continue on Shopify checkout.'} Tracking on this page is local/demo, stored in this browser.</p></div>`;
 }
 
 /* ---------- FUDJ Card Studio ---------- */
@@ -986,7 +992,7 @@ function admList(){
 function renderTrack(no){
  const o=no?allOrders().find(x=>x.no===no):(S.orders[0]?normC(S.orders[0]):null);
  const demoNo=(demoOrders()[0]||{}).no||'';
- const form=`<form id="trkForm" class="panel" novalidate style="margin-top:18px"><h3>${o?'Track another order':'Track your order'}</h3><label class="f"><span>Order code</span><input id="trkNo" placeholder="FJ- followed by the code from checkout"></label><div class="err" id="trkErr"></div><button class="full" type="submit">Track order</button><p class="muted small" style="margin:8px 0 0">Local/demo tracking. Try ${esc(demoNo)} or the code from your preview order. Live backend tracking is not connected.</p></form>`;
+ const form=`<form id="trkForm" class="panel" novalidate style="margin-top:18px"><h3>${o?'Track another order':'Track your order'}</h3><label class="f"><span>Order code</span><input id="trkNo" placeholder="FJ- followed by the code from checkout"></label><div class="err" id="trkErr"></div><button class="full" type="submit">Track order</button><p class="muted small" style="margin:8px 0 0">Local/demo tracking. Try ${esc(demoNo)} or a saved order code from this browser. Live backend tracking is not connected.</p></form>`;
  if(!o){$('#trk').innerHTML=(no?`<h2>Track your order</h2><p class="err">We could not find ${esc(no)} in this preview.</p>`:'<h2>Track your order</h2><p class="note">Tracking here is local/demo until a live order backend is connected.</p>')+form;return}
  const st=stOf(o),bl=o.items.find(l=>l.buy),rc=S.rcpt[o.no];
  const step=bl?st:Math.min(5,st);
@@ -1109,7 +1115,7 @@ function renderAbroad(){
  <div class="chips"><button data-fx="PKR" class="${S.fx==='PKR'||!S.fx?'on':''}">PKR</button><button data-fx="USD" class="${S.fx==='USD'?'on':''}">PKR + USD</button><button data-fx="AED" class="${S.fx==='AED'?'on':''}">PKR + AED</button><button data-fx="GBP" class="${S.fx==='GBP'?'on':''}">PKR + GBP</button></div>
  <div class="grid">${picks.map(p=>card(p)).join('')}</div>
  <div class="panel" style="margin-top:18px"><h3>How it works</h3>
-  <ol class="inc"><li>Pick a gift and choose Send as a Gift at checkout.</li><li>Pay with a sender-paid preview method. Gifts are never defaulted to recipient cash on delivery.</li><li>If you do not have the address, tick “Send without knowing the recipient's address”.</li><li>Track with the high-entropy order code. This preview uses local/demo tracking.</li></ol>
+  <ol class="inc"><li>Pick a gift and choose Send as a Gift at checkout.</li><li>Continue to Shopify Checkout and pay as the sender. Address-free gifts stay sender-paid.</li><li>If you do not have the address, tick “Send without knowing the recipient's address”.</li><li>Track with the high-entropy order code. This preview uses local/demo tracking.</li></ol>
   <a class="btn" href="#gifts">Send a gift</a>
  </div>`;
 }
@@ -1119,10 +1125,10 @@ const POL={
  pack:['How gifts are prepared & packaged','Cakes are boxed on a board. Hampers are packed by hand with ribbon and a card. We can share a packing photo on a live order before dispatch. Cold items travel chilled.'],
  fresh:['Freshness & quality','Cakes are baked for the delivery slot. Cream cakes are best within 24 hours and should be refrigerated. Bread is baked at 4 AM against confirmed morning orders.'],
  delivery:['Delivery areas & schedules','Lahore delivery zones are dispatched from Johar Town: Near Zone, Central Zone and Extended Zone. Orders use scheduled time slots. Travel time depends on traffic and zone, including outer societies such as Bahria Orchard and Paragon City. Same-day slots need an order by 2 PM. Express runs 9 AM to 5 PM. Midnight delivery can be ordered until 8 PM. Bread orders close at 6 PM for the next morning. Delivery is free over Rs 4,000.'],
- refund:['Cancellation, refunds & late delivery','Cakes can be changed or cancelled up to 4 hours before the slot. Bread until 6 PM the day before. If we miss a confirmed slot, message WhatsApp with the order code and we will arrange a remake, credit or refund. Preview orders on this site are not live charges.'],
+ refund:['Cancellation, refunds & late delivery','Cakes can be changed or cancelled up to 4 hours before the slot. Bread until 6 PM the day before. If we miss a confirmed slot, message WhatsApp with the order code and we will arrange a remake, credit or refund. Catalog orders are paid on Shopify checkout.'],
  allergens:['Allergens & food safety','Our kitchen handles gluten, dairy, egg, nuts and soy. Recipe labels on product pages are kitchen notes, not lab certificates. Tell us about allergies before a live order. We cannot guarantee a nut-free kitchen.'],
- privacy:['Privacy policy','This preview stores cart, planner dates and preview orders in your browser. Photos you upload stay on the device unless you send them on WhatsApp. A live store will publish a full privacy notice before taking real payments. Card QR links are optional and under your control.'],
- terms:['Terms of service','By placing a preview order you can test checkout. Live terms, payment capture and delivery promises apply only after FUDJ connects live credentials. Custom cakes need kitchen approval. Prices on this redesign follow the published Lahore menu in PKR.']
+ privacy:['Privacy policy','This site stores cart and planner dates in your browser. Checkout details are sent to FUDJ Bakers on Shopify so the order can be fulfilled. Photos you upload stay on the device unless you send them on WhatsApp. Card QR links are optional and under your control.'],
+ terms:['Terms of service','Catalog checkout continues on FUDJ Bakers Shopify, where you choose payment and confirm the order. Custom cakes need kitchen approval. Decoration supplies are billed at actual cost with receipts. Prices follow the published Lahore menu in PKR.']
 };
 const DECOR_FEE=5000;
 const DECOR_SETUPS=[
