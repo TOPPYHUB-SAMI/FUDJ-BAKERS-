@@ -8,6 +8,7 @@ The storefront is a hash-routed shop for Lahore cakes, desserts and gifts. It ke
 
 - `index.html` — page shell, SEO tags and Meta Pixel.
 - `css/app.css` — storefront styles.
+- `js/shopify-checkout.js` — Shopify variant map and cart-permalink checkout.
 - `js/app.js` — catalog, cart, checkout and interactive flows.
 - `img/` — product photos as WebP files, plus the logo and mug JPGs.
 - `favicon.ico` — site icon, generated from the FUDJ logo.
@@ -20,7 +21,7 @@ No server, database, or build step is needed. The cart is kept in the visitor's 
 
 ## Preview notes
 
-- Checkout payment methods and bank details are labelled as preview/placeholder until live credentials are wired.
+- Catalog checkout redirects to the live FUDJ Bakers Shopify store. Buy-it-for-me requests with no catalog items stay on-site as a concierge confirmation.
 - Tracking is local/demo in the browser until a live order backend is connected.
 - Customer review and unboxing stories stay empty until verified live orders exist.
 - WhatsApp help is optional. Shopping stays self-service.
