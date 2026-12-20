@@ -40,7 +40,23 @@
     "addressRegion": "Punjab",
     "addressCountry": "PK"
   },
-  "areaServed": "Lahore",
+  "areaServed": [
+    {"@type": "City", "name": "Lahore"},
+    {"@type": "Place", "name": "Johar Town"},
+    {"@type": "Place", "name": "Faisal Town"},
+    {"@type": "Place", "name": "Model Town"},
+    {"@type": "Place", "name": "Township"},
+    {"@type": "Place", "name": "Garden Town"},
+    {"@type": "Place", "name": "Wapda Town"},
+    {"@type": "Place", "name": "Allama Iqbal Town"},
+    {"@type": "Place", "name": "Valencia Town"},
+    {"@type": "Place", "name": "Gulberg"},
+    {"@type": "Place", "name": "DHA Lahore"},
+    {"@type": "Place", "name": "Cantt"},
+    {"@type": "Place", "name": "Bahria Town Lahore"},
+    {"@type": "Place", "name": "Lake City"},
+    {"@type": "Place", "name": "Askari"}
+  ],
   "servesCuisine": ["Cakes", "Desserts", "Bakery"],
   "priceRange": "Rs",
   "sameAs": ["https://instagram.com/fudjbakers"]
@@ -105,9 +121,9 @@ fbq('track','PageView');
  <div class="wrap">
   <div class="hero">
    <div>
-    <span class="kicker">Lahore · gifts &amp; desserts</span>
+    <span class="kicker">Johar Town · 30-minute Lahore radius</span>
     <h1>Make their day. We’ll deliver the <em>surprise</em>.</h1>
-    <p>Cakes, hampers and handwritten cards for family in Lahore — ordered from the city or from abroad.</p>
+    <p>Cakes, hampers and handwritten cards delivered across Lahore within a 30-minute drive of Johar Town — ordered from the city or from abroad.</p>
     <div class="cta"><a class="btn" href="#gifts">Send a Gift</a><a class="btn dk" href="#shop-cakes">Order Desserts</a></div>
     <button class="live ghost" id="areaBtn" style="margin-top:8px"><span id="slotLine"></span></button>
    </div>
@@ -304,7 +320,7 @@ fbq('track','PageView');
 </aside>
 <div class="sheet" id="areaSheet" role="dialog" aria-modal="true" aria-labelledby="asT">
  <h3 id="asT">Where should we deliver?</h3>
- <p class="muted small" style="margin:0">Delivery fee and the next free slot depend on the area.</p>
+ <p class="muted small" style="margin:0">Johar Town is the dispatch hub. Fees follow a 30-minute Lahore drive radius. Free delivery over Rs 4,000.</p>
  <div class="ar" id="areaList"></div>
  <button class="full ghost" id="areaClose">Done</button>
 </div>
