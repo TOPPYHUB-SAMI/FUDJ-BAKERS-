@@ -71,8 +71,8 @@ nav.main a.split{box-shadow:inset 0 0 0 1.5px var(--line)}
 .favb i{position:absolute;top:2px;right:0;background:#e0245e;color:#fff;font:700 10.5px/16px system-ui;min-width:16px;height:16px;border-radius:8px;text-align:center;font-style:normal;padding:0 4px}
 .favb i:empty{display:none}
 @media(max-width:1180px){nav.main{display:none}.menub{display:inline-flex}}
-@media(max-width:640px){.sp{display:none}.srch{max-width:none;min-width:0}.cartb span{display:none}}
-@media(max-width:420px){.bar{gap:6px;padding-inline:12px}.favb{width:38px}}
+@media(max-width:640px){.sp{display:none}.srch{min-width:0;max-width:none}.srch input{min-width:0}.cartb span{display:none}.bar{gap:6px;padding:8px 10px}.cartb{padding:8px 10px}}
+@media(max-width:360px){.logo .mk{width:40px;height:40px}.favb,.cartb,.menub{width:40px;min-width:40px}}
 .mnav{display:none;border-top:1px solid var(--line);padding:4px 16px 12px}
 .mnav.show{display:grid}
 .mnav a{padding:13px 2px;text-decoration:none;font-weight:500;border-bottom:1px solid var(--line)}
@@ -158,6 +158,10 @@ section.home{padding:8px 0 10px}
 .band.choc p{color:#f0d8c8}
 .honest{border:1.5px dashed var(--line);border-radius:20px;padding:22px;background:var(--ivory)}
 .fx{font-size:13px;color:var(--mute)}
+.fxbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 16px 8px}
+.fxbar button{min-height:32px;padding:4px 10px;font-size:12.5px;font-weight:600;border-radius:999px;background:var(--card)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--line)}
+.fxbar button.on{box-shadow:inset 0 0 0 2px var(--or);background:var(--blush)!important}
+.fxnote{margin:8px 0 0}
 .planb{display:flex;align-items:center;gap:14px;background:#f8e4d8;border-radius:20px;padding:14px 16px;margin:12px 0}
 .planb .ic{width:46px;height:46px;border-radius:12px;background:#fff;color:var(--or);display:grid;place-items:center;flex:none}
 .planb .ic svg{width:24px;height:24px}

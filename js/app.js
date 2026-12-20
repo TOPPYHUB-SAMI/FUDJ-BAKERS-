@@ -1,9 +1,16 @@
 /* ---------- helpers ---------- */
 const WA='923034455341';
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-const rs=n=>'Rs '+Math.round(n).toLocaleString('en-PK');
-const FX={USD:276.5,AED:75.3,GBP:353.6,asOf:'19 Dec 2026'};
-const fxLabel=n=>`≈ $${(n/FX.USD).toFixed(0)} · AED ${(n/FX.AED).toFixed(0)} · £${(n/FX.GBP).toFixed(0)}`;
+const pkr=n=>'Rs '+Math.round(n).toLocaleString('en-PK');
+const FX={USD:276.78,AED:75.37,GBP:353.61,CAD:191.94,asOf:'19 Dec 2026'};
+const FXSYM={USD:'$',AED:'AED ',GBP:'£',CAD:'C$'};
+const FXLIST=['PKR','USD','AED','GBP','CAD'];
+const fxNow=()=>FXLIST.includes(S?.fx)?S.fx:'PKR';
+const fxAmt=n=>{const fx=fxNow();if(fx==='PKR')return pkr(n);const v=n/FX[fx];return FXSYM[fx]+(v>=100?Math.round(v).toLocaleString('en-PK'):v.toFixed(2))};
+const rs=n=>{const fx=fxNow();return fx==='PKR'?pkr(n):fxAmt(n)+' · '+pkr(n)};
+const fxLabel=n=>fxNow()==='PKR'?pkr(n):fxAmt(n)+' · '+pkr(n);
+const fxNote=()=>fxNow()==='PKR'?'':`<p class="fx fxnote">Approximate ${fxNow()} display using ${FX.asOf} mid-rates. Shopify checkout is charged in PKR.</p>`;
+const fxButtons=()=>FXLIST.map(c=>`<button type="button" data-fx="${c}" class="${fxNow()===c?'on':''}" aria-pressed="${fxNow()===c}">${c}</button>`).join('');
 const pixel=(ev,data)=>{try{if(typeof fbq==='function')fbq('track',ev,data||{})}catch(e){}};
 const token=()=>{const a=new Uint8Array(8);crypto.getRandomValues(a);return 'FJ-'+[...a].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase()};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -370,23 +377,27 @@ function renderStatic(){
  $('#favCount').textContent=S.fav.length||'';
  $('#wafab').href=wa('Hi FUDJ, I need help choosing a gift.');
  $('#recRow').innerHTML=REC.map(r=>`<a href="#for-${r[0]}"><i>${icon(r[2])}</i>${r[1]}</a>`).join('');
- $('#budRow').innerHTML=BUDGET.map(b=>`<a href="#budget-${b[0]}"><b>${b[1]}</b><small>${b[2]}</small></a>`).join('');
+ $('#budRow').innerHTML=BUDGET.map(b=>`<a href="#budget-${b[0]}"><b>${b[0]==='luxe'?rs(5000)+' and up':'Under '+rs(+b[0])}</b><small>${b[2]}</small></a>`).join('');
  $('#comboRow').innerHTML=COMBOS.map((c,i)=>{const it=c[1].map(([id,si])=>[byId(id),si]);return `<div class="combo"><div class="ths">${it.map(([p])=>`<div>${thumb(p)}</div>`).join('')}</div><h3>${c[0]}</h3><ul>${it.map(([p,si])=>`<li>${esc(p.n)}${p.sz.length>1?', '+esc(p.sz[si][0]):''}</li>`).join('')}</ul><div class="ft"><b>${rs(it.reduce((s,[p,si])=>s+p.sz[si][1],0))}</b><button data-combo="${i}">Add all ${it.length}</button></div></div>`}).join('');
  $('#slotLine').textContent=`Delivering to ${S.area}. Next slot ${nextSlot()}. Change`;
  $('#areaName2').textContent=S.area;
  $('#trust').innerHTML=TRUST.map(t=>`<div>${icon(t[0])}${t[1]}</div>`).join('');
  const occ=OCC.map(o=>`<button data-occ="${esc(o[0])}" class="${S.occ===o[0]?'on':''}"><i>${icon(o[2])}</i>${esc(o[0])}</button>`).join('');
  if($('#occRow'))$('#occRow').innerHTML=occ;if($('#occRow2'))$('#occRow2').innerHTML=occ;
- $('#gtiles').innerHTML=`<a href="#decor"><div class="th"><img src="${img('balloons2')}" alt="" loading="lazy"></div><b>Decorations</b><small>Rs 5,000 setup + supplies at cost</small></a>`+GIFTTILES.map(g=>`<a href="#shop-${g[0]}"><div class="th">${g[3]?`<img src="${img(g[3])}" alt="" loading="lazy">`:art(byId('card-wreath'))}</div><b>${g[1]}</b><small>${g[2]}</small></a>`).join('');
+ $('#gtiles').innerHTML=`<a href="#decor"><div class="th"><img src="${img('balloons2')}" alt="" loading="lazy"></div><b>Decorations</b><small>${rs(5000)} setup + supplies at cost</small></a>`+GIFTTILES.map(g=>`<a href="#shop-${g[0]}"><div class="th">${g[3]?`<img src="${img(g[3])}" alt="" loading="lazy">`:art(byId('card-wreath'))}</div><b>${g[1]}</b><small>${g[0]==='hampers'?'From '+rs(5900)+', or build your own':g[2]}</small></a>`).join('');
  $('#bunRows').innerHTML=BUNS.map(b=>`<tr>${b.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
  $('#faqList').innerHTML=FAQ.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')+`<p class="muted" style="margin-top:18px">Anything else? <a href="${wa('Hi FUDJ, I have a question.')}" target="_blank" rel="noopener">Message us on WhatsApp</a>. Shopping stays self-service.</p>`;
  $('#footWa').href=wa('Hi FUDJ, I have a question.');
  $('#areaList').innerHTML=areaButtons(S.area);
+ const fxHtml='<span class="muted small">Show prices in</span>'+fxButtons()+(fxNow()==='PKR'?'':'<span class="fx">Approx. '+fxNow()+' · Shopify checkout in PKR</span>');
+ if($('#fxBar'))$('#fxBar').innerHTML=fxHtml;
+ if($('#fxBarMobile'))$('#fxBarMobile').innerHTML=fxHtml;
  const occHtml=OCC.map(o=>`<button data-occ="${esc(o[0])}" class="${o[3]||''}"><i class="${o[3]||''}">${icon(o[2])}</i>${esc(o[0])}</button>`).join('');
  if($('#occGrid'))$('#occGrid').innerHTML=occHtml;
  if($('#occGrid2'))$('#occGrid2').innerHTML=occHtml;
  if($('#qsArea'))$('#qsArea').innerHTML=areaOptions(S.area);
  if($('#qsOcc'))$('#qsOcc').innerHTML='<option value="">Any occasion</option>'+OCC.map(o=>`<option>${esc(o[0])}</option>`).join('');
+ if($('#qsBud'))$('#qsBud').innerHTML='<option value="">Any budget</option>'+BUDGET.map(b=>`<option value="${b[0]}">${b[0]==='luxe'?rs(5000)+' and up':'Under '+rs(+b[0])}</option>`).join('');
  if($('#qsDate')&&!$('#qsDate').value)$('#qsDate').value=addDays(hourNow()<CUT?0:1);
 }
 
@@ -461,7 +472,7 @@ function renderProduct(id){
    <h2 style="margin-bottom:6px">${esc(p.n)}</h2>
    <p class="muted">${esc(p.d)}</p>
    <div class="price" id="pdPrice">${rs(unit*pd.qty)}</div>
-   ${S.fx&&S.fx!=='PKR'?`<p class="fx">${fxLabel(unit*pd.qty)} · indicative conversion, ${FX.asOf} mid-rate, not a live quote</p>`:''}
+   ${fxNote()}
    <div class="meta-list">
     <div><b>Size</b> ${esc(size)}${wt?' · '+esc(wt):''}${serve?' · serves '+esc(serve):''}</div>
     <div><b>Earliest delivery</b> ${esc(fullLabel(ready))}${leadOf(p)?` · needs ${leadOf(p)} day${leadOf(p)>1?'s':''} prep`:''}</div>
@@ -612,12 +623,12 @@ function sumBox(){
  <p class="muted small" style="margin:-4px 0 8px">Discount codes can be entered on Shopify checkout.</p>
  <div class="tot"><span>Subtotal</span><span>${rs(f.s)}</span></div>${f.disc?`<div class="tot" style="color:var(--ok)"><span>Promo FUDJ10</span><span>−${rs(f.disc)}</span></div>`:''}<div class="tot"><span>Delivery to ${esc(S.area)}</span><span>${f.base?rs(f.base):'Free'}</span></div>${f.mid?`<div class="tot"><span>Midnight slot</span><span>${rs(f.mid)}</span></div>`:''}${f.exp?`<div class="tot"><span>Express slot</span><span>${rs(f.exp)}</span></div>`:''}${f.card?`<div class="tot"><span>Designer card</span><span>${rs(f.card)}</span></div>`:''}<div class="tot big"><span>Total</span><span>${rs(f.total)}</span></div>
  <button class="full" id="placeOrder" style="margin-top:12px">Continue to Shopify Checkout</button>
- <p class="muted small" style="margin:8px 0 0;text-align:center">No account needed. You'll confirm payment on FUDJ Bakers Shopify.</p></div>`;
+ ${fxNote()}
+ <p class="muted small" style="margin:8px 0 0;text-align:center">No account needed. Shopify checkout is charged in PKR.</p></div>`;
 }
 function readCo(){$$('#co [data-f]').forEach(e=>{S.co.f[e.dataset.f]=e.type==='checkbox'?e.checked:e.value});save()}
 function renderCheckout(){
  if(!S.cart.length){$('#co').innerHTML=`<div class="empty"><h2>Your cart is empty</h2><p class="muted">Add something first.</p><a class="btn" href="#shop">Go to the shop</a></div>`;return}
- pixel('InitiateCheckout',{value:sub(),currency:'PKR',num_items:count()});
  const c=S.co,F=c.f,v=k=>esc(F[k]??'');
  if(onlyBread())c.gift=false;
  if(c.gift&&c.pay==='cod'&&!F.allowCod)c.pay='bank';
@@ -693,13 +704,12 @@ function placeOrder(){
  catch(err){$('#coErr').textContent=err.message||'This cart could not be sent to Shopify checkout.';return}
  if(c.gift&&c.f.saveplan&&c.f.rname)S.plan.push({id:'p'+Date.now(),name:c.f.rname,rel:'',occ:S.occ||'Birthday',md:md(c.date),rem:'3',wa:true});
  save();
- pixel('InitiateCheckout',{value:built.total,currency:'PKR',num_items:built.lines.reduce((s,l)=>s+l.qty,0),content_ids:built.lines.map(l=>l.id)});
  window.location.href=built.url;
 }
 function orderText(o){
  const F=o.co.f,L=[`FUDJ order ${o.no}`,''];
- o.items.forEach(l=>{const p=byId(l.id);if(l.buy){L.push(`Buy it for me: ${l.buy.what}${l.buy.store?' from '+l.buy.store:''}. Item budget ${rs(l.buy.budget)}, service ${rs(l.buy.fee)}${l.buy.wrap?', gift wrap':''}. Estimate ${rs(lineTotal(l))}`);return}if(l.decor){const d=l.decor;L.push(`Decoration: ${d.type} in ${d.area} on ${d.date}, ${d.window}. Setup fee ${rs(5000)}. Supplies est. ${rs(d.estMin)}-${rs(d.estMax)} at actual cost after approval. Theme: ${d.palette}${d.notes?'. Notes: '+d.notes:''}${d.supplies.length?'. Supplies: '+d.supplies.join(', '):''}`);return}L.push(`${l.qty} x ${p.n}, ${l.size}${l.opt?' ('+l.opt+')':''}${l.msg?', "'+l.msg+'"':''}${p.photo?(l.photo?', photo added in the app':', photo to follow'):''}${l.design?`, card front "${l.design.front}"${l.design.to?' for '+l.design.to:''}${l.design.photo?' with photo':''}, ${FONTS[l.design.font]?.[0]||'Script'} font${l.design.from?', signed '+l.design.from:''}`:''}: ${rs(lineTotal(l))}`)});
- L.push('',`Total: ${rs(o.fees.total)} (${payName[o.co.pay]})`,`From: ${F.name}, ${F.phone}`);
+ o.items.forEach(l=>{const p=byId(l.id);if(l.buy){L.push(`Buy it for me: ${l.buy.what}${l.buy.store?' from '+l.buy.store:''}. Item budget ${pkr(l.buy.budget)}, service ${pkr(l.buy.fee)}${l.buy.wrap?', gift wrap':''}. Estimate ${pkr(lineTotal(l))}`);return}if(l.decor){const d=l.decor;L.push(`Decoration: ${d.type} in ${d.area} on ${d.date}, ${d.window}. Setup fee ${pkr(5000)}. Supplies est. ${pkr(d.estMin)}-${pkr(d.estMax)} at actual cost after approval. Theme: ${d.palette}${d.notes?'. Notes: '+d.notes:''}${d.supplies.length?'. Supplies: '+d.supplies.join(', '):''}`);return}L.push(`${l.qty} x ${p.n}, ${l.size}${l.opt?' ('+l.opt+')':''}${l.msg?', "'+l.msg+'"':''}${p.photo?(l.photo?', photo added in the app':', photo to follow'):''}${l.design?`, card front "${l.design.front}"${l.design.to?' for '+l.design.to:''}${l.design.photo?' with photo':''}, ${FONTS[l.design.font]?.[0]||'Script'} font${l.design.from?', signed '+l.design.from:''}`:''}: ${pkr(lineTotal(l))}`)});
+ L.push('',`Total: ${pkr(o.fees.total)} (${payName[o.co.pay]})`,`From: ${F.name}, ${F.phone}`);
  if(o.co.gift){L.push(`To: ${F.rname}, ${F.rphone}`);if(F.unknownAddr)L.push('Address: sender asked FUDJ to collect it from the recipient');if(F.note)L.push(`Card: "${F.note}"${F.from&&!F.anon?', '+F.from:''}`);if(o.co.card)L.push(`Card design: ${byId(o.co.card).n}`);L.push(F.surprise!==false?'Keep it a surprise':'OK to call ahead');if(F.anon)L.push('Anonymous gift')}
  L.push(`Address: ${F.unknownAddr?'To be collected':F.addr}, ${o.area}, Lahore`,`When: ${o.day}, ${o.co.slot}`);if(F.landmark)L.push(`Landmark: ${F.landmark}`);if(F.notes)L.push(`Rider note: ${F.notes}`);if(F.email)L.push(`Email: ${F.email}`);
  return L.join('\n');
@@ -714,7 +724,7 @@ function renderConfirmed(){
  <p class="lbl" style="text-align:left">Your gift</p>${giftScene(o.items,{cap:esc((o.co.gift&&o.co.f.rname?'For '+o.co.f.rname:'Your order')+' · '+shortLabel(o.date)+', '+o.co.slot),card:o.co.gift?o.co.card:'',note:o.co.gift?o.co.f.note:''})}
  ${trackHtml(0,o.items.some(l=>l.buy))}
  <div class="nav2"><a class="btn" href="${wa(orderText(o))}" target="_blank" rel="noopener">Send a copy on WhatsApp</a><a class="btn ghost" href="#track-${o.no}">Track this order</a></div>
- <p class="muted small" style="margin-top:12px">${o.concierge?'No Shopify checkout was opened because this request has no catalog items to charge yet.':'Paid catalog orders continue on Shopify checkout.'} Tracking on this page is local/demo, stored in this browser.</p></div>`;
+ <p class="muted small" style="margin-top:12px">${o.concierge?'No Shopify checkout was opened because this request has no catalog items to charge yet.':'Paid catalog orders continue on Shopify checkout.'} Track this order with your FUDJ order number, or ask us on WhatsApp.</p></div>`;
 }
 
 /* ---------- FUDJ Card Studio ---------- */
@@ -990,13 +1000,12 @@ function admList(){
 
 /* ---------- tracking ---------- */
 function renderTrack(no){
- const o=no?allOrders().find(x=>x.no===no):(S.orders[0]?normC(S.orders[0]):null);
- const demoNo=(demoOrders()[0]||{}).no||'';
- const form=`<form id="trkForm" class="panel" novalidate style="margin-top:18px"><h3>${o?'Track another order':'Track your order'}</h3><label class="f"><span>Order code</span><input id="trkNo" placeholder="FJ- followed by the code from checkout"></label><div class="err" id="trkErr"></div><button class="full" type="submit">Track order</button><p class="muted small" style="margin:8px 0 0">Local/demo tracking. Try ${esc(demoNo)} or a saved order code from this browser. Live backend tracking is not connected.</p></form>`;
- if(!o){$('#trk').innerHTML=(no?`<h2>Track your order</h2><p class="err">We could not find ${esc(no)} in this preview.</p>`:'<h2>Track your order</h2><p class="note">Tracking here is local/demo until a live order backend is connected.</p>')+form;return}
+ const o=no?S.orders.map(normC).find(x=>x.no===no):(S.orders[0]?normC(S.orders[0]):null);
+ const form=`<form id="trkForm" class="panel" novalidate style="margin-top:18px"><h3>${o?'Track another order':'Track your order'}</h3><label class="f"><span>FUDJ order number</span><input id="trkNo" placeholder="FJ- followed by your order number"></label><div class="err" id="trkErr"></div><button class="full" type="submit">Track order</button><p class="muted small" style="margin:8px 0 0">Enter the FUDJ order number from checkout or your confirmation message. For help, WhatsApp us with that number.</p></form>`;
+ if(!o){$('#trk').innerHTML=(no?`<h2>Track your order</h2><p class="err">We could not find ${esc(no)}. Check the FUDJ order number, or message us on WhatsApp.</p>`:'<h2>Track your order</h2><p class="note">Track with your FUDJ order number. WhatsApp support is available if you need an update.</p>')+form;return}
  const st=stOf(o),bl=o.items.find(l=>l.buy),rc=S.rcpt[o.no];
  const step=bl?st:Math.min(5,st);
- $('#trk').innerHTML=`<h2>Order ${o.no}</h2><p class="note">Local/demo tracking for this browser. Live rider GPS is not connected.</p><p class="muted">${o.rname?'Gift for '+esc(o.rname)+', ':''}${esc(fullLabel(o.date))}, ${esc(o.slot)}</p><span class="pill ${STCLS[Math.min(stage(o),STCLS.length-1)]}">${stList(o)[st]}</span>${bl?`<p class="small" style="margin:10px 0 0"><b>Buy it for me:</b> ${esc(bl.buy.what)}${rc?`. Paid ${rs(rc)} at the shop.`:''}</p>`:''}${trackHtml(step,!!bl)}<p class="muted small">Message us on WhatsApp if you need to change it. Shopping stays self-service.</p><div class="nav2"><a class="btn ghost" href="${wa('Hi FUDJ, about my order '+o.no)}" target="_blank" rel="noopener">Ask about this order</a>${o.mine?`<button data-reorder="${o.no}">Order again</button>`:''}</div>${form}`;
+ $('#trk').innerHTML=`<h2>Order ${o.no}</h2><p class="note">Status for FUDJ order ${esc(o.no)}. Message us on WhatsApp if you need a delivery update.</p><p class="muted">${o.rname?'Gift for '+esc(o.rname)+', ':''}${esc(fullLabel(o.date))}, ${esc(o.slot)}</p><span class="pill ${STCLS[Math.min(stage(o),STCLS.length-1)]}">${stList(o)[st]}</span>${bl?`<p class="small" style="margin:10px 0 0"><b>Buy it for me:</b> ${esc(bl.buy.what)}${rc?`. Paid ${rs(rc)} at the shop.`:''}</p>`:''}${trackHtml(step,!!bl)}<p class="muted small">Message us on WhatsApp if you need to change it. Shopping stays self-service.</p><div class="nav2"><a class="btn ghost" href="${wa('Hi FUDJ, about my order '+o.no)}" target="_blank" rel="noopener">Ask about this order</a>${o.mine?`<button data-reorder="${o.no}">Order again</button>`:''}</div>${form}`;
 }
 
 /* ---------- birthday planner ---------- */
@@ -1013,7 +1022,7 @@ function renderPlanner(){
    <label class="f"><span>Remind me</span><select id="pRem">${Object.entries(REMS).map(([k,t])=>`<option value="${k}" ${k==='3'?'selected':''}>${t}</option>`).join('')}</select></label>
    <label class="check"><input type="checkbox" id="pWa" checked> Send the reminder on WhatsApp</label>
    <div class="err" id="pErr"></div><button class="full" type="submit">Save date</button>
-   <p class="muted small" style="margin:8px 0 0">Demo: dates are saved on this device only and no reminder is sent.</p>
+   <p class="muted small" style="margin:8px 0 0">Dates are saved on this device. We can also remind you on WhatsApp before the day.</p>
   </form>
  </div><div>
   <div class="panel">${calHtml('',{month:planM,marks,attr:'pcal',nav:'pnav'})}<p class="muted small" style="margin:8px 0 0">Pink days have a saved date. Tap any other day to add it.</p></div>
@@ -1110,12 +1119,13 @@ function renderAbroad(){
  const picks=['fudge','giftbox','h-classic','basque'].map(byId);
  $('#abv').innerHTML=`<h2>Sending from abroad</h2>
  <p class="muted">For overseas Pakistanis in the UAE, UK, USA, Canada, KSA and Europe. You order from anywhere. We deliver to family in Lahore. Checkout prices stay in PKR.</p>
- <div class="note">Optional currency display is an indicative conversion using mid-market rates from ${FX.asOf}: 1 USD ≈ Rs ${FX.USD}, 1 AED ≈ Rs ${FX.AED}, 1 GBP ≈ Rs ${FX.GBP}. Banks and card issuers use their own rates.</div>
+ <div class="note">Optional currency display is an indicative conversion using mid-market rates from ${FX.asOf}: 1 USD ≈ Rs ${FX.USD}, 1 AED ≈ Rs ${FX.AED}, 1 GBP ≈ Rs ${FX.GBP}, 1 CAD ≈ Rs ${FX.CAD}. Banks and card issuers use their own rates. Shopify checkout is charged in PKR.</div>
  <p class="lbl" style="margin-top:14px">Show prices as</p>
- <div class="chips"><button data-fx="PKR" class="${S.fx==='PKR'||!S.fx?'on':''}">PKR</button><button data-fx="USD" class="${S.fx==='USD'?'on':''}">PKR + USD</button><button data-fx="AED" class="${S.fx==='AED'?'on':''}">PKR + AED</button><button data-fx="GBP" class="${S.fx==='GBP'?'on':''}">PKR + GBP</button></div>
+ <div class="chips" id="fxAbroad">${fxButtons()}</div>
+ ${fxNote()}
  <div class="grid">${picks.map(p=>card(p)).join('')}</div>
  <div class="panel" style="margin-top:18px"><h3>How it works</h3>
-  <ol class="inc"><li>Pick a gift and choose Send as a Gift at checkout.</li><li>Continue to Shopify Checkout and pay as the sender. Address-free gifts stay sender-paid.</li><li>If you do not have the address, tick “Send without knowing the recipient's address”.</li><li>Track with the high-entropy order code. This preview uses local/demo tracking.</li></ol>
+  <ol class="inc"><li>Pick a gift and choose Send as a Gift at checkout.</li><li>Continue to Shopify Checkout and pay as the sender. Address-free gifts stay sender-paid.</li><li>If you do not have the address, tick “Send without knowing the recipient's address”.</li><li>Track with your FUDJ order number, or ask us on WhatsApp.</li></ol>
   <a class="btn" href="#gifts">Send a gift</a>
  </div>`;
 }
@@ -1269,7 +1279,7 @@ function route(){
  refreshCart();window.scrollTo(0,0);
 }
 const occHash=o=>'occ-'+o.toLowerCase().replace(/ /g,'-');
-function rerenderCurrent(){const h=location.hash.slice(1)||'home';if(h==='home')renderHome();else if(h.startsWith('shop')||h.startsWith('occ-')||h==='gifts'||h.startsWith('budget-')||h.startsWith('for-')||h==='saved')renderShop();else if(h.startsWith('product-')){grabPd();renderProduct(pd?.id||h.slice(8))}else if(h==='checkout'){readCo();renderCheckout()}}
+function rerenderCurrent(){const h=location.hash.slice(1)||'home';if(h==='home')renderHome();else if(h.startsWith('shop')||h.startsWith('occ-')||h==='gifts'||h.startsWith('budget-')||h.startsWith('for-')||h==='saved')renderShop();else if(h.startsWith('product-')){grabPd();renderProduct(pd?.id||h.slice(8))}else if(h==='checkout'){readCo();renderCheckout()}else if(h==='abroad')renderAbroad();else if(h==='finder')renderFinder();else if(h==='box')renderBox();else if(h==='custom')renderCustom();else if(h==='decor')renderDecor();else if(h.startsWith('studio'))renderStudio();else if(h==='buy')renderBuy();else if(h==='preview')renderPreview()}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
@@ -1304,7 +1314,7 @@ document.addEventListener('click',e=>{
  if(d.dtype){grabDecor();decor.type=d.dtype;decor.sup=[...decorSetup().sup];renderDecor();document.getElementById('dDate')?.scrollIntoView({block:'center'});return}
  if(t.id==='dAdd'){addDecor();return}
  if(t.id==='ckAdd'){if($('#ckWrite'))cake.write=$('#ckWrite').value;if($('#ckWhen'))cake.when=$('#ckWhen').value;if(offOf(cake.when)<2){toast('Custom cakes need 48 hours');return}pushLine({id:'customcake',si:0,size:cake.size+' · '+cake.flav,price:cakePrice(),qty:1,msg:cake.write,opt:[cake.shape,cake.frost,cake.col,cake.theme,cake.top].join(', '),photo:cake.photo});toast('Custom cake quote added. Kitchen approval follows.');openCart();return}
- if(d.fx){S.fx=d.fx;save();renderAbroad();return}
+ if(d.fx){S.fx=FXLIST.includes(d.fx)?d.fx:'PKR';save();renderStatic();refreshCart();rerenderCurrent();if($('#v-abroad').classList.contains('show'))renderAbroad();if($('#v-finder').classList.contains('show'))renderFinder();if($('#v-box').classList.contains('show'))renderBox();if($('#v-custom').classList.contains('show'))renderCustom();if($('#v-decor').classList.contains('show'))renderDecor();if($('#v-studio').classList.contains('show'))renderStudio();if($('#v-buy').classList.contains('show'))renderBuy();if($('#v-preview').classList.contains('show'))renderPreview();if($('#cart').classList.contains('show'))drawCart();return}
  if(d.smode){studio.mode=d.smode==='adv'?'adv':'quick';renderStudio();return}
  if(d.sugg){const l=selLayer();if(l&&l.t==='text'){l.v=d.sugg;sCommit();renderStudio()}return}
  if(d.spg){studio.page=d.spg;studio.sel=null;studio.pf='';renderStudio();return}
@@ -1417,12 +1427,12 @@ const req=(ids,err)=>{const ok=ids.every(i=>$('#'+i).value.trim());ids.forEach(i
 $('#corpForm').addEventListener('submit',e=>{e.preventDefault();if(!req(['cCo','cName','cPhone','cDate'],'cErr'))return;formDone($('#cDone'),`CORPORATE QUOTE\nCompany: ${$('#cCo').value}\nName: ${$('#cName').value}\nWhatsApp: ${$('#cPhone').value}\nBoxes: ${$('#cQty').value} x ${$('#cBox').value}\nDate: ${$('#cDate').value}`)});
 $('#tradeForm').addEventListener('submit',e=>{e.preventDefault();if(!req(['tBiz','tName','tPhone','tArea'],'tErr'))return;formDone($('#tDone'),`${tradeType==='sample'?'FREE SAMPLE BOX':'WHOLESALE QUOTE'}\nBusiness: ${$('#tBiz').value}\nName: ${$('#tName').value}\nWhatsApp: ${$('#tPhone').value}\nArea: ${$('#tArea').value}\nNeeds: ${$('#tNeed').value}`)});
 document.addEventListener('submit',e=>{
- if(e.target.id==='trkForm'){e.preventDefault();const v=$('#trkNo').value.trim().toUpperCase();if(allOrders().some(o=>o.no===v))location.hash='track-'+v;else $('#trkErr').textContent='We could not find that order number in this demo.'}
+ if(e.target.id==='trkForm'){e.preventDefault();const v=$('#trkNo').value.trim().toUpperCase();if(S.orders.some(o=>o.no===v))location.hash='track-'+v;else $('#trkErr').textContent='We could not find that FUDJ order number. Check the number, or message us on WhatsApp.'}
  if(e.target.id==='quickSel'){e.preventDefault();S.area=canonArea($('#qsArea').value);if($('#qsOcc').value)S.occ=$('#qsOcc').value;if($('#qsDate').value){S.co.date=$('#qsDate').value;S.planning=S.planning||null}save();renderStatic();const bud=$('#qsBud').value;location.hash=bud?'budget-'+bud:(S.occ?occHash(S.occ):'gifts');return}
  if(e.target.id==='planForm'){e.preventDefault();const n=$('#pName').value.trim(),dt=$('#pDate').value;$('#pName').classList.toggle('bad',!n);$('#pDate').classList.toggle('bad',!dt);if(!n||!dt){$('#pErr').textContent='Please add a name and a date.';return}
   const rem=$('#pRem').value;S.plan.push({id:'p'+Date.now(),name:n,rel:$('#pRel').value,occ:$('#pOcc').value,md:md(dt),rem,wa:$('#pWa').checked});save();['pName','pDate'].forEach(i=>$('#'+i).value='');renderPlanner();toast(`Saved. We'll remind you ${REMS[rem]}.`)}
 });
 addEventListener('hashchange',route);
 
-const start=d=>{if(d&&Array.isArray(d.cart))S=Object.assign(blank(),d);if(!Array.isArray(S.fav))S.fav=[];if(!S.fx)S.fx='PKR';S.area=canonArea(S.area);if(S.co&&S.co.f&&S.co.f.area)S.co.f.area=canonArea(S.co.f.area);renderStatic();route();setInterval(renderStrip,60000)};
+const start=d=>{if(d&&Array.isArray(d.cart))S=Object.assign(blank(),d);if(!Array.isArray(S.fav))S.fav=[];if(!FXLIST.includes(S.fx))S.fx='PKR';S.area=canonArea(S.area);if(S.co&&S.co.f&&S.co.f.area)S.co.f.area=canonArea(S.co.f.area);renderStatic();route();setInterval(renderStrip,60000)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
