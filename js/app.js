@@ -542,7 +542,7 @@ function renderProduct(id){
  if(p.custom){location.replace('#custom');return}
  if(!pd||pd.id!==id){const wasCard=pd&&CARDS.includes(pd.id),prevNote=wasCard?pd.note:null;let cd=null;
   if(CARDS.includes(id)){cd=wasCard?{...pd.cd}:{front:p.at,to:S.co.gift&&S.co.f.rname||'',from:'',font:'script',col:'',photo:'',side:'front'};if(wasCard&&pd.cd.front===byId(pd.id).at)cd.front=p.at}
-  pd={id,size:S.sel[id]??0,qty:1,msg:'',opt:optOf(id),photo:'',later:false,text:'',note:prevNote??(p.note?(OCC.find(o=>o[0]===S.occ)?.[1]||''):''),bld:p.build?[0,2,5,8]:[],ask:'',cd,flav:p.flav?p.flav[0][0]:'',addons:[]}}
+  pd={id,size:S.sel[id]??0,qty:1,msg:'',opt:optOf(id),photo:'',later:false,text:'',mugSrc:'',mugEdit:null,note:prevNote??(p.note?(OCC.find(o=>o[0]===S.occ)?.[1]||''):''),bld:p.build?[0,2,5,8]:[],ask:'',cd,flav:p.flav?p.flav[0][0]:'',addons:[]}}
  pixel('ViewContent',{content_ids:[p.id],content_name:p.n,content_type:'product',value:unitOf(p),currency:'PKR'});
  const cat=CATS.find(c=>c[0]===p.c)[1],unit=unitOf(p),isCake=p.c==='cakes';
  const media=pdMedia(p);
@@ -577,7 +577,7 @@ function renderProduct(id){
    ${p.msg?`<label class="f"><span>Message on the cake (optional) <span class="muted" id="msgCount">${30-pd.msg.length} letters left</span></span><input id="pdMsg" maxlength="30" value="${esc(pd.msg)}" placeholder="Happy birthday Hira"></label>`:''}
    ${p.ask?`<label class="f"><span>${esc(p.ask)}</span><input id="pdAsk" maxlength="${p.askMax}" inputmode="numeric" value="${esc(pd.ask)}" placeholder="21"></label>`:''}
    ${p.note?designer(p):''}
-   ${p.photo?`<p class="lbl">Your photo</p><div class="up"><div class="pv">${pd.photo?`<img src="${pd.photo}" alt="">`:icon('M4 7h3l2-3h6l2 3h3v13H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z')}</div><div style="flex:1"><label class="btn ghost" for="pdFile" style="min-height:40px;padding:8px 14px">${pd.photo?'Change photo':'Upload a photo'}</label><input type="file" id="pdFile" accept="image/*" class="vh"><p class="muted small" style="margin:6px 0 0">${pd.photo?'Looks good. You can see it on the preview.':'JPG or PNG from your phone.'}</p></div></div>
+   ${p.photo==='mug'?mugPhotoFields():p.photo?`<p class="lbl">Your photo</p><div class="up"><div class="pv">${pd.photo?`<img src="${pd.photo}" alt="">`:icon('M4 7h3l2-3h6l2 3h3v13H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z')}</div><div style="flex:1"><label class="btn ghost" for="pdFile" style="min-height:40px;padding:8px 14px">${pd.photo?'Change photo':'Upload a photo'}</label><input type="file" id="pdFile" accept="image/*" class="vh"><p class="muted small" style="margin:6px 0 0">${pd.photo?'Looks good. You can see it on the preview.':'JPG or PNG from your phone.'}</p></div></div>
    <label class="check"><input type="checkbox" id="pdLater" ${pd.later?'checked':''}> I'll send the photo on WhatsApp after I order</label>
    <label class="f" style="margin-top:8px"><span>Text under the photo (optional)</span><input id="pdText" maxlength="30" value="${esc(pd.text)}" placeholder="Best Abbu ever"></label>`:''}
    <div class="qrow"><div class="qty"><button data-pq="-1" aria-label="One less">−</button><span>${pd.qty}</span><button data-pq="1" aria-label="One more">+</button></div><button class="full" id="pdAdd">Add to cart · ${rs(unit*pd.qty)}</button></div>
@@ -594,7 +594,19 @@ function renderProduct(id){
  <div class="grid" style="margin-bottom:30px">${P.filter(x=>x.id!==p.id&&x.c===p.c).slice(0,4).map(card).join('')}</div>`;
  document.body.classList.add('pdp-open');
  const st=$('#pdpSticky');if(st)st.innerHTML=`<button class="full" id="pdAddSticky">Add to cart · ${rs(unit*pd.qty)}</button>`;
+ if(p.photo==='mug')window.FUDJ_MUG_STUDIO?.bindDropZone();
 }
+function mugPhotoFields(){
+ return `<p class="lbl">Mug Image</p><div class="up mug-up" id="mugDrop"><div class="pv">${pd.photo?`<img src="${pd.photo}" alt="Mug photo preview">`:icon('M4 7h3l2-3h6l2 3h3v13H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z')}</div><div class="mug-up-actions"><div class="mug-up-btns"><label class="btn ghost" for="pdCam">Take Photo</label><label class="btn ghost" for="pdFile">${pd.photo?'Choose from Gallery':'Choose from Gallery'}</label>${pd.photo?'<button type="button" class="ghost" id="pdEditPhoto">Edit Photo</button>':''}</div><input type="file" id="pdCam" accept="image/*" capture="environment" class="vh"><input type="file" id="pdFile" accept="image/*" class="vh"><p class="muted small" style="margin:6px 0 0">${pd.photo?'Print-ready photo applied. Edit it anytime without uploading again.':'Take a photo or choose one from your gallery. JPG or PNG from your phone.'} <span class="drop-hint">You can also drag a photo here.</span></p></div></div>
+   <label class="check"><input type="checkbox" id="pdLater" ${pd.later?'checked':''}> I'll send the photo on WhatsApp after I order</label>
+   <label class="f" style="margin-top:8px"><span>Text under the photo (optional)</span><input id="pdText" maxlength="30" value="${esc(pd.text)}" placeholder="Best Abbu ever"></label>`;
+}
+window.FUDJ_ON_MUG_PHOTO=payload=>{
+ if(!pd)return;
+ grabPd();
+ pd.photo=payload.photo;pd.later=false;pd.mugSrc=payload.src;pd.mugEdit=payload.edit;
+ renderProduct(pd.id);toast('Photo ready for the mug');
+};
 function pdMedia(p){
  if(p.photo)return photoMock(p,pd.photo,pd.text);
  if(pd.cd)return pd.cd.side==='in'?cardInside(pd.cd,pd.note):cardFront(p.art,pd.cd);
@@ -631,7 +643,7 @@ function addFromPd(){
  else if(p.flav){const price=unitOf(p);pushLine({id:p.id,si:pd.size,size:p.sz[pd.size][0]+(pd.flav?' · '+pd.flav:''),price,qty:pd.qty,msg:(pd.msg||'').trim(),opt:pd.flav||''})}
  else{S.opt[p.id]=pd.opt;const m=(p.msg?pd.msg:p.note?pd.note:p.ask?pd.ask:'').trim();addOne(p.id,pd.size,pd.qty,m||undefined)}
  pixel('AddToCart',{content_ids:[p.id],content_name:p.n,value:unitOf(p)*pd.qty,currency:'PKR'});
- toast(p.n+' added to cart');pd.qty=1;if(p.photo){pd.photo='';pd.text='';pd.later=false}renderProduct(p.id);
+ toast(p.n+' added to cart');pd.qty=1;if(p.photo){pd.photo='';pd.text='';pd.later=false;pd.mugSrc='';pd.mugEdit=null}renderProduct(p.id);
 }
 
 /* ---------- cart drawer + sticky bar ---------- */
@@ -662,7 +674,7 @@ function drawCart(){
  ${S.cart.some(l=>!byId(l.id).bread)?'<a class="btn ghost full" href="#preview" style="margin-top:10px">See your gift</a>':''}<button class="full" data-go="checkout" style="margin-top:8px">Checkout · ${rs(s+(left?feeOf(S.area):0))}</button>`;
 }
 function openCart(){drawCart();$('#cart').classList.add('show');$('#cart').setAttribute('aria-hidden','false');$('#shade').classList.add('show')}
-function closeAll(){$('#cart').classList.remove('show');$('#cart').setAttribute('aria-hidden','true');$('#areaSheet').classList.remove('show');$('#shade').classList.remove('show')}
+function closeAll(){$('#cart').classList.remove('show');$('#cart').setAttribute('aria-hidden','true');$('#areaSheet').classList.remove('show');$('#shade').classList.remove('show');if(window.FUDJ_MUG_STUDIO?.isOpen())FUDJ_MUG_STUDIO.close()}
 
 /* ---------- calendar ---------- */
 const hasCustomCake=()=>S.cart.some(l=>l.id==='customcake'||byId(l.id)?.custom);
@@ -1387,6 +1399,7 @@ document.addEventListener('click',e=>{
  if(d.popt!==undefined){grabPd();pd.opt=d.popt;renderProduct(pd.id);return}
  if(d.pq){grabPd();pd.qty=Math.max(1,pd.qty+ +d.pq);renderProduct(pd.id);return}
  if(t.id==='pdAdd'||t.id==='pdAddSticky'){addFromPd();return}
+ if(t.id==='pdEditPhoto'){grabPd();if(pd.mugSrc)FUDJ_MUG_STUDIO.openExisting(pd.mugSrc,pd.mugEdit);else if(pd.photo)FUDJ_MUG_STUDIO.openExisting(pd.photo,pd.mugEdit);return}
  if(d.flav){grabPd();pd.flav=d.flav;renderProduct(pd.id);return}
  if(d.fstep){finder.step=Math.max(0,Math.min(4,finder.step+ +d.fstep));renderFinder();return}
  if(d.fw!==undefined){finder.who=d.fw;renderFinder();return}
@@ -1480,7 +1493,7 @@ document.addEventListener('change',e=>{
  if(t.id==='dCake'||t.id==='dCard'||t.id==='dOcc'||t.id==='dArea'||t.id==='dDate'||t.id==='dWin'){grabDecor();renderDecor()}
  if(t.id==='dFile'&&t.files[0])readPhoto(t.files[0],url=>{decor.photo=url},renderDecor);
  if(t.dataset.lmsg!==undefined){S.cart[+t.dataset.lmsg].msg=t.value.trim();save()}
- if(t.id==='pdFile'&&t.files[0])readPhoto(t.files[0]);
+ if((t.id==='pdFile'||t.id==='pdCam')&&t.files[0]){const file=t.files[0];t.value='';if(pd&&byId(pd.id)?.photo==='mug'){FUDJ_MUG_STUDIO.openFromFile(file);return}if(t.id==='pdFile')readPhoto(file);return}
  if(t.id==='cdFile'&&t.files[0])readPhoto(t.files[0],url=>{pd.cd.photo=url;pd.cd.side='front'});
  if(t.dataset.bld!==undefined){grabPd();renderProduct(pd.id)}
  if(t.dataset.stsel){const o=allOrders().find(x=>x.no===t.dataset.stsel);S.st[t.dataset.stsel]=+t.value;save();admList();toast(t.dataset.stsel+' is now '+stList(o)[+t.value].toLowerCase())}
@@ -1510,7 +1523,7 @@ document.addEventListener('input',e=>{
  if(t.id==='lyRot'){selLayer().r=+t.value;drawStage()}
  if(t.id==='bBudget'||t.id==='bWhat')buyCalc();
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(window.FUDJ_MUG_STUDIO?.isOpen()){FUDJ_MUG_STUDIO.close();return}closeAll()}});
 document.addEventListener('click',e=>{if(!studio)return;if(e.target.closest('[data-repl]'))studio.repl=true;else if(e.target.closest('label[for="stFile"]'))studio.repl=false},true);
 $('#shade').onclick=closeAll;
 let tradeType='sample';
