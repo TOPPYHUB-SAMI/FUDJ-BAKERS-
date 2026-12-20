@@ -1281,7 +1281,7 @@ document.addEventListener('click',e=>{
  if(d.fav){const i=S.fav.indexOf(d.fav);if(i<0){S.fav.push(d.fav);toast('Saved. Find it under the heart at the top.')}else S.fav.splice(i,1);save();$('#favCount').textContent=S.fav.length||'';if(shopFav&&$('#v-shop').classList.contains('show'))renderShop();else rerenderCard(d.fav);return}
  if(d.combo){const c=COMBOS[+d.combo];c[1].forEach(([id,si])=>addOne(id,si));c[1].forEach(([id])=>rerenderCard(id));toast(c[0]+' added to cart');openCart();return}
  if(d.go){grabPd();if(t.tagName!=='A'){e.preventDefault();location.hash=d.go}else closeAll();return}
- if(d.cat){if(d.cat==='decor'){location.hash='decor';return}if(t.closest('#homeCats')&&d.cat==='all'){homeCat='all';renderHome()}else location.hash=d.cat==='all'?'shop':d.cat==='gifts'?'gifts':'shop-'+d.cat;return}
+ if(d.cat){if(d.cat==='decor'){location.hash='decor';return}if(t.closest('#homeCats')){homeCat=d.cat;renderHome()}else location.hash=d.cat==='all'?'shop':d.cat==='gifts'?'gifts':'shop-'+d.cat;return}
  if(d.occ){S.occ=d.occ;delete S.co.f.note;save();location.hash=occHash(d.occ);return}
  if(d.size){grabPd();pd.size=+d.size;renderProduct(pd.id);return}
  if(d.popt!==undefined){grabPd();pd.opt=d.popt;renderProduct(pd.id);return}
