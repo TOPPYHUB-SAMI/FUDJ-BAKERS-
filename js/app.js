@@ -98,7 +98,7 @@ const CARDS=['card-wreath','card-cake','card-mehndi','card-balloon','card-lanter
 const BUILD=[['Chocolate fudge cake, 1 lb',1950],['Basque cheesecake, 6 in',3200],['Triple chocolate cookies, box of 6',1750],['Assorted truffles, box of 9',1600],['Chocolate coated dates, box of 12',1900],['Latex balloons, bunch of 10',1200],['Photo mug, photo sent on WhatsApp',1500],['Fresh flowers, small bunch',1800],['Greeting card with your note',300]];
 const SAMPLE={cushion:'balloons1',frame:'candles'};
 const SHOPP=P.filter(p=>p.c!=='service');
-const FONTS={script:['Script','normal','700','"Dancing Script",cursive'],hand:['Handwritten','normal','600','Caveat,cursive'],elegant:['Elegant','italic','600','"Playfair Display",Georgia,serif'],modern:['Bold','normal','700','Fraunces,Georgia,serif'],clean:['Clean','normal','600','Outfit,system-ui,sans-serif'],urdu:['Urdu','normal','600','"Noto Nastaliq Urdu",serif']};
+const FONTS={script:['Script','normal','700','"Dancing Script",cursive'],hand:['Handwritten','normal','600','Caveat,cursive'],elegant:['Elegant','italic','600','"Playfair Display",Georgia,serif'],modern:['Bold','normal','600','"Playfair Display",Georgia,serif'],clean:['Clean','normal','600','"Plus Jakarta Sans",system-ui,sans-serif'],urdu:['Urdu','normal','600','"Noto Nastaliq Urdu",serif']};
 const COLS=[['','Design colour'],['#2a160e','Cocoa'],['#c8102e','Red'],['#1d4ed8','Blue'],['#b8860b','Gold'],['#ffffff','White']];
 const BCOL={'Rainbow':['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93'],'Pastel':['#ffc8dd','#bde0fe','#cdb4db','#ffafcc','#a2d2ff'],'Gold and white':['#e9c46a','#ffffff','#d4a24c'],'Pink and white':['#ff8fab','#ffffff','#ffc2d1'],'Blue and white':['#4dabf7','#ffffff','#a5d8ff']};
 const OCC=[
@@ -234,7 +234,7 @@ function balloonsSvg(bl){
   else if(b.k==='h')sh+=`<path transform="translate(${x-7} ${y-7}) scale(.14)" d="M50 88C20 66 6 50 6 32 6 18 17 8 30 8c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 18-14 34-44 56z" fill="${b.c}"/>`;
   else sh+=`<polygon transform="translate(${x} ${y})" points="0,-7.5 2,-2.4 7.4,-2.3 3.2,1 4.6,6.3 0,3.3 -4.6,6.3 -3.2,1 -7.4,-2.3 -2,-2.4" fill="${b.c}" stroke="#0000002a" stroke-width=".3"/>`;
  });
- nums.forEach((b,i)=>{const x=50+(i-(nums.length-1)/2)*24;str+=`<path d="M${x} 34 L50 60" stroke="#8d7b72" stroke-width=".3"/>`;sh+=`<text x="${x}" y="33" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="900" font-size="24" fill="#e2b33c" stroke="#a8761c" stroke-width=".5">${esc(b.t)}</text>`});
+ nums.forEach((b,i)=>{const x=50+(i-(nums.length-1)/2)*24;str+=`<path d="M${x} 34 L50 60" stroke="#8d7b72" stroke-width=".3"/>`;sh+=`<text x="${x}" y="33" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="900" font-size="24" fill="#e2b33c" stroke="#a8761c" stroke-width=".5">${esc(b.t)}</text>`});
  return `<svg class="bsvg" viewBox="0 0 100 62" aria-hidden="true">${str}${sh}</svg>`;
 }
 function giftScene(items,o={}){
@@ -623,7 +623,7 @@ function renderCheckout(){
   </div></div>
   <label class="f" style="margin:12px 0 0"><span>Rider instructions (optional)</span><input data-f="notes" value="${v('notes')}" placeholder="Call the guard first"></label>
  </div>
- <div class="blk"><h3><i>3</i>Add a gift <span class="muted small" style="font:400 13px "DM Sans"">optional</span></h3><div class="minis">${ADDONS.map(a=>mini(byId(a))).join('')}</div></div>
+ <div class="blk"><h3><i>3</i>Add a gift <span class="muted small" style="font:400 13px 'Plus Jakarta Sans',sans-serif">optional</span></h3><div class="minis">${ADDONS.map(a=>mini(byId(a))).join('')}</div></div>
  <div class="blk"><h3><i>4</i>Payment</h3><div class="pay">${PAY.map(p=>`<label><input type="radio" name="pay" value="${p[0]}" ${c.pay===p[0]?'checked':''}><span><b>${p[1]}</b><small>${p[2]}</small></span></label>`).join('')}</div></div>
  <div class="err" id="coErr" role="alert"></div>
  </div>${sumBox()}</div>`;
