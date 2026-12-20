@@ -22,7 +22,7 @@ const seed=(s,i)=>{let h=7;for(const ch of s+':'+i)h=(h*31+ch.charCodeAt(0))>>>0
 
 /* ---------- dummy data ---------- */
 const BASKET=800, MAXAHEAD=90, CAP=6;
-const CATS=[['all','All'],['cakes','Cakes'],['gifts','Gifts'],['hampers','Gift baskets'],['balloons','Balloons'],['cards','Cards'],['personal','Photo gifts'],['choc','Chocolates'],['sweets','Cheesecakes'],['cookies','Cookies'],['boxes','Gift boxes'],['extras','Candles and extras'],['bread','Bread']];
+ const CATS=[['all','All'],['cakes','Cakes'],['gifts','Gifts'],['decor','Decorations'],['hampers','Gift baskets'],['balloons','Balloons'],['cards','Cards'],['personal','Photo gifts'],['choc','Chocolates'],['sweets','Cheesecakes'],['cookies','Cookies'],['boxes','Gift boxes'],['extras','Candles and extras'],['bread','Bread']];
 const GIFTC=['hampers','balloons','cards','personal','choc'];
 const GIFTTILES=[['hampers','Gift baskets','From Rs 5,900, or build your own','hamper'],['balloons','Balloons','Bunches, foil and numbers','balloons2'],['cards','Greeting cards','16 designs, your words and photo',''],['personal','Photo gifts','Mugs, cushions and frames','mug'],['choc','Chocolates','Truffles, dates and bark','truffles']];
 const CDESC='Folded card printed with your message inside and tucked into the gift.';
@@ -80,6 +80,7 @@ const P=[
  {id:'ch-bark',c:'choc',n:'Chocolate Bark Gift Tin',d:'Dark chocolate bark with roasted almonds and dried berries.',art:'pack',col:'#c43d5a',pk:'Berry bark',sz:[['Tin',1350]],occ:['Thank you','Congratulations','Sorry'],pop:45},
  /* concierge */
  {id:'buy',c:'service',n:'Buy it for me',d:'Our rider buys what you ask for from any shop and delivers it with your card.',art:'bag',sz:[['Request',0]],pop:99},
+ {id:'decor',c:'service',n:'Decoration & setup',d:'On-site surprise setup. Rs 5,000 decoration and setup fee, plus supplies at actual cost after your approval.',img:'balloons1',sz:[['Setup fee',5000]],pop:3.1},
  {id:'customcake',c:'cakes',n:'Custom celebration cake',d:'A made-to-order cake from the designer. Complex designs need 48 hours and kitchen approval.',img:'dripcake',sz:[['From 2 lb',4200]],msg:1,custom:1,lead:2,occ:['Birthday','Anniversary','Wedding','Congratulations'],pop:3.2},
  /* extras */
  {id:'x-candles',c:'extras',n:'Birthday Candles, 10',d:'Pastel candles with holders.',ic:'M12 3v4M9 7h6M8 11h8v9H8z',sz:[['Pack',150]],x:1,pop:50},
@@ -98,7 +99,7 @@ const CARDS=['card-wreath','card-cake','card-mehndi','card-balloon','card-lanter
 const BUILD=[['Chocolate fudge cake, 1 lb',1950],['Basque cheesecake, 6 in',3200],['Triple chocolate cookies, box of 6',1750],['Assorted truffles, box of 9',1600],['Chocolate coated dates, box of 12',1900],['Latex balloons, bunch of 10',1200],['Photo mug, photo sent on WhatsApp',1500],['Fresh flowers, small bunch',1800],['Greeting card with your note',300]];
 const SAMPLE={cushion:'balloons1',frame:'candles'};
 const SHOPP=P.filter(p=>p.c!=='service');
-const FONTS={script:['Script','normal','700','"Dancing Script",cursive'],hand:['Handwritten','normal','600','Caveat,cursive'],elegant:['Elegant','italic','600','"Playfair Display",Georgia,serif'],modern:['Bold','normal','700','Fraunces,Georgia,serif'],clean:['Clean','normal','600','Outfit,system-ui,sans-serif'],urdu:['Urdu','normal','600','"Noto Nastaliq Urdu",serif']};
+const FONTS={script:['Script','normal','700','"Dancing Script",cursive'],hand:['Handwritten','normal','600','Caveat,cursive'],elegant:['Elegant','italic','600','"Playfair Display",Georgia,serif'],modern:['Bold','normal','600','"Playfair Display",Georgia,serif'],clean:['Clean','normal','600','"Plus Jakarta Sans",system-ui,sans-serif'],urdu:['Urdu','normal','600','"Noto Nastaliq Urdu",serif']};
 const COLS=[['','Design colour'],['#2a160e','Cocoa'],['#c8102e','Red'],['#1d4ed8','Blue'],['#b8860b','Gold'],['#ffffff','White']];
 const BCOL={'Rainbow':['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93'],'Pastel':['#ffc8dd','#bde0fe','#cdb4db','#ffafcc','#a2d2ff'],'Gold and white':['#e9c46a','#ffffff','#d4a24c'],'Pink and white':['#ff8fab','#ffffff','#ffc2d1'],'Blue and white':['#4dabf7','#ffffff','#a5d8ff']};
 const OCC=[
@@ -127,15 +128,38 @@ const QMSG={
 const BUDGET=[['1000','Under Rs 1,000','Slices, cards, balloons',0,1000],['2500','Under Rs 2,500','Cakes, cookies, mugs',0,2500],['5000','Under Rs 5,000','Bigger cakes and boxes',0,5000],['luxe','Rs 5,000 and up','Baskets and grand cakes',5000,1e9]];
 const REC=[['her','For her','M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z',['velvet','strawcheese','basque','shortcake','h-classic','b-bouquet','ph-cushion','ch-truffle','card-rose','card-wreath']],['him','For him','M12 3l2.500 5.500L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.500-.500z',['fudge','candles','caramel','cookies','giftbox','ph-mug','ch-bark','card-stars']],['kids','For kids','M12 3a5 5 0 0 1 5 5c0 3-2.500 6-5 6s-5-3-5-6a5 5 0 0 1 5-5zM12 14v7',['drip','fudge','cookies','b-latex','b-num','h-classic','card-kids','card-balloon']],['parents','For parents','M4 11l8-7 8 7v9H4zM10 20v-5h4v5',['tres','caramel','basque','shortcake','ch-dates','ph-frame','h-eid','card-botanic']],['team','For colleagues and teachers','M4 7h16v12H4zM9 7V5h6v2',['cookies','lotus','giftbox','tres','ch-bark','ch-truffle','card-botanic','card-terrazzo']]];
 const COMBOS=[['Birthday surprise',[['fudge',0],['b-latex',0],['x-candles',0]]],['Anniversary evening',[['velvet',0],['b-foil',1],['ch-truffle',0]]],['Thank you box',[['cookies',1],['ch-bark',0],['tres',0]]],['Get well soon',[['shortcake',0],['b-bouquet',0]]],['Eid at home',[['tres',1],['ch-dates',0]]]];
-const AREAS=['DHA','Gulberg','Johar Town','Model Town','Bahria Town','Cantt','Garden Town','Wapda Town','Faisal Town','Valencia'];
-const FEE={DHA:250,Gulberg:250,'Johar Town':300,'Model Town':250,'Bahria Town':400,Cantt:250,'Garden Town':250,'Wapda Town':350,'Faisal Town':300,Valencia:350};
+const ZONES=[
+ {id:'near',label:'0–15 min from Johar Town',feeHint:'Rs 200',areas:[
+  ['Johar Town',200],['Faisal Town',200],['Model Town',200],['Township',200],['Garden Town',200],['Wapda Town',200],
+  ['PIA Housing Society',200],['PCSIR Phase 1 & 2',200],['Revenue Society',200],['Airline Society',200],
+  ['Architect Engineers Society',200],['NFC Housing Society',200],['Mustafa Town',200],['Allama Iqbal Town',200],
+  ['Sabzazar',200],['Green Town',200],['Kot Lakhpat',200]
+ ]},
+ {id:'mid',label:'15–25 min from Johar Town',feeHint:'Rs 250–300',areas:[
+  ['Valencia Town',250],['Gulberg I–III & Liberty',250],['Muslim Town',250],['Ichhra',250],['Shadman',250],
+  ['Samanabad',250],['Canal View',250],['EME Society',300],['Thokar Niaz Baig',250],['Cavalry Ground',300],
+  ['DHA Phases 1–5',300],['Cantt',300],['GOR & Mall Road',300],['Khayaban-e-Amin',300],['Izmir Town',300],
+  ['Jubilee Town',300],['Tariq Gardens',250]
+ ]},
+ {id:'far',label:'25–30 min from Johar Town',feeHint:'Rs 350–400',areas:[
+  ['DHA Phases 6–8',350],['Askari I–XI',350],['Bahria Town',400],['Bahria Orchard',400],['Lake City',350],
+  ['State Life Housing Society',350],['Sui Gas Society',350],['Dream Gardens',350],['Park View City',400],['Paragon City',400]
+ ]}
+];
+const AREAS=ZONES.flatMap(z=>z.areas.map(a=>a[0]));
+const FEE=Object.fromEntries(ZONES.flatMap(z=>z.areas));
+const LEGACY_AREA={DHA:'DHA Phases 1–5',Gulberg:'Gulberg I–III & Liberty',Valencia:'Valencia Town'};
+const canonArea=a=>{const n=LEGACY_AREA[a]||a;return FEE[n]!=null?n:'Johar Town'};
+const feeOf=a=>FEE[canonArea(a)];
+const areaOptions=sel=>ZONES.map(z=>`<optgroup label="${esc(z.label)} · ${esc(z.feeHint)}">${z.areas.map(([a])=>`<option ${canonArea(sel)===a?'selected':''}>${esc(a)}</option>`).join('')}</optgroup>`).join('');
+const areaButtons=sel=>ZONES.map(z=>`<div class="azone"><b>${esc(z.label)}</b><small>${esc(z.feeHint)}</small></div>${z.areas.map(([a,f])=>`<button data-area="${esc(a)}" class="${canonArea(sel)===a?'on':''}">${esc(a)}<small class="muted" style="font-weight:400">&nbsp;${rs(f)}</small></button>`).join('')}`).join('');
 const FREE=4000, CUT=14, MIDFEE=600, EXPFEE=400, CODE='FUDJ10';
 const SLOTS=[['12 to 2 PM',12],['2 to 4 PM',14],['4 to 6 PM',16],['6 to 8 PM',18],['8 to 10 PM',20]];
 const BSLOT=['7 to 9 AM','9 to 11 AM'];
 const BUNS=[['Slider','2.5 in','30 g','12'],['Burger','4 in','60 g','6, 12, 24'],['Burger','5 in','85 g','6, 12'],['Hot dog','6 in','70 g','6, 12']];
 const TRUST=[['M12 8v4l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','Same day if you order by 2 PM'],['M3 7h13v10H3zM16 10h4l1 3v4h-5','Free delivery over Rs 4,000'],['M4 7h16v13H4zM4 7l8 6 8-6','Free card with every gift'],['M3 5h18v15H3zM3 10h18M8 3v4M16 3v4','Order up to 90 days ahead'],['M3 10h18M5 6h14v12H5z','Preview checkout — payment methods labelled']];
 const FAQ=[
- ['Which areas do you deliver to?','DHA, Gulberg, Johar Town, Model Town, Bahria Town, Cantt, Garden Town, Wapda Town, Faisal Town and Valencia. The fee for each area shows in the cart.'],
+ ['Which areas do you deliver to?','We deliver across a 30-minute drive radius from our Johar Town kitchen, including Johar Town, Model Town, Iqbal Town, Gulberg, DHA, Cantt, Bahria Town and nearby societies. Fees are Rs 200, Rs 250–300 or Rs 350–400 by drive time, and delivery is free over Rs 4,000.'],
  ['What is the latest I can order for today?','Order by 2 PM for a same-day slot. Express delivery within 3 hours runs from 9 AM to 5 PM. Midnight delivery can be ordered until 8 PM. Bread orders close at 6 PM for the next morning.'],
  ['Can I order weeks ahead?','Yes. Pick any date up to 90 days ahead on the calendar at checkout. Fully booked days and slots are greyed out. Save birthdays in the Birthday planner and we remind you before each one.'],
  ['Can I send a cake to someone else?','Yes. At checkout choose "Send as a gift", add their name, number and address, and write your note. We print it on a card. Tick "Keep it a surprise" and the rider will not call them ahead.'],
@@ -143,7 +167,8 @@ const FAQ=[
  ['How can I pay?','Cash on delivery, bank transfer, JazzCash, Easypaisa or card. People abroad can pay by card or transfer when they send a gift to family in Lahore.'],
  ['Do I need an account?','No. You check out as a guest with your phone number. Your last order is saved on this device so you can order it again in one tap.'],
  ['Can I change or cancel?','Cakes up to 4 hours before your slot. Bread until 6 PM the day before. Message us on WhatsApp with your order number.'],
- ['Do you make custom cakes?','Yes, with 48 hours notice. Send the design, size and date on WhatsApp and we confirm the price.']
+ ['Do you make custom cakes?','Yes, with 48 hours notice. Send the design, size and date on WhatsApp and we confirm the price.'],
+ ['How does decoration pricing work?','Decoration is Rs 5,000 for setup, plus supplies at actual cost. We share receipts and wait for your approval before buying supplies. Full setups need 24 hours notice.']
 ];
 const RELS=['Mother','Father','Wife','Husband','Daughter','Son','Sister','Brother','Grandparent','Friend','Colleague','Other'];
 const REMS={'7':'7 days before','3':'3 days before','1':'1 day before','0':'on the day'};
@@ -155,11 +180,13 @@ const payName={cod:'Cash on delivery',bank:'Bank transfer',wallet:'JazzCash or E
 
 /* ---------- state ---------- */
 const blankCo=()=>({gift:true,f:{},date:'',slot:'',pay:'bank',code:'',card:''});
-const blank=()=>({cart:[],area:'DHA',occ:'',co:blankCo(),orders:[],sel:{},opt:{},st:{},rcpt:{},fav:[],planning:null,fx:'PKR',
+const blank=()=>({cart:[],area:'Johar Town',occ:'',co:blankCo(),orders:[],sel:{},opt:{},st:{},rcpt:{},fav:[],planning:null,fx:'PKR',
  plan:[{id:'s1',name:'Ammi',rel:'Mother',occ:'Birthday',md:md(addDays(6)),rem:'3',wa:true,sample:1},{id:'s2',name:'Sara and Ali',rel:'Friend',occ:'Anniversary',md:md(addDays(24)),rem:'7',wa:true,sample:1}]});
 let S=blank();
 try{const o=JSON.parse(localStorage.getItem('fudj5')||localStorage.getItem('fudj4')||'null');if(o&&Array.isArray(o.cart))S=Object.assign(blank(),o)}catch(e){}
-const save=()=>{try{localStorage.setItem('fudj5',JSON.stringify(S))}catch(e){}};
+S.area=canonArea(S.area);
+if(S.co&&S.co.f&&S.co.f.area)S.co.f.area=canonArea(S.co.f.area);
+const save=()=>{S.area=canonArea(S.area);try{localStorage.setItem('fudj5',JSON.stringify(S))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>S);
 /* ---------- file saves through the viewer ---------- */
 let DL=null;try{const u=window.claude&&window.claude.use;if(u)Promise.resolve(window.claude.use('downloads')).then(d=>{DL=d}).catch(()=>{})}catch(e){}
@@ -234,7 +261,7 @@ function balloonsSvg(bl){
   else if(b.k==='h')sh+=`<path transform="translate(${x-7} ${y-7}) scale(.14)" d="M50 88C20 66 6 50 6 32 6 18 17 8 30 8c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 18-14 34-44 56z" fill="${b.c}"/>`;
   else sh+=`<polygon transform="translate(${x} ${y})" points="0,-7.5 2,-2.4 7.4,-2.3 3.2,1 4.6,6.3 0,3.3 -4.6,6.3 -3.2,1 -7.4,-2.3 -2,-2.4" fill="${b.c}" stroke="#0000002a" stroke-width=".3"/>`;
  });
- nums.forEach((b,i)=>{const x=50+(i-(nums.length-1)/2)*24;str+=`<path d="M${x} 34 L50 60" stroke="#8d7b72" stroke-width=".3"/>`;sh+=`<text x="${x}" y="33" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="900" font-size="24" fill="#e2b33c" stroke="#a8761c" stroke-width=".5">${esc(b.t)}</text>`});
+ nums.forEach((b,i)=>{const x=50+(i-(nums.length-1)/2)*24;str+=`<path d="M${x} 34 L50 60" stroke="#8d7b72" stroke-width=".3"/>`;sh+=`<text x="${x}" y="33" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="900" font-size="24" fill="#e2b33c" stroke="#a8761c" stroke-width=".5">${esc(b.t)}</text>`});
  return `<svg class="bsvg" viewBox="0 0 100 62" aria-hidden="true">${str}${sh}</svg>`;
 }
 function giftScene(items,o={}){
@@ -336,7 +363,7 @@ const pkHour=()=>{try{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asi
 const cutLeft=()=>{const m=Math.floor((CUT-pkHour())*60);return m>0?(m>=60?Math.floor(m/60)+' h ':'')+(m%60)+' min':''};
 function renderStrip(){
  const cl=cutLeft();
- $('#strip').innerHTML=`<span>Lahore delivery: <b>${AREAS.slice(0,4).join(', ')}</b> and more</span>${cl?`<span class="cd">Same-day cutoff in <b>${cl}</b> (order by 2 PM)</span>`:`<span>Same-day cutoff: <b>2 PM</b></span>`}<span>Next slot in <b>${S.area}</b>: <b>${nextSlot()}</b></span><span>Free delivery over <b>${rs(FREE)}</b></span><span>Midnight slot until 8 PM</span>`;
+ $('#strip').innerHTML=`<span>30-min drive from <b>Johar Town</b>: <b>${AREAS.length} Lahore areas</b></span>${cl?`<span class="cd">Same-day cutoff in <b>${cl}</b> (order by 2 PM)</span>`:`<span>Same-day cutoff: <b>2 PM</b></span>`}<span>Next slot in <b>${S.area}</b>: <b>${nextSlot()}</b></span><span>Free delivery over <b>${rs(FREE)}</b></span><span>Midnight slot until 8 PM</span>`;
 }
 function renderStatic(){
  renderStrip();
@@ -350,15 +377,15 @@ function renderStatic(){
  $('#trust').innerHTML=TRUST.map(t=>`<div>${icon(t[0])}${t[1]}</div>`).join('');
  const occ=OCC.map(o=>`<button data-occ="${esc(o[0])}" class="${S.occ===o[0]?'on':''}"><i>${icon(o[2])}</i>${esc(o[0])}</button>`).join('');
  if($('#occRow'))$('#occRow').innerHTML=occ;if($('#occRow2'))$('#occRow2').innerHTML=occ;
- $('#gtiles').innerHTML=GIFTTILES.map(g=>`<a href="#shop-${g[0]}"><div class="th">${g[3]?`<img src="${img(g[3])}" alt="" loading="lazy">`:art(byId('card-wreath'))}</div><b>${g[1]}</b><small>${g[2]}</small></a>`).join('');
+ $('#gtiles').innerHTML=`<a href="#decor"><div class="th"><img src="${img('balloons2')}" alt="" loading="lazy"></div><b>Decorations</b><small>Rs 5,000 setup + supplies at cost</small></a>`+GIFTTILES.map(g=>`<a href="#shop-${g[0]}"><div class="th">${g[3]?`<img src="${img(g[3])}" alt="" loading="lazy">`:art(byId('card-wreath'))}</div><b>${g[1]}</b><small>${g[2]}</small></a>`).join('');
  $('#bunRows').innerHTML=BUNS.map(b=>`<tr>${b.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
  $('#faqList').innerHTML=FAQ.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')+`<p class="muted" style="margin-top:18px">Anything else? <a href="${wa('Hi FUDJ, I have a question.')}" target="_blank" rel="noopener">Message us on WhatsApp</a>. Shopping stays self-service.</p>`;
  $('#footWa').href=wa('Hi FUDJ, I have a question.');
- $('#areaList').innerHTML=AREAS.map(a=>`<button data-area="${a}" class="${a===S.area?'on':''}">${a}<small class="muted" style="font-weight:400">&nbsp;${rs(FEE[a])}</small></button>`).join('');
+ $('#areaList').innerHTML=areaButtons(S.area);
  const occHtml=OCC.map(o=>`<button data-occ="${esc(o[0])}" class="${o[3]||''}"><i class="${o[3]||''}">${icon(o[2])}</i>${esc(o[0])}</button>`).join('');
  if($('#occGrid'))$('#occGrid').innerHTML=occHtml;
  if($('#occGrid2'))$('#occGrid2').innerHTML=occHtml;
- if($('#qsArea'))$('#qsArea').innerHTML=AREAS.map(a=>`<option ${a===S.area?'selected':''}>${a}</option>`).join('');
+ if($('#qsArea'))$('#qsArea').innerHTML=areaOptions(S.area);
  if($('#qsOcc'))$('#qsOcc').innerHTML='<option value="">Any occasion</option>'+OCC.map(o=>`<option>${esc(o[0])}</option>`).join('');
  if($('#qsDate')&&!$('#qsDate').value)$('#qsDate').value=addDays(hourNow()<CUT?0:1);
 }
@@ -387,7 +414,7 @@ function renderShop(){
   <select id="fDiet" aria-label="Dietary"><option value="">Dietary</option><option value="nutfree" ${shopDiet==='nutfree'?'selected':''}>No nuts listed</option><option value="veg" ${shopDiet==='veg'?'selected':''}>No gelatin listed</option></select>
   <select id="fDel" aria-label="Delivery"><option value="">Delivery</option><option value="sameday" ${shopDel==='sameday'?'selected':''}>Same-day eligible</option><option value="today" ${shopDel==='today'?'selected':''}>No extra prep day</option></select>`;
  let list=SHOPP,title='Shop all',subt=`${SHOPP.length} products. Order by 2 PM for same-day delivery.`;
- if(query){const q=query.toLowerCase();list=SHOPP.filter(p=>(p.n+' '+p.d+' '+p.c+' '+(CATS.find(c=>c[0]===p.c)||['',''])[1]).toLowerCase().includes(q));title=`Results for "${query}"`;subt=list.length+' found'}
+ if(query){const q=query.toLowerCase();list=SHOPP.filter(p=>(p.n+' '+p.d+' '+p.c+' '+(CATS.find(c=>c[0]===p.c)||['',''])[1]).toLowerCase().includes(q));title=`Results for "${query}"`;subt=list.length+' found';if(/decor|balloon arch|room surprise|setup/.test(q)){subt=(list.length?list.length+' products, plus ':'')+'Decoration Services'}}
  else if(shopFav){list=SHOPP.filter(p=>S.fav.includes(p.id));title='Saved gifts';subt=list.length?'Saved on this device. Tap the heart again to remove one.':''}
  else if(shopBud&&!shopOcc&&!shopRec&&!shopType){const b=BUDGET.find(x=>x[0]===shopBud);const g=SHOPP.filter(p=>!p.bread&&!p.x&&!p.build);if(shopBud==='luxe'){list=g.filter(p=>p.sz.some(z=>z[1]>=b[3]));list.forEach(p=>{if(p.sz[S.sel[p.id]??0][1]<b[3])S.sel[p.id]=p.sz.findIndex(z=>z[1]>=b[3])})}else list=g.filter(p=>minP(p)<=b[4]);title='Gifts '+b[1].replace('Under','under').replace('Rs 5,000 and up','from Rs 5,000');subt=list.length+' gifts. Delivery is added at checkout.'}
  else if(shopRec&&!shopOcc&&!shopBud){const r=REC.find(x=>x[0]===shopRec);list=r[3].map(byId).filter(Boolean);title='Gifts '+r[1].toLowerCase();subt='Our picks. Add a free card with your note at checkout.'}
@@ -395,7 +422,7 @@ function renderShop(){
  else if(shopCat!=='all'){list=SHOPP.filter(p=>inCat(p,shopCat));title=CATS.find(c=>c[0]===shopCat)[1];subt={bread:'Order by 6 PM for a 7 to 11 AM drop tomorrow.',extras:'Add these to any cake or box.',gifts:'Balloons, cards, photo gifts, chocolates and baskets. Add them to a cake or send them alone.',cards:'16 designs. Change the words, font, colour and photo here, or open Card Studio to move everything around and add stickers.',personal:'Upload a photo and we print it the same day.',hampers:'Ready-made baskets, or build your own.'}[shopCat]||list.length+' products'}
  if(shopOcc||shopBud||shopRec||shopType||shopDiet||shopDel)list=list.filter(facetOk);
  $('#shopTitle').textContent=title;$('#shopSub').textContent=subt;
- $('#shopGrid').innerHTML=list.length?sortList(list,$('#shopSort').value).map(card).join(''):(shopFav?`<div class="nores">Nothing saved yet. Tap the heart on any gift to keep it here.</div>`:`<div class="nores">Nothing matches that. Try "cake", "balloons" or "mug".</div>`);
+ $('#shopGrid').innerHTML=(query&&/decor|balloon arch|room surprise|setup/.test(query.toLowerCase())?`<a class="band cream" href="#decor" style="grid-column:1/-1;text-decoration:none"><b>Decoration Services</b><p class="muted small" style="margin:6px 0 0">Rs 5,000 setup fee + supplies at actual cost. Open the configurator.</p></a>`:'')+(list.length?sortList(list,$('#shopSort').value).map(card).join(''):(shopFav?`<div class="nores">Nothing saved yet. Tap the heart on any gift to keep it here.</div>`:(query&&/decor|balloon arch|room surprise|setup/.test(query.toLowerCase())?'':`<div class="nores">Nothing matches that. Try "cake", "balloons" or "mug".</div>`)));
 }
 
 /* ---------- product page ---------- */
@@ -413,6 +440,7 @@ const leadOf=p=>p.custom?2:(p.lead||0);
 function firstLeadDay(p){const lead=leadOf(p);for(let d=lead;d<=MAXAHEAD;d++){const s=addDays(d);if(d===0&&hourNow()>=CUT)continue;if(slotsFor(s).some(x=>x.ok))return s}return addDays(Math.max(1,lead))}
 function renderProduct(id){
  const p=byId(id);if(!p){location.hash='shop';return}
+ if(p.id==='decor'){location.replace('#decor');return}
  if(p.c==='service'){location.replace('#buy');return}
  if(p.custom){location.replace('#custom');return}
  if(!pd||pd.id!==id){const wasCard=pd&&CARDS.includes(pd.id),prevNote=wasCard?pd.note:null;let cd=null;
@@ -460,7 +488,7 @@ function renderProduct(id){
    ${main?`<p class="lbl" style="margin-top:16px">Optional add-ons</p><p class="muted small">Nothing is pre-selected. Add only what you want.</p><div class="minis">${ADDONS.map(a=>mini(byId(a))).join('')}</div>`:''}
    <div class="promise">
     <div>${icon('M12 8v4l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z')}<span>${p.bread?'Order by 6 PM for tomorrow 7 to 11 AM':'Next slot in '+esc(S.area)+': '+nextSlot()+'. Or pick any day up to 90 days ahead.'}</span></div>
-    <div>${icon('M3 7h13v10H3zM16 10h4l1 3v4h-5M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z')}<span>Delivery ${rs(FEE[S.area])} to ${esc(S.area)}, free over ${rs(FREE)}</span></div>
+    <div>${icon('M3 7h13v10H3zM16 10h4l1 3v4h-5M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z')}<span>Delivery ${rs(feeOf(S.area))} to ${esc(S.area)}, free over ${rs(FREE)}</span></div>
     <div>${icon('M4 7h16v13H4zM4 7l8 6 8-6')}<span>${p.bread?'Baked at 4 AM against confirmed orders':'Free card with your note, added at checkout'}</span></div>
    </div>
   </div>
@@ -519,6 +547,7 @@ function refreshCart(){
 function lineInfo(l){
  const p=byId(l.id),bits=[p.sz.length>1||p.build?l.size:'',l.opt&&!p.build?l.opt:'',rs(l.price)+' each'].filter(Boolean);
  if(l.buy){const b=l.buy;return `<small>${esc(b.what)}</small><small>From ${esc(b.store||'any shop')}. Item budget ${rs(b.budget)}, service ${rs(b.fee)}${b.wrap?', gift wrap '+rs(b.wrap):''}</small>`}
+ if(l.decor){const d=l.decor;return `<small>${esc(d.type)} · ${esc(d.area)} · ${esc(d.date)} · ${esc(d.window)}</small><small>Setup fee ${rs(5000)}. Supplies est. ${rs(d.estMin)}–${rs(d.estMax)} at actual cost, approved before purchase.</small>`}
  return `<small>${esc(bits.join(' · '))}</small>${p.build?`<small>${esc(l.opt)}</small>`:''}${p.photo?`<small>${l.photo?'Photo added':'Photo to follow on WhatsApp'}${l.msg?' · "'+esc(l.msg)+'"':''}</small>`:''}${l.design?`<small>Front: "${esc(l.design.front)}"${l.design.to?' for '+esc(l.design.to):''}${l.design.photo?' · with photo':''}</small>`:''}`;
 }
 function drawCart(){
@@ -531,8 +560,8 @@ function drawCart(){
  +(S.cart.some(l=>!ADDONS.includes(l.id)&&!byId(l.id).bread)?`<div class="upsell"><p class="lbl">Make it a gift</p><div class="minis">${ADDONS.slice(0,6).map(a=>mini(byId(a))).join('')}</div></div>`:'');
  const s=sub(),left=Math.max(0,FREE-s);
  $('#cartFoot').innerHTML=`<div class="free">${left?`Add ${rs(left)} more for free delivery`:'You get free delivery'}<div class="bar2"><i style="width:${Math.min(100,s/FREE*100)}%"></i></div></div>
- <div class="tot"><span>Subtotal</span><b>${rs(s)}</b></div><div class="tot muted small"><span>Delivery to ${esc(S.area)}</span><span>${left?rs(FEE[S.area]):'Free'}</span></div>
- ${S.cart.some(l=>!byId(l.id).bread)?'<a class="btn ghost full" href="#preview" style="margin-top:10px">See your gift</a>':''}<button class="full" data-go="checkout" style="margin-top:8px">Checkout · ${rs(s+(left?FEE[S.area]:0))}</button>`;
+ <div class="tot"><span>Subtotal</span><b>${rs(s)}</b></div><div class="tot muted small"><span>Delivery to ${esc(S.area)}</span><span>${left?rs(feeOf(S.area)):'Free'}</span></div>
+ ${S.cart.some(l=>!byId(l.id).bread)?'<a class="btn ghost full" href="#preview" style="margin-top:10px">See your gift</a>':''}<button class="full" data-go="checkout" style="margin-top:8px">Checkout · ${rs(s+(left?feeOf(S.area):0))}</button>`;
 }
 function openCart(){drawCart();$('#cart').classList.add('show');$('#cart').setAttribute('aria-hidden','false');$('#shade').classList.add('show')}
 function closeAll(){$('#cart').classList.remove('show');$('#cart').setAttribute('aria-hidden','true');$('#areaSheet').classList.remove('show');$('#shade').classList.remove('show')}
@@ -569,7 +598,7 @@ function calHtml(sel,o={}){
 /* ---------- one-page checkout ---------- */
 let calM=null;
 function fees(){
- const c=S.co,s=sub(),disc=c.code===CODE?Math.round(s*.1):0,base=s>=FREE?0:FEE[S.area];
+ const c=S.co,s=sub(),disc=c.code===CODE?Math.round(s*.1):0,base=s>=FREE?0:feeOf(S.area);
  const mid=c.slot==='Midnight surprise'?MIDFEE:0,exp=c.slot==='Express, within 3 hours'?EXPFEE:0,card=c.gift&&c.card&&!S.cart.some(l=>l.design)?byId(c.card).sz[0][1]:0;
  return{s,disc,base,mid,exp,card,total:s-disc+base+mid+exp+card};
 }
@@ -600,13 +629,14 @@ function renderCheckout(){
  $('#co').innerHTML=`<div class="crumbs"><a href="#shop">Keep shopping</a></div><div class="co"><div>
  <h2 style="margin:6px 0 12px">Checkout</h2>
  <p class="note">Preview checkout. Payment methods and bank details are placeholders. No live charge is made.</p>
+ ${S.cart.some(l=>l.decor)?'<p class="note">This order includes decoration. Full setups need 24 hours notice. Supplies are billed at actual cost after you approve the receipts.</p>':''}
  <div class="blk"><h3><i>1</i>Who is this for?</h3>
   ${onlyBread()?'':`<div class="seg"><button data-gift="0" class="${!c.gift?'on':''}">Order for Myself<small>To my address</small></button><button data-gift="1" class="${c.gift?'on':''}">Send as a Gift<small>To someone else</small></button></div>`}
   <div class="g2"><label class="f"><span>Your name</span><input data-f="name" value="${v('name')}" autocomplete="name"></label><label class="f"><span>Your WhatsApp number</span><input data-f="phone" type="tel" inputmode="tel" value="${v('phone')}" placeholder="0300 1234567" autocomplete="tel"></label></div>
   <label class="f"><span>Your email (optional)</span><input data-f="email" type="email" value="${v('email')}" placeholder="you@email.com" autocomplete="email"></label>
   ${c.gift?`<div class="g2"><label class="f"><span>Their name</span><input data-f="rname" value="${v('rname')}"></label><label class="f"><span>Their phone number</span><input data-f="rphone" type="tel" inputmode="tel" value="${v('rphone')}"></label></div>
   <label class="check"><input type="checkbox" data-f="unknownAddr" ${F.unknownAddr?'checked':''}> Send without knowing the recipient's address. You pay now; FUDJ discreetly collects the address from them.</label>`:''}
-  <div class="g2"><label class="f"><span>Area</span><select data-f="area" id="coArea">${AREAS.map(a=>`<option ${a===S.area?'selected':''}>${a}</option>`).join('')}</select></label><label class="f"><span>${c.gift&&F.unknownAddr?'Area note (optional until we confirm)':'House and street'}</span><input data-f="addr" value="${v('addr')}" placeholder="House 12, Street 4, Block K" autocomplete="street-address"></label></div>
+  <div class="g2"><label class="f"><span>Area</span><select data-f="area" id="coArea">${areaOptions(S.area)}</select></label><label class="f"><span>${c.gift&&F.unknownAddr?'Area note (optional until we confirm)':'House and street'}</span><input data-f="addr" value="${v('addr')}" placeholder="House 12, Street 4, Block K" autocomplete="street-address"></label></div>
   <label class="f"><span>Landmark or map-pin note</span><input data-f="landmark" value="${v('landmark')}" placeholder="Near the mosque, pin: 31.47, 74.40"></label>
   ${c.gift?`<label class="f"><span>${S.cart.some(l=>l.design)?'Gift tag note (free)':'Card note (free)'}</span><textarea data-f="note" rows="2" maxlength="200">${esc(note)}</textarea></label>
   ${S.cart.some(l=>l.design)?'<p class="preo">Your designed card is in the cart, so we print that one. This note goes on a small gift tag.</p>':`<p class="lbl">Card style</p><div class="cstyle"><button data-cstyle="" class="${!c.card?'on':''}"><div class="th"><div class="plain">Your note</div></div>Plain<small>Free</small></button>${CARDS.map(id=>{const p=byId(id);return `<button data-cstyle="${id}" class="${c.card===id?'on':''}"><div class="th">${art(p)}</div>${esc(p.n.replace(/ Card$/,''))}<small>+${rs(p.sz[0][1])}</small></button>`}).join('')}</div><p class="small" style="margin:-4px 0 12px"><a href="#studio" style="color:var(--or-d);font-weight:600">Open Card Studio</a> for English or Urdu, photos and stickers.</p>`}
@@ -623,7 +653,7 @@ function renderCheckout(){
   </div></div>
   <label class="f" style="margin:12px 0 0"><span>Rider instructions (optional)</span><input data-f="notes" value="${v('notes')}" placeholder="Call the guard first"></label>
  </div>
- <div class="blk"><h3><i>3</i>Add a gift <span class="muted small" style="font:400 13px "DM Sans"">optional</span></h3><div class="minis">${ADDONS.map(a=>mini(byId(a))).join('')}</div></div>
+ <div class="blk"><h3><i>3</i>Add a gift <span class="muted small" style="font:400 13px 'Plus Jakarta Sans',sans-serif">optional</span></h3><div class="minis">${ADDONS.map(a=>mini(byId(a))).join('')}</div></div>
  <div class="blk"><h3><i>4</i>Payment</h3><div class="pay">${PAY.map(p=>`<label><input type="radio" name="pay" value="${p[0]}" ${c.pay===p[0]?'checked':''}><span><b>${p[1]}</b><small>${p[2]}</small></span></label>`).join('')}</div></div>
  <div class="err" id="coErr" role="alert"></div>
  </div>${sumBox()}</div>`;
@@ -637,6 +667,7 @@ function validateCo(){
  if(!(c.gift&&F.unknownAddr))need('addr',F.addr,'the house and street');
  if(c.gift&&c.pay==='cod'&&!F.unknownAddr){/* allowed only if explicitly chosen */}
  const s=slotsFor(c.date).find(x=>x.t===c.slot);if(!s||!s.ok)bad.push('a delivery time');
+ if(S.cart.some(l=>l.decor)&&offOf(c.date)<1)bad.push('a decoration date at least 24 hours ahead');
  if(bad.length){$('#coErr').textContent='Please add '+bad.join(', ')+'.';($('#co .bad')||$('#timeBlk')).scrollIntoView({block:'center',behavior:'smooth'});return false}
  return true;
 }
@@ -654,7 +685,7 @@ function placeOrder(){
 }
 function orderText(o){
  const F=o.co.f,L=[`FUDJ order ${o.no}`,''];
- o.items.forEach(l=>{const p=byId(l.id);if(l.buy){L.push(`Buy it for me: ${l.buy.what}${l.buy.store?' from '+l.buy.store:''}. Item budget ${rs(l.buy.budget)}, service ${rs(l.buy.fee)}${l.buy.wrap?', gift wrap':''}. Estimate ${rs(lineTotal(l))}`);return}L.push(`${l.qty} x ${p.n}, ${l.size}${l.opt?' ('+l.opt+')':''}${l.msg?', "'+l.msg+'"':''}${p.photo?(l.photo?', photo added in the app':', photo to follow'):''}${l.design?`, card front "${l.design.front}"${l.design.to?' for '+l.design.to:''}${l.design.photo?' with photo':''}, ${FONTS[l.design.font]?.[0]||'Script'} font${l.design.from?', signed '+l.design.from:''}`:''}: ${rs(lineTotal(l))}`)});
+ o.items.forEach(l=>{const p=byId(l.id);if(l.buy){L.push(`Buy it for me: ${l.buy.what}${l.buy.store?' from '+l.buy.store:''}. Item budget ${rs(l.buy.budget)}, service ${rs(l.buy.fee)}${l.buy.wrap?', gift wrap':''}. Estimate ${rs(lineTotal(l))}`);return}if(l.decor){const d=l.decor;L.push(`Decoration: ${d.type} in ${d.area} on ${d.date}, ${d.window}. Setup fee ${rs(5000)}. Supplies est. ${rs(d.estMin)}-${rs(d.estMax)} at actual cost after approval. Theme: ${d.palette}${d.notes?'. Notes: '+d.notes:''}${d.supplies.length?'. Supplies: '+d.supplies.join(', '):''}`);return}L.push(`${l.qty} x ${p.n}, ${l.size}${l.opt?' ('+l.opt+')':''}${l.msg?', "'+l.msg+'"':''}${p.photo?(l.photo?', photo added in the app':', photo to follow'):''}${l.design?`, card front "${l.design.front}"${l.design.to?' for '+l.design.to:''}${l.design.photo?' with photo':''}, ${FONTS[l.design.font]?.[0]||'Script'} font${l.design.from?', signed '+l.design.from:''}`:''}: ${rs(lineTotal(l))}`)});
  L.push('',`Total: ${rs(o.fees.total)} (${payName[o.co.pay]})`,`From: ${F.name}, ${F.phone}`);
  if(o.co.gift){L.push(`To: ${F.rname}, ${F.rphone}`);if(F.unknownAddr)L.push('Address: sender asked FUDJ to collect it from the recipient');if(F.note)L.push(`Card: "${F.note}"${F.from&&!F.anon?', '+F.from:''}`);if(o.co.card)L.push(`Card design: ${byId(o.co.card).n}`);L.push(F.surprise!==false?'Keep it a surprise':'OK to call ahead');if(F.anon)L.push('Anonymous gift')}
  L.push(`Address: ${F.unknownAddr?'To be collected':F.addr}, ${o.area}, Lahore`,`When: ${o.day}, ${o.co.slot}`);if(F.landmark)L.push(`Landmark: ${F.landmark}`);if(F.notes)L.push(`Rider note: ${F.notes}`);if(F.email)L.push(`Email: ${F.email}`);
@@ -883,8 +914,8 @@ function demoOrders(){
  demoCache=DEMO_N.map((n,i)=>{
   const items=DEMO_I[i].map(([id,si,msg])=>{const p=byId(id);return{key:id+'|d'+i,id,si,size:p.sz[si][0],price:p.sz[si][1],qty:1,msg:msg||'',opt:p.opt?p.opt[1][0]:''}});
   const area=AREAS[(i*3)%AREAS.length],s=items.reduce((a,l)=>a+l.price,0),slot=DEMO_SL[i];
-  return{no:'FJ-D'+((seed('demo',i)>>>0).toString(16).toUpperCase().padStart(8,'0')),date:addDays(DEMO_D[i]),slot,name:n[0],phone:'0300 000 '+(1000+i*7),rname:n[1],area,addr:'House '+(10+i*3)+', Street '+(1+i%6)+', '+area,items,total:s+(s>=FREE?0:FEE[area])+(slot==='Midnight surprise'?MIDFEE:0),pay:pays[i%4],note:n[1]?OCC[i%OCC.length][1]:'',from:n[1]?n[0].split(' ')[0]:'',notes:i%3===0?'Call the guard first':'',st0:DEMO_S[i]};
- }).concat(DEMO_B.map((b,i)=>{const e=buyEst(b.budget,b.wrap),s=e.total;return{no:'FJ-B'+((seed('buy',i)>>>0).toString(16).toUpperCase().padStart(8,'0')),date:addDays(b.d),slot:b.slot,name:b.name,phone:'0301 000 '+(2000+i*9),rname:b.rname,area:b.area,addr:'House '+(30+i*4)+', Street '+(2+i)+', '+b.area,items:[{key:'buy|db'+i,id:'buy',si:0,size:'Buy it for me',price:s,qty:1,msg:b.what,opt:b.store,buy:{what:b.what,store:b.store,budget:b.budget,fee:e.fee,wrap:e.wrap}}],total:s+(s>=FREE?0:FEE[b.area]),pay:b.pay,note:'Happy birthday! Love, '+b.name.split(' ')[0],from:'',notes:'',st0:b.st}}));
+  return{no:'FJ-D'+((seed('demo',i)>>>0).toString(16).toUpperCase().padStart(8,'0')),date:addDays(DEMO_D[i]),slot,name:n[0],phone:'0300 000 '+(1000+i*7),rname:n[1],area,addr:'House '+(10+i*3)+', Street '+(1+i%6)+', '+area,items,total:s+(s>=FREE?0:feeOf(area))+(slot==='Midnight surprise'?MIDFEE:0),pay:pays[i%4],note:n[1]?OCC[i%OCC.length][1]:'',from:n[1]?n[0].split(' ')[0]:'',notes:i%3===0?'Call the guard first':'',st0:DEMO_S[i]};
+ }).concat(DEMO_B.map((b,i)=>{const e=buyEst(b.budget,b.wrap),s=e.total,area=canonArea(b.area);return{no:'FJ-B'+((seed('buy',i)>>>0).toString(16).toUpperCase().padStart(8,'0')),date:addDays(b.d),slot:b.slot,name:b.name,phone:'0301 000 '+(2000+i*9),rname:b.rname,area,addr:'House '+(30+i*4)+', Street '+(2+i)+', '+area,items:[{key:'buy|db'+i,id:'buy',si:0,size:'Buy it for me',price:s,qty:1,msg:b.what,opt:b.store,buy:{what:b.what,store:b.store,budget:b.budget,fee:e.fee,wrap:e.wrap}}],total:s+(s>=FREE?0:feeOf(area)),pay:b.pay,note:'Happy birthday! Love, '+b.name.split(' ')[0],from:'',notes:'',st0:b.st}}));
  return demoCache;
 }
 const normC=o=>({no:o.no,date:o.date||addDays(0),slot:o.co.slot,name:o.co.f.name,phone:o.co.f.phone,rname:o.co.gift?o.co.f.rname:'',area:o.area,addr:o.co.f.addr+', '+o.area,items:o.items,total:o.fees.total,pay:o.co.pay,note:o.co.gift?o.co.f.note:'',from:o.co.f.from||'',notes:o.co.f.notes||'',card:o.co.card,mine:1,st0:0});
@@ -988,9 +1019,11 @@ function finderMatches(){
  if(finder.pref==='cake')list=list.filter(p=>['cakes','sweets'].includes(p.c));
  if(finder.pref==='hamper')list=list.filter(p=>['hampers','boxes'].includes(p.c));
  if(finder.pref==='card')list=list.filter(p=>p.c==='cards'||p.photo);
+ if(finder.pref==='decor')list=[];
  if(finder.when==='today')list=list.filter(p=>!(p.lead>0)&&!p.custom);
  return sortList(list,'pop').slice(0,8);
 }
+const finderWantsDecor=()=>finder.pref==='decor'||finder.bud==='luxe';
 function renderFinder(){
  const steps=['Recipient','Occasion','Budget','Delivery timing','Preferences'];
  const body=[
@@ -998,7 +1031,7 @@ function renderFinder(){
   `<div class="choice">${OCC.map(o=>`<button data-fo="${esc(o[0])}" class="${finder.occ===o[0]?'on':''}">${esc(o[0])}</button>`).join('')}</div>`,
   `<div class="choice">${BUDGET.map(b=>`<button data-fb="${b[0]}" class="${finder.bud===b[0]?'on':''}">${b[1]}</button>`).join('')}</div>`,
   `<div class="choice"><button data-ft="today" class="${finder.when==='today'?'on':''}">Today / same day</button><button data-ft="later" class="${finder.when==='later'?'on':''}">A later date</button><button data-ft="midnight" class="${finder.when==='midnight'?'on':''}">Midnight surprise</button></div>`,
-  `<div class="choice"><button data-fp="cake" class="${finder.pref==='cake'?'on':''}">Cakes &amp; desserts</button><button data-fp="hamper" class="${finder.pref==='hamper'?'on':''}">Gift boxes</button><button data-fp="card" class="${finder.pref==='card'?'on':''}">Cards &amp; photo gifts</button><button data-fp="" class="${!finder.pref?'on':''}">Open to anything</button></div>`
+  `<div class="choice"><button data-fp="cake" class="${finder.pref==='cake'?'on':''}">Cakes &amp; desserts</button><button data-fp="hamper" class="${finder.pref==='hamper'?'on':''}">Gift boxes</button><button data-fp="card" class="${finder.pref==='card'?'on':''}">Cards &amp; photo gifts</button><button data-fp="decor" class="${finder.pref==='decor'?'on':''}">Room / surprise setup</button><button data-fp="" class="${!finder.pref?'on':''}">Open to anything</button></div>`
  ][finder.step];
  const recs=finder.step>=4?finderMatches():[];
  $('#findv').innerHTML=`<h2>Gift Finder</h2><p class="muted">Five short steps, under a minute. Recommendations come from the live catalog.</p>
@@ -1006,7 +1039,7 @@ function renderFinder(){
  <div class="panel">${body}
   <div class="nav2"><button class="ghost" data-fstep="-1" ${finder.step===0?'disabled':''}>Back</button><button data-fstep="1">${finder.step===4?'See matches':'Next'}</button></div>
  </div>
- ${finder.step>=4?`<div class="shead"><h2>Matching gifts</h2></div><div class="grid">${recs.length?recs.map(card).join(''):'<div class="nores">No catalog match. Try a wider budget.</div>'}</div>
+ ${finder.step>=4?`<div class="shead"><h2>Matching gifts</h2></div>${finderWantsDecor()?`<div class="band cream" style="margin-bottom:14px"><h3>Decoration Services</h3><p class="muted">Rs 5,000 setup fee + supplies at actual cost. On-site surprise setup across the 44-area Johar Town radius.</p><a class="btn" href="#decor">Configure a room or surprise setup</a></div>`:''}<div class="grid">${recs.length?recs.map(card).join(''):(finder.pref==='decor'?'':'<div class="nores">No catalog match. Try a wider budget.</div>')}</div>
  <div class="filters" style="margin-top:16px"><p class="muted small">Or keep shopping with filters on the gift floor.</p><a class="btn ghost" href="#gifts">Open gifting shop</a></div>`:''}`;
 }
 
@@ -1078,15 +1111,103 @@ const POL={
  about:['About FUDJ','FUDJ Bakers is a Lahore bakery and gifting studio. We bake cakes and desserts, pack gift boxes, print cards, and deliver across the city. Overseas families can order for relatives in Lahore.'],
  pack:['How gifts are prepared & packaged','Cakes are boxed on a board. Hampers are packed by hand with ribbon and a card. We can share a packing photo on a live order before dispatch. Cold items travel chilled.'],
  fresh:['Freshness & quality','Cakes are baked for the delivery slot. Cream cakes are best within 24 hours and should be refrigerated. Bread is baked at 4 AM against confirmed morning orders.'],
- delivery:['Delivery areas & schedules',`We deliver to ${AREAS.join(', ')}. Same-day slots need an order by 2 PM. Express runs 9 AM to 5 PM. Midnight delivery can be ordered until 8 PM. Bread orders close at 6 PM for the next morning. Fees depend on area; delivery is free over ${rs(FREE)}.`],
+ delivery:['Delivery areas & schedules','Johar Town is the kitchen and dispatch hub. We deliver to major Lahore areas within a 30-minute drive. Same-day slots need an order by 2 PM. Express runs 9 AM to 5 PM. Midnight delivery can be ordered until 8 PM. Bread orders close at 6 PM for the next morning. Delivery is free over Rs 4,000.'],
  refund:['Cancellation, refunds & late delivery','Cakes can be changed or cancelled up to 4 hours before the slot. Bread until 6 PM the day before. If we miss a confirmed slot, message WhatsApp with the order code and we will arrange a remake, credit or refund. Preview orders on this site are not live charges.'],
  allergens:['Allergens & food safety','Our kitchen handles gluten, dairy, egg, nuts and soy. Recipe labels on product pages are kitchen notes, not lab certificates. Tell us about allergies before a live order. We cannot guarantee a nut-free kitchen.'],
  privacy:['Privacy policy','This preview stores cart, planner dates and preview orders in your browser. Photos you upload stay on the device unless you send them on WhatsApp. A live store will publish a full privacy notice before taking real payments. Card QR links are optional and under your control.'],
  terms:['Terms of service','By placing a preview order you can test checkout. Live terms, payment capture and delivery promises apply only after FUDJ connects live credentials. Custom cakes need kitchen approval. Prices on this redesign follow the published Lahore menu in PKR.']
 };
+const DECOR_FEE=5000;
+const DECOR_SETUPS=[
+ {id:'birthday',n:'Birthday Room Surprise',d:'Balloons, a banner and a styled room ready before they walk in.',min:2500,max:6000,sup:['balloons','foil','petals','lights']},
+ {id:'anni',n:'Anniversary Romantic Room Setup',d:'Candles, rose petals, fairy lights and heart balloons.',min:3500,max:7500,sup:['balloons','petals','lights','flowers']},
+ {id:'trunk',n:'Car Trunk Surprise',d:'Balloons, fairy lights, a banner and gift placement in the boot.',min:2000,max:4500,sup:['balloons','lights','sign']},
+ {id:'arch',n:'Balloon Arch & Photo Backdrop',d:'Organic balloon garland, shimmer or arch frame, and custom signage.',min:5000,max:12000,sup:['balloons','arch','sign']},
+ {id:'kids',n:'Kids Theme Party Decor',d:'Themed foil balloons, table runner, backdrop and number stands.',min:4000,max:9000,sup:['balloons','foil','arch','sign']},
+ {id:'nikah',n:'Nikah / Bridal Shower / Mehndi Home Decor',d:'Floral accents, soft drapes, warm lights and a welcome board.',min:6000,max:15000,sup:['flowers','lights','sign','arch']},
+ {id:'corp',n:'Corporate / Office Celebration Setup',d:'Branded balloon clusters and a desk or boardroom setup.',min:4000,max:10000,sup:['balloons','sign','lights']}
+];
+const DECOR_SUP=[
+ ['balloons','Latex & metallic balloon cluster',800,1800],
+ ['foil','Foil age or letter balloons',600,1600],
+ ['petals','Fresh rose petals & LED candles',700,1800],
+ ['lights','Fairy light curtain',900,2200],
+ ['arch','Backdrop arch or shimmer wall rental',2500,6000],
+ ['flowers','Fresh floral vase or bouquet',1500,3500],
+ ['sign','Happy Birthday or custom neon sign rental',1200,3000]
+];
+const DECOR_WIN=['Morning, 10 AM to 1 PM','Afternoon, 2 to 5 PM','Evening, 6 to 9 PM'];
+let decor={type:'birthday',occ:'Birthday',area:'',date:'',window:DECOR_WIN[1],palette:'Blush and ivory',notes:'',photo:'',sup:['balloons','foil','petals','lights'],cake:false,card:false};
+function decorSetup(){return DECOR_SETUPS.find(s=>s.id===decor.type)||DECOR_SETUPS[0]}
+function decorEst(){const picked=DECOR_SUP.filter(s=>decor.sup.includes(s[0]));const min=picked.reduce((n,s)=>n+s[2],0),max=picked.reduce((n,s)=>n+s[3],0);return{min:min||decorSetup().min,max:max||decorSetup().max}}
+function renderDecor(){
+ if(!decor.area)decor.area=S.area;
+ if(!decor.date)decor.date=addDays(1);
+ const st=decorSetup(),est=decorEst();
+ $('#decorv').innerHTML=`<p class="crumbs"><a href="#home">Home</a> / Decoration Services</p>
+ <h2>Decoration Services</h2>
+ <p class="muted"><b>Rs 5,000 Decoration &amp; Setup Fee + Supplies at Actual Cost.</b> We set up on-site anywhere in the 44-area, 30-minute Johar Town radius. Supplies are purchased at actual market cost and approved by you before we buy — receipts shared transparently.</p>
+ <div class="decor-grid">${DECOR_SETUPS.map(s=>`<article class="decor-card"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="fee">Rs 5,000 setup fee</div><p>Indicative supplies est. ${rs(s.min)}–${rs(s.max)}. Actual supplies billed at cost.</p><button data-dtype="${s.id}" class="${decor.type===s.id?'':'ghost'}">${decor.type===s.id?'Selected':'Choose this setup'}</button></article>`).join('')}</div>
+ <div class="decor-layout">
+  <div class="panel">
+   <h3>Configure your setup</h3>
+   <div class="g2"><label class="f"><span>Occasion</span><select id="dOcc">${OCC.map(o=>`<option ${decor.occ===o[0]?'selected':''}>${esc(o[0])}</option>`).join('')}</select></label>
+   <label class="f"><span>Lahore area</span><select id="dArea">${areaOptions(decor.area)}</select></label></div>
+   <p class="muted small">Transport tier for ${esc(decor.area)}: ${rs(feeOf(decor.area))} delivery fee on the order, free over ${rs(FREE)}.</p>
+   <div class="g2"><label class="f"><span>Event date</span><input id="dDate" type="date" min="${addDays(1)}" value="${esc(decor.date)}"></label>
+   <label class="f"><span>Setup window</span><select id="dWin">${DECOR_WIN.map(w=>`<option ${decor.window===w?'selected':''}>${w}</option>`).join('')}</select></label></div>
+   <p class="note">Full setups need 24 hours advance notice. For urgent same-day availability, message us on WhatsApp — we will say honestly if the team can make it.</p>
+   <label class="f"><span>Colour palette or theme notes</span><input id="dPal" value="${esc(decor.palette)}" placeholder="Blush, ivory and gold"></label>
+   <label class="f"><span>Extra notes</span><textarea id="dNotes" rows="2" placeholder="Room size, favourite colours, surprise timing">${esc(decor.notes)}</textarea></label>
+   <p class="lbl">Reference photo (optional)</p><div class="up"><div class="pv">${decor.photo?`<img src="${decor.photo}" alt="">`:'+'}</div><label class="btn ghost" for="dFile">Upload reference</label><input id="dFile" class="vh" type="file" accept="image/*"></div>
+   <p class="lbl">Supplies checklist</p>
+   <p class="muted small">Indicative estimates only. Actual supplies are billed at cost after you approve the receipts.</p>
+   <div class="supplies">${DECOR_SUP.map(s=>`<label><input type="checkbox" data-dsup="${s[0]}" ${decor.sup.includes(s[0])?'checked':''}><span><b>${esc(s[1])}</b><small class="muted" style="display:block">Indicative ${rs(s[2])}–${rs(s[3])}</small></span></label>`).join('')}</div>
+   <p class="lbl" style="margin-top:14px">Pair with FUDJ cake &amp; card</p>
+   <label class="check"><input type="checkbox" id="dCake" ${decor.cake?'checked':''}> Add Chocolate Fudge Birthday Cake, 1 lb (${rs(byId('fudge').sz[0][1])})</label>
+   <label class="check"><input type="checkbox" id="dCard" ${decor.card?'checked':''}> Add a greeting card (${rs(byId('card-wreath').sz[0][1])})</label>
+  </div>
+  <div class="panel est">
+   <h3>Transparent summary</h3>
+   <div class="tot"><span>FUDJ Decoration &amp; Setup Fee</span><span>${rs(DECOR_FEE)}</span></div>
+   <div class="tot"><span>Estimated supplies, at actual cost</span><span>${rs(est.min)}–${rs(est.max)}</span></div>
+   <div class="tot"><span>Area transport tier</span><span>${esc(decor.area)} · ${rs(feeOf(decor.area))}</span></div>
+   ${decor.cake?`<div class="tot"><span>Fudge cake, 1 lb</span><span>${rs(byId('fudge').sz[0][1])}</span></div>`:''}
+   ${decor.card?`<div class="tot"><span>Greeting card</span><span>${rs(byId('card-wreath').sz[0][1])}</span></div>`:''}
+   <div class="tot big"><span>Due at booking</span><span>${rs(DECOR_FEE+(decor.cake?byId('fudge').sz[0][1]:0)+(decor.card?byId('card-wreath').sz[0][1]:0))}</span></div>
+   <p class="muted small">Supplies are purchased at actual market cost and approved by you before we buy—receipts shared transparently. The cart holds the Rs 5,000 setup fee. Supply cost is confirmed after approval.</p>
+   <button class="full" id="dAdd">Add Rs 5,000 Decoration Booking to Cart</button>
+   <a class="btn ghost full" style="margin-top:8px" href="${wa('Hi FUDJ, I would like a custom decoration quote for '+st.n+' in '+decor.area+' on '+decor.date)}" target="_blank" rel="noopener">Request a custom decor quote</a>
+  </div>
+ </div>`;
+}
+function grabDecor(){
+ if(!$('#decorv')||!$('#v-decor').classList.contains('show'))return;
+ if($('#dOcc'))decor.occ=$('#dOcc').value;
+ if($('#dArea'))decor.area=canonArea($('#dArea').value);
+ if($('#dDate'))decor.date=$('#dDate').value;
+ if($('#dWin'))decor.window=$('#dWin').value;
+ if($('#dPal'))decor.palette=$('#dPal').value;
+ if($('#dNotes'))decor.notes=$('#dNotes').value;
+ if($('#dCake'))decor.cake=$('#dCake').checked;
+ if($('#dCard'))decor.card=$('#dCard').checked;
+}
+function addDecor(){
+ grabDecor();
+ if(!decor.date||offOf(decor.date)<1){toast('Decoration setups need at least 24 hours notice');return}
+ const st=decorSetup(),est=decorEst();
+ S.area=canonArea(decor.area);S.co.date=decor.date;
+ pushLine({id:'decor',si:0,size:st.n,price:DECOR_FEE,qty:1,msg:decor.notes,opt:decor.palette,photo:decor.photo,decor:{type:st.n,occ:decor.occ,area:decor.area,date:decor.date,window:decor.window,palette:decor.palette,notes:decor.notes,supplies:decor.sup.map(id=>DECOR_SUP.find(s=>s[0]===id)[1]),estMin:est.min,estMax:est.max}});
+ if(decor.cake)addOne('fudge',0);
+ if(decor.card)addOne('card-wreath',0);
+ toast('Decoration booking added. Supplies will be approved before purchase.');
+ openCart();
+}
+
 function renderPolicy(key){
  const p=POL[key]||POL.about;
- $('#polv').innerHTML=`<p class="crumbs"><a href="#home">Home</a> / ${esc(p[0])}</p><h2>${esc(p[0])}</h2><p>${esc(p[1])}</p><p class="muted">WhatsApp help is available, and shopping stays self-service.</p>`;
+ const zones=key==='delivery'?ZONES.map(z=>`<div class="panel" style="margin:12px 0"><h3>${esc(z.label)}</h3><p class="muted small">${esc(z.feeHint)} delivery, free over ${rs(FREE)}.</p><ul class="inc">${z.areas.map(([a,f])=>`<li>${esc(a)} · ${rs(f)}</li>`).join('')}</ul></div>`).join(''):'';
+ $('#polv').innerHTML=`<p class="crumbs"><a href="#home">Home</a> / ${esc(p[0])}</p><h2>${esc(p[0])}</h2><p>${esc(p[1])}</p>${zones}<p class="muted">WhatsApp help is available, and shopping stays self-service.</p>`;
 }
 
 /* ---------- router ---------- */
@@ -1098,7 +1219,7 @@ function route(){
  if(h==='breads'){location.replace('#shop-bread');return}
  if(h.startsWith('product-')){v='product';arg=h.slice(8)}
  else if(h.startsWith('track-')){v='track';arg=h.slice(6)}
- else if(h.startsWith('shop-')){v='shop';shopCat=CATS.some(c=>c[0]===h.slice(5))?h.slice(5):'all';shopOcc='';query=''}
+ else if(h.startsWith('shop-')){if(h==='shop-decor'){location.replace('#decor');return}v='shop';shopCat=CATS.some(c=>c[0]===h.slice(5))?h.slice(5):'all';shopOcc='';query=''}
  else if(h.startsWith('studio')){v='studio';arg=h.slice(7)}
  else if(h.startsWith('budget-')){v='shop';shopBud=BUDGET.some(b=>b[0]===h.slice(7))?h.slice(7):'';shopOcc='';query='';shopCat='all'}
  else if(h.startsWith('for-')){v='shop';shopRec=REC.some(r=>r[0]===h.slice(4))?h.slice(4):'';shopOcc='';query='';shopCat='all'}
@@ -1107,10 +1228,11 @@ function route(){
  else if(h.startsWith('occ-')){v='shop';const o=OCC.find(x=>x[0].toLowerCase().replace(/[' ]/g,'-').replace(/--/g,'-')===h.slice(4)||x[0].toLowerCase().replace(/ /g,'-')===h.slice(4));shopOcc=o?o[0]:'';query=''}
  else if(h==='shop'){if(!query){shopCat='all';shopOcc=''}}
  else if(h.startsWith('policy-')){v='policy';arg=h.slice(7)}
+ else if(h==='shop-decor'||h==='decorations'){location.replace('#decor');return}
  if(!document.getElementById('v-'+v))v='home';
  $$('.view').forEach(e=>e.classList.toggle('show',e.id==='v-'+v));
  $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
- document.body.classList.toggle('giftmode',['gifts','finder','box','abroad','studio'].includes(v)||h==='gifts');
+ document.body.classList.toggle('giftmode',['gifts','finder','box','abroad','studio','decor'].includes(v)||h==='gifts');
  document.body.classList.toggle('dessertmode',h.startsWith('shop-cakes')||h==='custom');
  if(v!=='shop'){query='';if($('#q'))$('#q').value=''}
  if(v==='home')renderHome();
@@ -1127,6 +1249,7 @@ function route(){
  if(v==='finder')renderFinder();
  if(v==='box')renderBox();
  if(v==='custom')renderCustom();
+ if(v==='decor')renderDecor();
  if(v==='abroad')renderAbroad();
  if(v==='policy')renderPolicy(arg);
  if(v==='occasions')renderStatic();
@@ -1145,7 +1268,7 @@ document.addEventListener('click',e=>{
  if(d.fav){const i=S.fav.indexOf(d.fav);if(i<0){S.fav.push(d.fav);toast('Saved. Find it under the heart at the top.')}else S.fav.splice(i,1);save();$('#favCount').textContent=S.fav.length||'';if(shopFav&&$('#v-shop').classList.contains('show'))renderShop();else rerenderCard(d.fav);return}
  if(d.combo){const c=COMBOS[+d.combo];c[1].forEach(([id,si])=>addOne(id,si));c[1].forEach(([id])=>rerenderCard(id));toast(c[0]+' added to cart');openCart();return}
  if(d.go){grabPd();if(t.tagName!=='A'){e.preventDefault();location.hash=d.go}else closeAll();return}
- if(d.cat){if(t.closest('#homeCats')&&d.cat==='all'){homeCat='all';renderHome()}else location.hash=d.cat==='all'?'shop':d.cat==='gifts'?'gifts':'shop-'+d.cat;return}
+ if(d.cat){if(d.cat==='decor'){location.hash='decor';return}if(t.closest('#homeCats')&&d.cat==='all'){homeCat='all';renderHome()}else location.hash=d.cat==='all'?'shop':d.cat==='gifts'?'gifts':'shop-'+d.cat;return}
  if(d.occ){S.occ=d.occ;delete S.co.f.note;save();location.hash=occHash(d.occ);return}
  if(d.size){grabPd();pd.size=+d.size;renderProduct(pd.id);return}
  if(d.popt!==undefined){grabPd();pd.opt=d.popt;renderProduct(pd.id);return}
@@ -1165,6 +1288,8 @@ document.addEventListener('click',e=>{
  if(d.br){box.ribbon=d.br;renderBox();return}
  if(t.id==='boxAdd'){if(box.items.length<2){toast('Pick at least two items');return}pushLine({id:'h-build',si:0,size:BOXES[box.style][0],price:boxPrice(),qty:1,opt:box.items.map(i=>byId(FILLS[i][0]).n).join('; ')+' · '+box.wrap+' / '+box.ribbon,msg:box.card});toast('Gift box added');openCart();return}
  if(d.ck){cake[d.ck]=d.v;renderCustom();return}
+ if(d.dtype){grabDecor();decor.type=d.dtype;decor.sup=[...decorSetup().sup];renderDecor();document.getElementById('dDate')?.scrollIntoView({block:'center'});return}
+ if(t.id==='dAdd'){addDecor();return}
  if(t.id==='ckAdd'){if($('#ckWrite'))cake.write=$('#ckWrite').value;if($('#ckWhen'))cake.when=$('#ckWhen').value;if(offOf(cake.when)<2){toast('Custom cakes need 48 hours');return}pushLine({id:'customcake',si:0,size:cake.size+' · '+cake.flav,price:cakePrice(),qty:1,msg:cake.write,opt:[cake.shape,cake.frost,cake.col,cake.theme,cake.top].join(', '),photo:cake.photo});toast('Custom cake quote added. Kitchen approval follows.');openCart();return}
  if(d.fx){S.fx=d.fx;save();renderAbroad();return}
  if(d.smode){studio.mode=d.smode==='adv'?'adv':'quick';renderStudio();return}
@@ -1196,7 +1321,7 @@ document.addEventListener('click',e=>{
  if(t.id==='cartX'||t.id==='areaClose')return closeAll();
  if(d.close!==undefined)return closeAll();
  if(t.id==='areaBtn'||t.id==='areaLink'){e.preventDefault();$('#areaSheet').classList.add('show');$('#shade').classList.add('show');return}
- if(d.area){S.area=d.area;save();renderStatic();refreshCart();rerenderCurrent();return}
+ if(d.area){S.area=canonArea(d.area);save();renderStatic();refreshCart();rerenderCurrent();return}
  if(t.id==='menuBtn'){const m=$('#mnav').classList.toggle('show');t.setAttribute('aria-expanded',m);return}
  if(d.gift!==undefined){readCo();S.co.gift=d.gift==='1';if(S.co.gift&&S.co.pay==='cod')S.co.pay='bank';if(!S.co.gift&&S.co.pay==='bank'&&!S.co.f.phone)S.co.pay='cod';save();renderCheckout();return}
  if(d.cstyle!==undefined){readCo();S.co.card=d.cstyle;save();renderCheckout();return}
@@ -1222,7 +1347,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const t=e.target;
- if(t.id==='coArea'){readCo();S.area=t.value;save();renderStatic();renderCheckout();refreshCart()}
+ if(t.id==='coArea'){readCo();S.area=canonArea(t.value);save();renderStatic();renderCheckout();refreshCart()}
  if(t.name==='pay'){readCo();S.co.pay=t.value;save();renderCheckout()}
  if(t.id==='homeSort')renderHome();
  if(t.id==='shopSort')renderShop();
@@ -1234,6 +1359,9 @@ document.addEventListener('change',e=>{
  if(t.id==='fDel'){shopDel=t.value;renderShop()}
  if(t.id==='stRtl'){studio.rtl=t.checked;if(t.checked){const l=selLayer();if(l&&l.t==='text')l.f='urdu'}renderStudio()}
  if(t.id==='ckFile'&&t.files[0])readPhoto(t.files[0],url=>{cake.photo=url},renderCustom);
+ if(t.dataset.dsup){grabDecor();const id=t.dataset.dsup;if(t.checked){if(!decor.sup.includes(id))decor.sup.push(id)}else decor.sup=decor.sup.filter(x=>x!==id);renderDecor()}
+ if(t.id==='dCake'||t.id==='dCard'||t.id==='dOcc'||t.id==='dArea'||t.id==='dDate'||t.id==='dWin'){grabDecor();renderDecor()}
+ if(t.id==='dFile'&&t.files[0])readPhoto(t.files[0],url=>{decor.photo=url},renderDecor);
  if(t.dataset.lmsg!==undefined){S.cart[+t.dataset.lmsg].msg=t.value.trim();save()}
  if(t.id==='pdFile'&&t.files[0])readPhoto(t.files[0]);
  if(t.id==='cdFile'&&t.files[0])readPhoto(t.files[0],url=>{pd.cd.photo=url;pd.cd.side='front'});
@@ -1259,6 +1387,7 @@ document.addEventListener('input',e=>{
  if(t.id==='admQ'){adm.q=t.value.trim();admList()}
  if(t.id==='lyText'){const l=selLayer();if(l){l.v=t.value;drawStage()}}
  if(t.id==='ckWrite'){cake.write=t.value;const w=$('.cake-vis .write');if(w)w.textContent=t.value||'Your message'}
+ if(t.id==='dPal'||t.id==='dNotes')grabDecor();
  if(t.id==='stQr'&&studio)studio.qr=t.value
  if(t.id==='lySize'){selLayer().s=+t.value;drawStage()}
  if(t.id==='lyRot'){selLayer().r=+t.value;drawStage()}
@@ -1274,11 +1403,11 @@ $('#corpForm').addEventListener('submit',e=>{e.preventDefault();if(!req(['cCo','
 $('#tradeForm').addEventListener('submit',e=>{e.preventDefault();if(!req(['tBiz','tName','tPhone','tArea'],'tErr'))return;formDone($('#tDone'),`${tradeType==='sample'?'FREE SAMPLE BOX':'WHOLESALE QUOTE'}\nBusiness: ${$('#tBiz').value}\nName: ${$('#tName').value}\nWhatsApp: ${$('#tPhone').value}\nArea: ${$('#tArea').value}\nNeeds: ${$('#tNeed').value}`)});
 document.addEventListener('submit',e=>{
  if(e.target.id==='trkForm'){e.preventDefault();const v=$('#trkNo').value.trim().toUpperCase();if(allOrders().some(o=>o.no===v))location.hash='track-'+v;else $('#trkErr').textContent='We could not find that order number in this demo.'}
- if(e.target.id==='quickSel'){e.preventDefault();S.area=$('#qsArea').value;if($('#qsOcc').value)S.occ=$('#qsOcc').value;if($('#qsDate').value){S.co.date=$('#qsDate').value;S.planning=S.planning||null}save();renderStatic();const bud=$('#qsBud').value;location.hash=bud?'budget-'+bud:(S.occ?occHash(S.occ):'gifts');return}
+ if(e.target.id==='quickSel'){e.preventDefault();S.area=canonArea($('#qsArea').value);if($('#qsOcc').value)S.occ=$('#qsOcc').value;if($('#qsDate').value){S.co.date=$('#qsDate').value;S.planning=S.planning||null}save();renderStatic();const bud=$('#qsBud').value;location.hash=bud?'budget-'+bud:(S.occ?occHash(S.occ):'gifts');return}
  if(e.target.id==='planForm'){e.preventDefault();const n=$('#pName').value.trim(),dt=$('#pDate').value;$('#pName').classList.toggle('bad',!n);$('#pDate').classList.toggle('bad',!dt);if(!n||!dt){$('#pErr').textContent='Please add a name and a date.';return}
   const rem=$('#pRem').value;S.plan.push({id:'p'+Date.now(),name:n,rel:$('#pRel').value,occ:$('#pOcc').value,md:md(dt),rem,wa:$('#pWa').checked});save();['pName','pDate'].forEach(i=>$('#'+i).value='');renderPlanner();toast(`Saved. We'll remind you ${REMS[rem]}.`)}
 });
 addEventListener('hashchange',route);
 
-const start=d=>{if(d&&Array.isArray(d.cart))S=Object.assign(blank(),d);if(!Array.isArray(S.fav))S.fav=[];if(!S.fx)S.fx='PKR';renderStatic();route();setInterval(renderStrip,60000)};
+const start=d=>{if(d&&Array.isArray(d.cart))S=Object.assign(blank(),d);if(!Array.isArray(S.fav))S.fav=[];if(!S.fx)S.fx='PKR';S.area=canonArea(S.area);if(S.co&&S.co.f&&S.co.f.area)S.co.f.area=canonArea(S.co.f.area);renderStatic();route();setInterval(renderStrip,60000)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
