@@ -1,6 +1,6 @@
 /* Launch catalogue helpers. Draft SKUs stay unsellable until the activation gate passes. */
 (function (root) {
-  const COMING_SOON = 'Coming Soon — Launching After Quality & Sample Verification';
+  const COMING_SOON = 'CONCEPT PREVIEW · COMING SOON';
   const data = root.FUDJ_CATALOGUE || { products: [], components: [] };
   const CAT_CODE = {
     'Local Flowers': 'flowers',
@@ -10,10 +10,6 @@
     'Signature FUDJ Gifts': 'signature'
   };
   const BABY_FILTER = { NB001: 'girl', NB002: 'boy', NB003: 'neutral', NB004: 'twins' };
-  const stagingPreview = () => {
-    try { return new URLSearchParams(location.search).get('staging') === '1'; }
-    catch (e) { return false; }
-  };
   const bySku = sku => data.products.find(p => p.sku === sku);
   const isLaunchSku = id => !!bySku(id);
   const canPurchase = p => {
@@ -42,7 +38,7 @@
     img: p.production_image || '',
     sz: [['Launch configuration', p.proposed_test_price_pkr]],
     pop: 80 + i,
-    tag: 'Coming soon',
+    tag: 'Concept Preview',
     status: p.status,
     quantity_available: p.quantity_available,
     concept_image: p.concept_image,
@@ -73,13 +69,13 @@
     if (canPurchase(p) && p.production_image) {
       return `<img src="${esc(p.production_image)}" alt="${esc(p.n)}" loading="lazy">`;
     }
-    if (stagingPreview() && p.concept_image) {
-      return `<div class="concept-media"><img src="${esc(p.concept_image)}" alt="Concept reference for ${esc(p.n)}, not a real product photograph" loading="lazy"><span class="concept-flag">Concept image — not a real product photograph</span></div>`;
+    if (p.concept_image) {
+      return `<div class="concept-media"><img src="${esc(p.concept_image)}" alt="Concept Preview for ${esc(p.n)}, not a verified product photograph" loading="lazy"><span class="concept-flag">Concept Preview</span></div>`;
     }
     return `<div class="coming-soon-media"><b>${esc(COMING_SOON)}</b><small>${esc(p.sku)} · ${esc(p.category_name || '')}</small></div>`;
   };
   root.FUDJ_CATALOGUE_UI = {
-    COMING_SOON, data, stagingPreview, bySku, isLaunchSku, canPurchase, eligibleQuantity,
+    COMING_SOON, data, bySku, isLaunchSku, canPurchase, eligibleQuantity,
     storefrontProduct, bomLines, contentsLine, allergenNotes, mediaHtml, CAT_CODE, BABY_FILTER
   };
 })(window);
