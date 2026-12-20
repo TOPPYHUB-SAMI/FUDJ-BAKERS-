@@ -16,10 +16,17 @@ const token=()=>{const a=new Uint8Array(8);crypto.getRandomValues(a);return 'FJ-
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const fromIso=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const fromIso=s=>{const [y,m,d]=String(s||'').split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const PKT='Asia/Karachi';
+const pktTodayIso=()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Karachi',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){const d=new Date();return iso(d)}};
+const today0=()=>fromIso(pktTodayIso());
+const isIsoDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&iso(fromIso(s))===s;
+const laterIso=(a,b)=>!a?b:!b?a:(a>b?a:b);
+const minDate=(lead=0)=>laterIso(pktTodayIso(),addDays(Math.max(0,lead|0)));
+const PAST_DATE_MSG='Please pick today or a later date in Pakistan. Past dates cannot be selected.';
 const offOf=s=>Math.round((fromIso(s)-today0())/864e5);
 const addDays=n=>{const d=today0();d.setDate(d.getDate()+n);return iso(d)};
+const isPastArrival=s=>!isIsoDate(s)||s<pktTodayIso();
 const fullLabel=s=>fromIso(s).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
 const shortLabel=s=>fromIso(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const dIn=s=>{const o=offOf(s);return o===0?'today':o===1?'tomorrow':'in '+o+' days'};
@@ -197,7 +204,15 @@ try{const o=JSON.parse(localStorage.getItem('fudj5')||localStorage.getItem('fudj
 S.cart=(S.cart||[]).filter(l=>{const p=P.find(x=>x.id===l.id);return !p||canSell(p)});
 S.area=canonArea(S.area);
 if(S.co&&S.co.f&&S.co.f.area)S.co.f.area=canonArea(S.co.f.area);
-const save=()=>{S.area=canonArea(S.area);try{localStorage.setItem('fudj5',JSON.stringify(S))}catch(e){}};
+function sanitizeSavedDates(){
+ const today=pktTodayIso();
+ if(S.co&&S.co.date&&(!isIsoDate(S.co.date)||S.co.date<today)){S.co.date='';S.co.slot=''}
+ if(S.planning&&S.planning.date&&(!isIsoDate(S.planning.date)||S.planning.date<today))S.planning=null;
+ (S.cart||[]).forEach(l=>{if(l.decor&&l.decor.date&&(!isIsoDate(l.decor.date)||l.decor.date<today))l.decor.date=''});
+}
+sanitizeSavedDates();
+const save=()=>{S.area=canonArea(S.area);sanitizeSavedDates();try{localStorage.setItem('fudj5',JSON.stringify(S))}catch(e){}};
+save();
 window.claude?.hot?.snapshot?.(()=>S);
 /* ---------- file saves through the viewer ---------- */
 let DL=null;try{const u=window.claude&&window.claude.use;if(u)Promise.resolve(window.claude.use('downloads')).then(d=>{DL=d}).catch(()=>{})}catch(e){}
@@ -209,7 +224,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 const img=k=>k==='mug'?'img/mug.jpg':'img/'+k+'.webp';
 const byId=id=>P.find(p=>p.id===id);
 const minP=p=>Math.min(...p.sz.map(s=>s[1]));
-const hourNow=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60};
+const hourNow=()=>{try{const parts=new Intl.DateTimeFormat('en-GB',{timeZone:PKT,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const h=+((parts.find(p=>p.type==='hour')||{}).value),m=+((parts.find(p=>p.type==='minute')||{}).value);return (h%24)+m/60}catch(e){const d=new Date();return d.getHours()+d.getMinutes()/60}};
 const icon=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const CALI='M3 5h18v15H3zM3 10h18M8 3v4M16 3v4';
 function photoMock(p,photo,text){
@@ -371,8 +386,79 @@ function renderHome(){
  $('#planb').innerHTML=`<div class="planb"><div class="ic">${icon(CALI)}</div><div><b>Birthday &amp; anniversary planner</b>${up?`${esc(up.name)}'s ${esc(up.occ.toLowerCase())} is ${dIn(up.next)}. Order ahead and pick the day on the calendar.`:'Save the dates that matter and order the gift ahead.'}</div><a class="btn" href="#planner">Open planner</a></div>`;
 }
 function nextSlot(){const h=hourNow();if(h<CUT){const s=SLOTS.find(s=>s[1]>=h+3);if(s)return 'today, '+s[0]}return 'tomorrow, 12 to 2 PM'}
-const pkHour=()=>{try{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).split(':').map(Number);return h%24+m/60}catch(e){return hourNow()}};
+const pkHour=hourNow;
 const cutLeft=()=>{const m=Math.floor((CUT-pkHour())*60);return m>0?(m>=60?Math.floor(m/60)+' h ':'')+(m%60)+' min':''};
+function dateMinFor(el){
+ if(!el)return pktTodayIso();
+ if(el.id==='ckWhen')return minDate(2);
+ if(el.id==='dDate')return minDate(1);
+ return pktTodayIso();
+}
+function applyDateMins(root=document){
+ (root.querySelectorAll?root:document).querySelectorAll('input[type="date"]').forEach(el=>{
+  const min=dateMinFor(el);el.min=min;el.setAttribute('min',min);
+ });
+}
+const dateErrKeep={},datePastKeep={};
+function dateMsgFor(el){
+ if(!el)return PAST_DATE_MSG;
+ if(el.id==='ckWhen')return 'Custom cakes need a date at least 48 hours ahead. Past dates cannot be selected.';
+ if(el.id==='dDate')return 'Decoration setups need a date at least 24 hours ahead. Past dates cannot be selected.';
+ return PAST_DATE_MSG;
+}
+function showDateErr(el,msg){
+ if(!el)return;
+ el.classList.add('bad');
+ if(el.id){dateErrKeep[el.id]=msg;datePastKeep[el.id]=1}
+ const host=el.closest('label')||el.parentElement;
+ let err=host&&host.parentElement?host.parentElement.querySelector('.date-err[data-for="'+el.id+'"]'):null;
+ if(!err&&el.id)err=document.getElementById(el.id+'Err');
+ if(err)err.textContent=msg;
+ else toast(msg);
+}
+function clearDateErr(el){
+ if(!el)return;
+ el.classList.remove('bad');
+ if(el.id){delete dateErrKeep[el.id];delete datePastKeep[el.id]}
+ const err=el.id?document.getElementById(el.id+'Err'):null;
+ if(err)err.textContent='';
+}
+function restoreDateErrs(){
+ Object.keys(dateErrKeep).forEach(id=>{
+  const el=document.getElementById(id),msg=dateErrKeep[id];
+  if(el&&msg){el.dataset.past='1';showDateErr(el,msg)}
+ });
+ Object.keys(datePastKeep).forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.dataset.past='1';
+ });
+}
+function guardDateInput(el,{clamp=true,required=false}={}){
+ if(!el)return true;
+ applyDateMins(el.parentElement||document);
+ const min=el.min||dateMinFor(el);
+ const badNative=!!(el.validity&&el.validity.badInput);
+ const flagged=el.dataset.past==='1'||!!(el.id&&datePastKeep[el.id]);
+ const clamping=+(el.dataset.clampUntil||0)>Date.now();
+ const rejectPast=msg=>{showDateErr(el,msg);el.dataset.past='1';if(el.id)datePastKeep[el.id]=1;if(clamp){el.dataset.clampUntil=String(Date.now()+80);el.value=min}return false};
+ if(clamping&&flagged&&el.value===min){showDateErr(el,dateMsgFor(el));el.dataset.past='1';return false}
+ if(!el.value){
+  if(badNative||flagged)return rejectPast(dateMsgFor(el));
+  if(required){showDateErr(el,dateMsgFor(el));return false}
+  clearDateErr(el);return true;
+ }
+ if(!isIsoDate(el.value)||el.value<min)return rejectPast(dateMsgFor(el));
+ if(flagged&&required){showDateErr(el,dateMsgFor(el));el.dataset.past='1';return false}
+ if(flagged&&clamping&&el.value===min){showDateErr(el,dateMsgFor(el));return false}
+ delete el.dataset.past;delete el.dataset.clampUntil;if(el.id)delete datePastKeep[el.id];clearDateErr(el);return true;
+}
+function cartLeadMin(){
+ let lead=0;
+ if(typeof hasCustomCake==='function'&&hasCustomCake())lead=Math.max(lead,2);
+ if((S.cart||[]).some(l=>l.decor||byId(l.id)?.bread))lead=Math.max(lead,1);
+ (S.cart||[]).forEach(l=>{const p=byId(l.id);if(p)lead=Math.max(lead,leadOf(p)||0)});
+ return minDate(lead);
+}
 function renderStrip(){
  const cl=cutLeft();
  $('#strip').innerHTML=`<span>Lahore delivery zones from <b>Johar Town</b>: <b>${AREAS.length} areas</b></span>${cl?`<span class="cd">Same-day cutoff in <b>${cl}</b> (order by 2 PM)</span>`:`<span>Same-day cutoff: <b>2 PM</b></span>`}<span>Next slot in <b>${S.area}</b>: <b>${nextSlot()}</b></span><span>Free delivery over <b>${rs(FREE)}</b></span><span>Slots depend on zone and traffic</span>`;
@@ -403,7 +489,13 @@ function renderStatic(){
  if($('#qsArea'))$('#qsArea').innerHTML=areaOptions(S.area);
  if($('#qsOcc'))$('#qsOcc').innerHTML='<option value="">Any occasion</option>'+OCC.map(o=>`<option>${esc(o[0])}</option>`).join('');
  if($('#qsBud'))$('#qsBud').innerHTML='<option value="">Any budget</option>'+BUDGET.map(b=>`<option value="${b[0]}">${b[0]==='luxe'?rs(5000)+' and up':'Under '+rs(+b[0])}</option>`).join('');
- if($('#qsDate')&&!$('#qsDate').value)$('#qsDate').value=addDays(hourNow()<CUT?0:1);
+ if($('#qsDate')){
+  applyDateMins($('#quickSel')||document);
+  if(!$('#qsDate').value||isPastArrival($('#qsDate').value))$('#qsDate').value=addDays(hourNow()<CUT?0:1);
+  if($('#qsDate').value<$('#qsDate').min)$('#qsDate').value=$('#qsDate').min;
+ }
+ applyDateMins();
+ restoreDateErrs();
 }
 
 /* ---------- shop ---------- */
@@ -673,7 +765,7 @@ function drawCart(){
  <div class="tot"><span>Subtotal</span><b>${rs(s)}</b></div><div class="tot muted small"><span>Delivery to ${esc(S.area)}</span><span>${left?rs(feeOf(S.area)):'Free'}</span></div>
  ${S.cart.some(l=>!byId(l.id).bread)?'<a class="btn ghost full" href="#preview" style="margin-top:10px">See your gift</a>':''}<button class="full" data-go="checkout" style="margin-top:8px">Checkout · ${rs(s+(left?feeOf(S.area):0))}</button>`;
 }
-function openCart(){drawCart();$('#cart').classList.add('show');$('#cart').setAttribute('aria-hidden','false');$('#shade').classList.add('show')}
+function openCart(){sanitizeSavedDates();applyDateMins();drawCart();$('#cart').classList.add('show');$('#cart').setAttribute('aria-hidden','false');$('#shade').classList.add('show')}
 function closeAll(){$('#cart').classList.remove('show');$('#cart').setAttribute('aria-hidden','true');$('#areaSheet').classList.remove('show');$('#shade').classList.remove('show');if(window.FUDJ_MUG_STUDIO?.isOpen())FUDJ_MUG_STUDIO.close()}
 
 /* ---------- calendar ---------- */
@@ -694,17 +786,21 @@ function dayState(s){const sl=slotsFor(s);if(!sl.length)return 'off';const n=sl.
 function firstOpenDay(){for(let d=0;d<=MAXAHEAD;d++){const s=addDays(d);if(slotsFor(s).some(x=>x.ok))return s}return addDays(1)}
 const shiftMonth=(m,n)=>{const d=fromIso(m+'-01');d.setMonth(d.getMonth()+n);return iso(d).slice(0,7)};
 function calHtml(sel,o={}){
- const attr=o.attr||'cal',nav=o.nav||'calnav',month=o.month||(sel||addDays(0)).slice(0,7),base=fromIso(month+'-01');
+ const attr=o.attr||'cal',nav=o.nav||'calnav',floor=pktTodayIso().slice(0,7);
+ let month=o.month||(sel||addDays(0)).slice(0,7);if(month<floor)month=floor;
+ const base=fromIso(month+'-01');
  const y=base.getFullYear(),m=base.getMonth(),startW=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
  const t0=today0(),minM=new Date(t0.getFullYear(),t0.getMonth(),1),mx=fromIso(addDays(o.marks?365:MAXAHEAD)),maxM=new Date(mx.getFullYear(),mx.getMonth(),1);
+ const minSel=o.min||pktTodayIso();
  let cells='';for(let i=0;i<startW;i++)cells+='<span></span>';
  for(let d=1;d<=n;d++){
   const s=iso(new Date(y,m,d)),off=offOf(s);let st,dis=false,lab=fullLabel(s);
-  if(o.marks){st=o.marks[s]?'mark':(off<0?'off':'');if(o.marks[s])lab+=', '+o.marks[s]}
+  if(s<minSel||off<0){st='off';dis=true;lab+=', past date'}
+  else if(o.marks){st=o.marks[s]?'mark':'';if(o.marks[s])lab+=', '+o.marks[s]}
   else{st=dayState(s);dis=['off','bk','closed'].includes(st);if(st==='bk')lab+=', fully booked';if(st==='few')lab+=', few slots left';if(st==='closed')lab+=', closed'}
-  cells+=`<button type="button" data-${attr}="${s}" class="d ${st}${s===sel?' on':''}${off===0?' today':''}" ${dis?'disabled':''} aria-label="${esc(lab)}">${d}${o.marks&&o.marks[s]?'<i></i>':''}</button>`;
+  cells+=`<button type="button" data-${attr}="${s}" class="d ${st}${s===sel?' on':''}${off===0?' today':''}" ${dis?'disabled aria-disabled="true"':''} aria-label="${esc(lab)}">${d}${o.marks&&o.marks[s]?'<i></i>':''}</button>`;
  }
- return `<div class="cal"><div class="calh"><button type="button" data-${nav}="-1" ${base<=minM?'disabled':''} aria-label="Previous month">‹</button><b>${base.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</b><button type="button" data-${nav}="1" ${base>=maxM?'disabled':''} aria-label="Next month">›</button></div><div class="calw">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cald">${cells}</div>${o.marks?'':`<div class="legend"><span><i class="open"></i>Open</span><span><i class="few"></i>Few slots left</span><span><i class="bk"></i>Fully booked</span></div>`}</div>`;
+ return `<div class="cal"><div class="calh"><button type="button" data-${nav}="-1" ${base<=minM?'disabled aria-disabled="true"':''} aria-label="Previous month">‹</button><b>${base.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</b><button type="button" data-${nav}="1" ${base>=maxM?'disabled':''} aria-label="Next month">›</button></div><div class="calw">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cald">${cells}</div>${o.marks?'':`<div class="legend"><span><i class="open"></i>Open</span><span><i class="few"></i>Few slots left</span><span><i class="bk"></i>Fully booked</span></div>`}</div>`;
 }
 
 /* ---------- one-page checkout ---------- */
@@ -732,9 +828,11 @@ function renderCheckout(){
  if(onlyBread())c.gift=false;
  if(c.gift&&c.pay==='cod'&&!F.allowCod)c.pay='bank';
  if(c.gift&&F.unknownAddr&&c.pay==='cod')c.pay='bank';
- if(typeof c.date!=='string'||!c.date||!slotsFor(c.date).some(s=>s.ok))c.date=firstOpenDay();
+ sanitizeSavedDates();
+ if(typeof c.date!=='string'||!c.date||isPastArrival(c.date)||c.date<cartLeadMin()||!slotsFor(c.date).some(s=>s.ok))c.date=firstOpenDay();
  if(c.slot&&!slotsFor(c.date).some(s=>s.t===c.slot&&s.ok))c.slot='';
- if(!calM)calM=c.date.slice(0,7);
+ if(!calM||calM<pktTodayIso().slice(0,7))calM=c.date.slice(0,7);
+ applyDateMins();
  const sl=slotsFor(c.date),note=F.note??'',notePh=(OCC.find(o=>o[0]===S.occ)?.[1]||'Write an optional card message'),pre=offOf(c.date)>=2;
  $('#co').innerHTML=`<div class="crumbs"><a href="#shop">Keep shopping</a></div><div class="co"><div>
  <h2 style="margin:6px 0 12px">Checkout</h2>
@@ -758,8 +856,9 @@ function renderCheckout(){
   <label class="check"><input type="checkbox" data-f="saveplan" ${F.saveplan?'checked':''}> Save this date to my birthday planner and remind me next year</label>`:''}
  </div>
  <div class="blk" id="timeBlk"><h3><i>2</i>Delivery date and time</h3>
-  <div class="when"><div>${calHtml(c.date,{month:calM})}</div><div>
+  <div class="when"><div>${calHtml(c.date,{month:calM,min:cartLeadMin()})}</div><div>
    <p class="seld">${esc(fullLabel(c.date))}</p>
+   <div class="err date-err" id="coDateErr" role="alert"></div>
    ${S.planning&&S.planning.date===c.date?`<div class="preo">Set from your birthday planner for ${esc(S.planning.name)}.</div>`:''}
    ${pre?`<div class="preo">Pre-order. We bake it fresh on the day and confirm on WhatsApp the day before.</div>`:''}
    <div class="slots">${sl.map(s=>`<button data-slot="${esc(s.t)}" ${s.ok?'':'disabled'} class="${c.slot===s.t?'on':''}${s.bk?' bk':''}">${esc(s.t)}<small>${s.ok?esc(s.sub):s.bk?'Fully booked':'Closed'}</small></button>`).join('')}</div>
@@ -778,6 +877,7 @@ function validateCo(){
  need('name',F.name,'your name');need('phone',ph(F.phone),'your WhatsApp number');
  if(c.gift){need('rname',F.rname,'their name');need('rphone',ph(F.rphone),'their phone number')}
  if(!(c.gift&&F.unknownAddr))need('addr',F.addr,'the house and street');
+ if(!c.date||isPastArrival(c.date)||c.date<cartLeadMin()){bad.push('a delivery date of today or later');if($('#coDateErr'))$('#coDateErr').textContent=PAST_DATE_MSG}
  const s=slotsFor(c.date).find(x=>x.t===c.slot);if(!s||!s.ok)bad.push('a delivery time');
  if(S.cart.some(l=>l.decor)&&offOf(c.date)<1)bad.push('a decoration date at least 24 hours ahead');
  if(hasCustomCake()&&offOf(c.date)<2)bad.push('a custom cake date at least 48 hours ahead');
@@ -800,6 +900,7 @@ function placeOrder(){
   return;
  }
  let built;
+ if(!c.date||isPastArrival(c.date)||c.date<cartLeadMin()){$('#coErr').textContent=PAST_DATE_MSG;return}
  try{built=window.FUDJ_SHOPIFY.buildShopifyCheckout({cart:S.cart,co:c,area:S.area,nameOf:id=>byId(id)?.n||id})}
  catch(err){$('#coErr').textContent=err.message||'This cart could not be sent to Shopify checkout.';return}
  if(c.gift&&c.f.saveplan&&c.f.rname)S.plan.push({id:'p'+Date.now(),name:c.f.rname,rel:'',occ:S.occ||'Birthday',md:md(c.date),rem:'3',wa:true});
@@ -1118,17 +1219,22 @@ function renderPlanner(){
   <div class="panel"><h3>Coming up</h3>${list.length?list.map(e=>{const o=offOf(e.next),dt=fromIso(e.next);return `<div class="ev" id="ev-${e.id}"><div class="dt"><b>${dt.getDate()}</b><small>${dt.toLocaleDateString('en-GB',{month:'short'})}</small></div><div class="info"><b>${esc(e.name)}</b><small>${esc(e.occ)}${e.rel?' · '+esc(e.rel):''} · ${dIn(e.next)}</small><small>Reminder ${esc(REMS[e.rem]||'3 days before')}${e.wa?' on WhatsApp':''}${e.sample?' · sample':''}</small></div><div class="act"><button data-plango="${e.id}">${o<=1?'Send a gift':'Plan the gift'}</button><button class="ghost x" data-pldel="${e.id}" aria-label="Remove ${esc(e.name)}">×</button></div></div>`}).join(''):`<p class="muted">Nothing saved yet. Add the first date below.</p>`}</div>
   <form class="panel" id="planForm" novalidate><h3>Add a date</h3>
    <div class="g2"><label class="f"><span>Name</span><input id="pName" placeholder="Ammi"></label><label class="f"><span>Relation</span><select id="pRel">${RELS.map(r=>`<option>${r}</option>`).join('')}</select></label></div>
-   <div class="g2"><label class="f"><span>Occasion</span><select id="pOcc"><option>Birthday</option><option>Anniversary</option><option>Other</option></select></label><label class="f"><span>Date</span><input id="pDate" type="date"></label></div>
+   <div class="g2"><label class="f"><span>Occasion</span><select id="pOcc"><option>Birthday</option><option>Anniversary</option><option>Other</option></select></label><label class="f"><span>Date</span><input id="pDate" type="date" min="${pktTodayIso()}"></label></div>
+   <div class="err date-err" id="pDateErr" data-for="pDate" role="alert"></div>
    <label class="f"><span>Remind me</span><select id="pRem">${Object.entries(REMS).map(([k,t])=>`<option value="${k}" ${k==='3'?'selected':''}>${t}</option>`).join('')}</select></label>
    <label class="check"><input type="checkbox" id="pWa" checked> Send the reminder on WhatsApp</label>
    <div class="err" id="pErr"></div><button class="full" type="submit">Save date</button>
    <p class="muted small" style="margin:8px 0 0">Dates are saved on this device. We can also remind you on WhatsApp before the day.</p>
   </form>
  </div><div>
-  <div class="panel">${calHtml('',{month:planM,marks,attr:'pcal',nav:'pnav'})}<p class="muted small" style="margin:8px 0 0">Pink days have a saved date. Tap any other day to add it.</p></div>
+  <div class="panel">${calHtml('',{month:planM,marks,attr:'pcal',nav:'pnav',min:pktTodayIso()})}<p class="muted small" style="margin:8px 0 0">Pink days have a saved date. Tap any other day to add it. Past dates stay closed.</p></div>
   <div class="panel tip">${icon(CALI)}<div><b>Order ahead, relax on the day</b><p class="small muted" style="margin:4px 0 0">Pre-orders up to 90 days ahead. Change or cancel up to 4 hours before the slot.</p></div></div>
  </div></div>`;
  ids.forEach((i,k)=>{if(keep[k]!=null)$('#'+i).value=keep[k]});if(kw!==undefined)$('#pWa').checked=kw;
+ if(!planM||planM<pktTodayIso().slice(0,7))planM=pktTodayIso().slice(0,7);
+ applyDateMins($('#plan')||document);
+ if($('#pDate')&&$('#pDate').value&&$('#pDate').value<$('#pDate').min)$('#pDate').value='';
+ restoreDateErrs();
 }
 
 /* ---------- gift finder, box builder, custom cake, abroad, policies ---------- */
@@ -1186,10 +1292,11 @@ function renderBox(){
  <div class="panel">${inner}<div class="nav2"><button class="ghost" data-bstep="-1" ${box.step===0?'disabled':''}>Back</button>${box.step<5?`<button data-bstep="1">Next</button>`:`<button id="boxAdd">Add complete gift to cart · ${rs(boxPrice())}</button>`}</div></div>`;
 }
 
-let cake={size:'2 lb',flav:'Chocolate fudge',shape:'Round',frost:'Buttercream',col:'Cocoa',theme:'Classic',write:'Happy birthday',top:'Fresh flowers',photo:'',when:addDays(2)};
+let cake={size:'2 lb',flav:'Chocolate fudge',shape:'Round',frost:'Buttercream',col:'Cocoa',theme:'Classic',write:'Happy birthday',top:'Fresh flowers',photo:'',when:minDate(2)};
 const CAKEP={'1 lb':2800,'2 lb':4200,'3 lb':5800};
 function cakePrice(){return CAKEP[cake.size]+(cake.theme==='Custom sculpted'?1500:0)+(cake.photo?200:0)}
 function renderCustom(){
+ if(!cake.when||cake.when<minDate(2))cake.when=minDate(2);
  $('#custv').innerHTML=`<h2>Custom cake designer</h2><p class="muted">Guided options with a live concept preview. Complex custom cakes need 48 hours and kitchen approval. Same-day is not offered.</p>
  <div class="pdp"><div>
   <div class="cake-preview"><div class="cake-vis">
@@ -1208,11 +1315,14 @@ function renderCustom(){
   <label class="f"><span>Writing on the cake</span><input id="ckWrite" maxlength="30" value="${esc(cake.write)}"></label>
   <p class="lbl">Toppers</p><div class="chips">${['None','Fresh flowers','Macarons','Number topper'].map(s=>`<button data-ck="top" data-v="${s}" class="${cake.top===s?'on':''}">${s}</button>`).join('')}</div>
   <p class="lbl">Reference photo (optional)</p><div class="up"><div class="pv">${cake.photo?`<img src="${cake.photo}" alt="">`:'+'}</div><label class="btn ghost" for="ckFile">Upload reference</label><input id="ckFile" class="vh" type="file" accept="image/*"></div>
-  <label class="f"><span>Needed by</span><input id="ckWhen" type="date" min="${addDays(2)}" value="${esc(cake.when)}"></label>
+  <label class="f"><span>Needed by</span><input id="ckWhen" type="date" min="${minDate(2)}" value="${esc(cake.when)}"></label>
+  <div class="err date-err" id="ckWhenErr" data-for="ckWhen" role="alert"></div>
   <p class="price">${rs(cakePrice())} estimated</p>
   <p class="muted small">Prep lead time: 48 hours. We confirm the quote on WhatsApp before baking.</p>
   <button class="full" id="ckAdd">Request quote &amp; add to cart</button>
  </div></div>`;
+ applyDateMins($('#custv')||document);
+ restoreDateErrs();
 }
 
 function renderAbroad(){
@@ -1265,7 +1375,7 @@ function decorSetup(){return DECOR_SETUPS.find(s=>s.id===decor.type)||DECOR_SETU
 function decorEst(){const picked=DECOR_SUP.filter(s=>decor.sup.includes(s[0]));const min=picked.reduce((n,s)=>n+s[2],0),max=picked.reduce((n,s)=>n+s[3],0);return{min:min||decorSetup().min,max:max||decorSetup().max}}
 function renderDecor(){
  if(!decor.area)decor.area=S.area;
- if(!decor.date)decor.date=addDays(1);
+ if(!decor.date||decor.date<minDate(1))decor.date=minDate(1);
  const st=decorSetup(),est=decorEst();
  $('#decorv').innerHTML=`<p class="crumbs"><a href="#home">Home</a> / Decoration Services</p>
  <h2>Decoration Services</h2>
@@ -1277,8 +1387,9 @@ function renderDecor(){
    <div class="g2"><label class="f"><span>Occasion</span><select id="dOcc">${OCC.map(o=>`<option ${decor.occ===o[0]?'selected':''}>${esc(o[0])}</option>`).join('')}</select></label>
    <label class="f"><span>Lahore area</span><select id="dArea">${areaOptions(decor.area)}</select></label></div>
    <p class="muted small">Transport tier for ${esc(decor.area)}: ${rs(feeOf(decor.area))} delivery fee on the order, free over ${rs(FREE)}.</p>
-   <div class="g2"><label class="f"><span>Event date</span><input id="dDate" type="date" min="${addDays(1)}" value="${esc(decor.date)}"></label>
+   <div class="g2"><label class="f"><span>Event date</span><input id="dDate" type="date" min="${minDate(1)}" value="${esc(decor.date)}"></label>
    <label class="f"><span>Setup window</span><select id="dWin">${DECOR_WIN.map(w=>`<option ${decor.window===w?'selected':''}>${w}</option>`).join('')}</select></label></div>
+   <div class="err date-err" id="dDateErr" data-for="dDate" role="alert"></div>
    <p class="note">Full setups need 24 hours advance notice. For urgent same-day availability, message us on WhatsApp — we will say honestly if the team can make it.</p>
    <label class="f"><span>Colour palette or theme notes</span><input id="dPal" value="${esc(decor.palette)}" placeholder="Blush, ivory and gold"></label>
    <label class="f"><span>Extra notes</span><textarea id="dNotes" rows="2" placeholder="Room size, favourite colours, surprise timing">${esc(decor.notes)}</textarea></label>
@@ -1303,6 +1414,8 @@ function renderDecor(){
    <a class="btn ghost full" style="margin-top:8px" href="${wa('Hi FUDJ, I would like a custom decoration quote for '+st.n+' in '+decor.area+' on '+decor.date)}" target="_blank" rel="noopener">Request a custom decor quote</a>
   </div>
  </div>`;
+ applyDateMins($('#decorv')||document);
+ restoreDateErrs();
 }
 function grabDecor(){
  if(!$('#decorv')||!$('#v-decor').classList.contains('show'))return;
@@ -1317,7 +1430,8 @@ function grabDecor(){
 }
 function addDecor(){
  grabDecor();
- if(!decor.date||offOf(decor.date)<1){toast('Decoration setups need at least 24 hours notice');return}
+ if(($('#dDate')&&$('#dDate').dataset.past==='1')||datePastKeep.dDate){guardDateInput($('#dDate'),{clamp:true,required:true});toast('Decoration setups need at least 24 hours notice');return}
+ if(!decor.date||isPastArrival(decor.date)||decor.date<minDate(1)||offOf(decor.date)<1){toast('Decoration setups need at least 24 hours notice');if($('#dDate'))guardDateInput($('#dDate'),{clamp:true,required:true});return}
  const st=decorSetup(),est=decorEst();
  S.area=canonArea(decor.area);S.co.date=decor.date;
  pushLine({id:'decor',si:0,size:st.n,price:DECOR_FEE,qty:1,msg:decor.notes,opt:decor.palette,photo:decor.photo,decor:{type:st.n,occ:decor.occ,area:decor.area,date:decor.date,window:decor.window,palette:decor.palette,notes:decor.notes,supplies:decor.sup.map(id=>DECOR_SUP.find(s=>s[0]===id)[1]),estMin:est.min,estMax:est.max}});
@@ -1376,6 +1490,8 @@ function route(){
  if(v==='abroad')renderAbroad();
  if(v==='policy')renderPolicy(arg);
  if(v==='occasions')renderStatic();
+ applyDateMins();
+ restoreDateErrs();
  refreshCart();window.scrollTo(0,0);
 }
 const occHash=o=>'occ-'+o.toLowerCase().replace(/ /g,'-');
@@ -1416,7 +1532,7 @@ document.addEventListener('click',e=>{
  if(d.ck){cake[d.ck]=d.v;renderCustom();return}
  if(d.dtype){grabDecor();decor.type=d.dtype;decor.sup=[...decorSetup().sup];renderDecor();document.getElementById('dDate')?.scrollIntoView({block:'center'});return}
  if(t.id==='dAdd'){addDecor();return}
- if(t.id==='ckAdd'){if($('#ckWrite'))cake.write=$('#ckWrite').value;if($('#ckWhen'))cake.when=$('#ckWhen').value;if(offOf(cake.when)<2){toast('Custom cakes need 48 hours');return}pushLine({id:'customcake',si:0,size:cake.size+' · '+cake.flav,price:cakePrice(),qty:1,msg:cake.write,opt:[cake.shape,cake.frost,cake.col,cake.theme,cake.top].join(', '),photo:cake.photo});toast('Custom cake quote added. Kitchen approval follows.');openCart();return}
+ if(t.id==='ckAdd'){if($('#ckWrite'))cake.write=$('#ckWrite').value;if($('#ckWhen'))cake.when=$('#ckWhen').value;if(($('#ckWhen')&&$('#ckWhen').dataset.past==='1')||datePastKeep.ckWhen){guardDateInput($('#ckWhen'),{clamp:true,required:true});toast('Custom cakes need 48 hours');return}if(!guardDateInput($('#ckWhen'),{clamp:true,required:true})){toast('Custom cakes need 48 hours');return}cake.when=$('#ckWhen').value;if(offOf(cake.when)<2||cake.when<minDate(2)){toast('Custom cakes need 48 hours');return}pushLine({id:'customcake',si:0,size:cake.size+' · '+cake.flav,price:cakePrice(),qty:1,msg:cake.write,opt:[cake.shape,cake.frost,cake.col,cake.theme,cake.top].join(', '),photo:cake.photo});toast('Custom cake quote added. Kitchen approval follows.');openCart();return}
  if(d.fx){S.fx=FXLIST.includes(d.fx)?d.fx:'PKR';save();renderStatic();refreshCart();rerenderCurrent();if($('#v-abroad').classList.contains('show'))renderAbroad();if($('#v-finder').classList.contains('show'))renderFinder();if($('#v-box').classList.contains('show'))renderBox();if($('#v-custom').classList.contains('show'))renderCustom();if($('#v-decor').classList.contains('show'))renderDecor();if($('#v-studio').classList.contains('show'))renderStudio();if($('#v-buy').classList.contains('show'))renderBuy();if($('#v-preview').classList.contains('show'))renderPreview();if($('#cart').classList.contains('show'))drawCart();return}
  if(d.smode){studio.mode=d.smode==='adv'?'adv':'quick';renderStudio();return}
  if(d.sugg){const l=selLayer();if(l&&l.t==='text'){l.v=d.sugg;sCommit();renderStudio()}return}
@@ -1452,15 +1568,15 @@ document.addEventListener('click',e=>{
  if(d.gift!==undefined){readCo();S.co.gift=d.gift==='1';if(S.co.gift&&S.co.pay==='cod')S.co.pay='bank';if(!S.co.gift&&S.co.pay==='bank'&&!S.co.f.phone)S.co.pay='cod';save();renderCheckout();return}
  if(d.notesug){readCo();S.co.f.note=d.notesug;save();renderCheckout();return}
  if(d.cstyle!==undefined){readCo();S.co.card=d.cstyle;save();renderCheckout();return}
- if(d.cal){readCo();S.co.date=d.cal;S.co.slot='';save();renderCheckout();return}
- if(d.calnav){readCo();calM=shiftMonth(calM||S.co.date.slice(0,7),+d.calnav);renderCheckout();return}
+ if(d.cal){readCo();if(isPastArrival(d.cal)||d.cal<cartLeadMin()||!slotsFor(d.cal).some(s=>s.ok)){if($('#coDateErr'))$('#coDateErr').textContent=PAST_DATE_MSG;toast(PAST_DATE_MSG);return}S.co.date=d.cal;S.co.slot='';save();renderCheckout();return}
+ if(d.calnav){readCo();const next=shiftMonth(calM||S.co.date.slice(0,7),+d.calnav);if(next<pktTodayIso().slice(0,7))return;calM=next;renderCheckout();return}
  if(d.slot){readCo();S.co.slot=d.slot;save();renderCheckout();return}
  if(t.id==='applyCode'){readCo();const v=$('#code').value.trim().toUpperCase();S.co.code=v===CODE?CODE:'';save();renderCheckout();toast(v===CODE?'FUDJ10 applied: 10% off':'That code is not valid');return}
  if(t.id==='placeOrder'){placeOrder();return}
  if(d.t){tradeType=d.t;$$('#tradeSeg button').forEach(b=>b.classList.toggle('on',b===t));return}
- if(d.pcal){const ev=upcoming().find(x=>x.next===d.pcal);if(ev){const el=$('#ev-'+ev.id);$$('.ev.hl').forEach(x=>x.classList.remove('hl'));el.classList.add('hl');el.scrollIntoView({block:'center',behavior:'smooth'})}else{$('#pDate').value=d.pcal;$('#pName').focus();$('#planForm').scrollIntoView({block:'center',behavior:'smooth'})}return}
- if(d.pnav){planM=shiftMonth(planM||addDays(0).slice(0,7),+d.pnav);renderPlanner();return}
- if(d.plango){const ev=upcoming().find(x=>x.id===d.plango);if(!ev)return;S.planning={name:ev.name,occ:ev.occ,date:ev.next};S.occ=OCC.some(o=>o[0]===ev.occ)?ev.occ:'';Object.assign(S.co,{gift:true,date:ev.next,slot:''});S.co.f.rname=ev.name;delete S.co.f.note;calM=ev.next.slice(0,7);save();location.hash=S.occ?occHash(S.occ):'gifts';return}
+ if(d.pcal){if(isPastArrival(d.pcal)){toast(PAST_DATE_MSG);return}const ev=upcoming().find(x=>x.next===d.pcal);if(ev){const el=$('#ev-'+ev.id);$$('.ev.hl').forEach(x=>x.classList.remove('hl'));el.classList.add('hl');el.scrollIntoView({block:'center',behavior:'smooth'})}else{$('#pDate').value=d.pcal;$('#pName').focus();$('#planForm').scrollIntoView({block:'center',behavior:'smooth'})}return}
+ if(d.pnav){const next=shiftMonth(planM||addDays(0).slice(0,7),+d.pnav);if(next<pktTodayIso().slice(0,7))return;planM=next;renderPlanner();return}
+ if(d.plango){const ev=upcoming().find(x=>x.id===d.plango);if(!ev)return;if(isPastArrival(ev.next)){toast(PAST_DATE_MSG);return}S.planning={name:ev.name,occ:ev.occ,date:ev.next};S.occ=OCC.some(o=>o[0]===ev.occ)?ev.occ:'';Object.assign(S.co,{gift:true,date:ev.next,slot:''});S.co.f.rname=ev.name;delete S.co.f.note;calM=ev.next.slice(0,7);save();location.hash=S.occ?occHash(S.occ):'gifts';return}
  if(d.pldel){S.plan=S.plan.filter(x=>x.id!==d.pldel);save();renderPlanner();toast('Date removed');return}
  if(d.planx){S.planning=null;save();renderShop();return}
  if(d.adv){const o=allOrders().find(x=>x.no===d.adv);S.st[d.adv]=Math.min(stList(o).length-1,stOf(o)+1);save();admList();toast(d.adv+' is now '+stList(o)[S.st[d.adv]].toLowerCase());return}
@@ -1490,7 +1606,9 @@ document.addEventListener('change',e=>{
  if(t.id==='stRtl'){studio.rtl=t.checked;if(t.checked){const l=selLayer();if(l&&l.t==='text')l.f='urdu'}renderStudio()}
  if(t.id==='ckFile'&&t.files[0])readPhoto(t.files[0],url=>{cake.photo=url},renderCustom);
  if(t.dataset.dsup){grabDecor();const id=t.dataset.dsup;if(t.checked){if(!decor.sup.includes(id))decor.sup.push(id)}else decor.sup=decor.sup.filter(x=>x!==id);renderDecor()}
- if(t.id==='dCake'||t.id==='dCard'||t.id==='dOcc'||t.id==='dArea'||t.id==='dDate'||t.id==='dWin'){grabDecor();renderDecor()}
+ if(t.id==='dDate'){const ok=guardDateInput(t,{clamp:true});grabDecor();renderDecor();if(!ok)restoreDateErrs();return}
+ if(t.id==='dCake'||t.id==='dCard'||t.id==='dOcc'||t.id==='dArea'||t.id==='dWin'){grabDecor();renderDecor()}
+ if(t.id==='qsDate'||t.id==='cDate'||t.id==='pDate'||t.id==='ckWhen'){const ok=guardDateInput(t,{clamp:true});if(t.id==='ckWhen'){cake.when=t.value;if(!ok)renderCustom()}if(t.id==='qsDate'&&t.value&&ok&&!isPastArrival(t.value)){S.co.date=t.value;save()}return}
  if(t.id==='dFile'&&t.files[0])readPhoto(t.files[0],url=>{decor.photo=url},renderDecor);
  if(t.dataset.lmsg!==undefined){S.cart[+t.dataset.lmsg].msg=t.value.trim();save()}
  if((t.id==='pdFile'||t.id==='pdCam')&&t.files[0]){const file=t.files[0];t.value='';if(pd&&byId(pd.id)?.photo==='mug'){FUDJ_MUG_STUDIO.openFromFile(file);return}if(t.id==='pdFile')readPhoto(file);return}
@@ -1522,22 +1640,27 @@ document.addEventListener('input',e=>{
  if(t.id==='lySize'){selLayer().s=+t.value;drawStage()}
  if(t.id==='lyRot'){selLayer().r=+t.value;drawStage()}
  if(t.id==='bBudget'||t.id==='bWhat')buyCalc();
+ if(t.type==='date')guardDateInput(t,{clamp:false});
 });
+document.addEventListener('focusin',e=>{if(e.target&&e.target.type==='date')applyDateMins()});
+document.addEventListener('focusout',e=>{if(e.target&&e.target.type==='date')guardDateInput(e.target,{clamp:true})});
+document.addEventListener('invalid',e=>{if(e.target&&e.target.type==='date'){e.preventDefault();guardDateInput(e.target,{clamp:true})}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(window.FUDJ_MUG_STUDIO?.isOpen()){FUDJ_MUG_STUDIO.close();return}closeAll()}});
 document.addEventListener('click',e=>{if(!studio)return;if(e.target.closest('[data-repl]'))studio.repl=true;else if(e.target.closest('label[for="stFile"]'))studio.repl=false},true);
 $('#shade').onclick=closeAll;
 let tradeType='sample';
 function formDone(el,text){el.innerHTML=`<div class="receipt" style="margin-top:12px"><p class="lbl" style="color:var(--ok)">Request received</p><p class="small muted">We reply on WhatsApp within one working day.</p><a class="btn ghost full" href="${wa(text)}" target="_blank" rel="noopener">Send on WhatsApp</a></div>`}
 const req=(ids,err)=>{const ok=ids.every(i=>$('#'+i).value.trim());ids.forEach(i=>$('#'+i).classList.toggle('bad',!$('#'+i).value.trim()));$('#'+err).textContent=ok?'':'Please fill in the marked fields.';return ok};
-$('#corpForm').addEventListener('submit',e=>{e.preventDefault();if(!req(['cCo','cName','cPhone','cDate'],'cErr'))return;formDone($('#cDone'),`CORPORATE QUOTE\nCompany: ${$('#cCo').value}\nName: ${$('#cName').value}\nWhatsApp: ${$('#cPhone').value}\nBoxes: ${$('#cQty').value} x ${$('#cBox').value}\nDate: ${$('#cDate').value}`)});
+$('#corpForm').addEventListener('submit',e=>{e.preventDefault();applyDateMins($('#corpForm'));if(!req(['cCo','cName','cPhone','cDate'],'cErr'))return;if($('#cDate').dataset.past==='1'||datePastKeep.cDate||!guardDateInput($('#cDate'),{clamp:true,required:true})){$('#cErr').textContent=PAST_DATE_MSG;guardDateInput($('#cDate'),{clamp:true,required:true});return}formDone($('#cDone'),`CORPORATE QUOTE\nCompany: ${$('#cCo').value}\nName: ${$('#cName').value}\nWhatsApp: ${$('#cPhone').value}\nBoxes: ${$('#cQty').value} x ${$('#cBox').value}\nDate: ${$('#cDate').value}`)});
 $('#tradeForm').addEventListener('submit',e=>{e.preventDefault();if(!req(['tBiz','tName','tPhone','tArea'],'tErr'))return;formDone($('#tDone'),`${tradeType==='sample'?'FREE SAMPLE BOX':'WHOLESALE QUOTE'}\nBusiness: ${$('#tBiz').value}\nName: ${$('#tName').value}\nWhatsApp: ${$('#tPhone').value}\nArea: ${$('#tArea').value}\nNeeds: ${$('#tNeed').value}`)});
 document.addEventListener('submit',e=>{
  if(e.target.id==='trkForm'){e.preventDefault();const v=$('#trkNo').value.trim().toUpperCase();if(S.orders.some(o=>o.no===v))location.hash='track-'+v;else $('#trkErr').textContent='We could not find that FUDJ order number. Check the number, or message us on WhatsApp.'}
- if(e.target.id==='quickSel'){e.preventDefault();S.area=canonArea($('#qsArea').value);if($('#qsOcc').value)S.occ=$('#qsOcc').value;if($('#qsDate').value){S.co.date=$('#qsDate').value;S.planning=S.planning||null}save();renderStatic();const bud=$('#qsBud').value;location.hash=bud?'budget-'+bud:(S.occ?occHash(S.occ):'gifts');return}
- if(e.target.id==='planForm'){e.preventDefault();const n=$('#pName').value.trim(),dt=$('#pDate').value;$('#pName').classList.toggle('bad',!n);$('#pDate').classList.toggle('bad',!dt);if(!n||!dt){$('#pErr').textContent='Please add a name and a date.';return}
-  const rem=$('#pRem').value;S.plan.push({id:'p'+Date.now(),name:n,rel:$('#pRel').value,occ:$('#pOcc').value,md:md(dt),rem,wa:$('#pWa').checked});save();['pName','pDate'].forEach(i=>$('#'+i).value='');renderPlanner();toast(`Saved. We'll remind you ${REMS[rem]}.`)}
+ if(e.target.id==='quickSel'){e.preventDefault();applyDateMins($('#quickSel'));if($('#qsDate').dataset.past==='1'||datePastKeep.qsDate||($('#qsDate').value&&!guardDateInput($('#qsDate'),{clamp:true,required:true}))){guardDateInput($('#qsDate'),{clamp:true,required:true});return}S.area=canonArea($('#qsArea').value);if($('#qsOcc').value)S.occ=$('#qsOcc').value;if($('#qsDate').value){if(isPastArrival($('#qsDate').value)){guardDateInput($('#qsDate'),{clamp:true,required:true});return}S.co.date=$('#qsDate').value;S.planning=S.planning||null}save();renderStatic();const bud=$('#qsBud').value;location.hash=bud?'budget-'+bud:(S.occ?occHash(S.occ):'gifts');return}
+ if(e.target.id==='planForm'){e.preventDefault();applyDateMins($('#planForm'));const n=$('#pName').value.trim(),dt=$('#pDate').value;$('#pName').classList.toggle('bad',!n);$('#pDate').classList.toggle('bad',!dt);if(!n||!dt){$('#pErr').textContent='Please add a name and a date.';return}
+  if($('#pDate').dataset.past==='1'||datePastKeep.pDate||!guardDateInput($('#pDate'),{clamp:true,required:true})||isPastArrival(dt)){$('#pErr').textContent=PAST_DATE_MSG;guardDateInput($('#pDate'),{clamp:true,required:true});return}
+  const rem=$('#pRem').value;S.plan.push({id:'p'+Date.now(),name:n,rel:$('#pRel').value,occ:$('#pOcc').value,md:md($('#pDate').value),rem,wa:$('#pWa').checked});save();['pName','pDate'].forEach(i=>$('#'+i).value='');renderPlanner();toast(`Saved. We'll remind you ${REMS[rem]}.`)}
 });
 addEventListener('hashchange',route);
 
-const start=d=>{if(d&&Array.isArray(d.cart))S=Object.assign(blank(),d);if(!Array.isArray(S.fav))S.fav=[];if(!FXLIST.includes(S.fx))S.fx='PKR';S.cart=(S.cart||[]).filter(l=>{const p=byId(l.id);return !p||canSell(p)});S.area=canonArea(S.area);if(S.co&&S.co.f&&S.co.f.area)S.co.f.area=canonArea(S.co.f.area);renderStatic();route();setInterval(renderStrip,60000)};
+const start=d=>{if(d&&Array.isArray(d.cart))S=Object.assign(blank(),d);if(!Array.isArray(S.fav))S.fav=[];if(!FXLIST.includes(S.fx))S.fx='PKR';S.cart=(S.cart||[]).filter(l=>{const p=byId(l.id);return !p||canSell(p)});S.area=canonArea(S.area);if(S.co&&S.co.f&&S.co.f.area)S.co.f.area=canonArea(S.co.f.area);sanitizeSavedDates();save();applyDateMins();renderStatic();route();setInterval(()=>{sanitizeSavedDates();applyDateMins();renderStrip()},60000)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);

@@ -98,6 +98,7 @@ nav.main a.split{box-shadow:inset 0 0 0 1.5px var(--line)}
 
 .qsel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;margin:14px 0 8px;box-shadow:var(--shadow)}
 .qsel label{margin:0;font-size:12.5px}
+.qsel .date-err{display:block;margin-top:4px;font-weight:500}
 .qsel button{min-height:48px}
 @media(max-width:860px){.qsel{grid-template-columns:1fr 1fr}.qsel button{grid-column:1/-1}}
 
@@ -323,7 +324,8 @@ section.home{padding:8px 0 10px}
 .cald .open::after{background:var(--ok)}.cald .few::after{background:#e59a00}
 .cald .bk{text-decoration:line-through;color:var(--mute)!important}
 .cald .off,.cald .closed{opacity:.35;box-shadow:none}
-.cald .d:disabled{cursor:not-allowed}
+.cald .d:disabled,.cald .d[aria-disabled="true"]{cursor:not-allowed;pointer-events:none;opacity:.35}
+.date-err:empty{display:none}
 .cald .today{box-shadow:inset 0 0 0 1.5px var(--cocoa)}
 .cald .d.on{background:var(--or)!important;color:#fff!important;box-shadow:none}
 .cald .mark{background:#f8e4d8!important}

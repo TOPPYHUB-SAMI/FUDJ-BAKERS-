@@ -250,11 +250,22 @@
     return q.join("&");
   }
 
+  function pktTodayIso() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (e) {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+  }
+
   function buildShopifyCheckout(state) {
     const cart = state.cart || [];
     const buyOnly = cart.length > 0 && cart.every(isBuy);
     const lines = mapCart(cart, state.co);
     const total = mappedTotal(lines);
+    const date = (state.co && state.co.date) || "";
+    if (!date || date < pktTodayIso()) throw new Error("Please pick a delivery date of today or later in Pakistan.");
     if (buyOnly) return { buyOnly: true, lines, total: 0, url: "", note: buildNote(state), attributes: buildAttributes(state) };
     if (!lines.length) throw new Error("Cart has no Shopify items");
     const url = "https://" + SHOPIFY_STORE + "/cart/" + cartPath(lines) + "?" + checkoutParams(state);
