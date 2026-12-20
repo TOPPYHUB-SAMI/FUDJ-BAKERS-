@@ -1,0 +1,63 @@
+product_sku,component_sku,quantity,unit,requirement
+NB001,LAYETTE_PINK,1,set,mandatory
+NB001,BROWNIE_BOX4,1,box,mandatory
+NB001,BABY_BASKET,1,kit,mandatory
+NB001,CARD_BASIC,1,piece,mandatory
+NB002,LAYETTE_BLUE,1,set,mandatory
+NB002,BROWNIE_BOX4,1,box,mandatory
+NB002,BABY_BASKET,1,kit,mandatory
+NB002,CARD_BASIC,1,piece,mandatory
+NB003,LAYETTE_IVORY,1,set,mandatory
+NB003,COOKIE_BOX2,2,box,mandatory
+NB003,BABY_RIGID,1,piece,mandatory
+NB003,CARD_BASIC,1,piece,mandatory
+NB004,LAYETTE_PINK,1,set,mandatory
+NB004,LAYETTE_BLUE,1,set,mandatory
+NB004,BROWNIE_BOX4,1,box,mandatory
+NB004,COOKIE_BOX4,1,box,mandatory
+NB004,TWIN_BASKET,1,kit,mandatory
+NB004,NAME_CARD,2,piece,mandatory
+NB004,CARD_BASIC,1,piece,mandatory
+BH001,BROWNIE_BOX4,1,box,mandatory
+BH001,COOKIE_BOX4,1,box,mandatory
+BH001,KITKAT_415,2,sealed bar,mandatory
+BH001,CANDLE_PACK,1,piece,mandatory
+BH001,BASKET_DRY,1,kit,mandatory
+BH001,CARD_BASIC,1,piece,mandatory
+BH002,COOKIE_BOX6,1,box,mandatory
+BH002,TEA85,1,sealed pack,mandatory
+BH002,RUSK,1,sealed pack,mandatory
+BH002,MUG_WHITE,2,piece,mandatory
+BH002,MUG_BASKET,1,kit,mandatory
+BH002,CARD_BASIC,1,piece,mandatory
+BH003,BROWNIE_BOX4,1,box,mandatory
+BH003,POPCORN45,2,sealed pack,mandatory
+BH003,KITKAT_415,2,sealed bar,mandatory
+BH003,SNICKERS_50,2,sealed bar,mandatory
+BH003,BASKET_DRY,1,kit,mandatory
+BH003,CARD_BASIC,1,piece,mandatory
+BH004,ROSE_PINK,6,stem,mandatory
+BH004,CHRYS_WHITE,3,stem,mandatory
+BH004,BROWNIE_BOX6,1,box,mandatory
+BH004,FLORAL_BASKET,1,kit,mandatory
+BH004,CARD_BASIC,1,piece,mandatory
+SG001,BROWNIE_BOX4,1,box,mandatory
+SG001,COOKIE_SINGLE,3,piece,mandatory
+SG001,PHOTO_CARD,1,piece,mandatory
+SG001,DRAWER_BOX,1,kit,mandatory
+SG002,CROISSANT,2,piece,mandatory
+SG002,MUFFIN,2,piece,mandatory
+SG002,JUICE_200,2,carton,mandatory
+SG002,COOKIE_BOX2,1,box,mandatory
+SG002,BREAKFAST_BASKET,1,kit,mandatory
+SG002,CARD_BASIC,1,piece,mandatory
+SG003,BROWNIE_BOX6,1,box,mandatory
+SG003,MUG_WHITE,1,piece,mandatory
+SG003,TEA85,1,sealed pack,mandatory
+SG003,CORPORATE_BOX,1,kit,mandatory
+SG003,CORP_CARD,1,piece,mandatory
+SG004,MINICAKE4,1,box,mandatory
+SG004,CUPCAKE_BOX4,1,box,mandatory
+SG004,COOKIE_BOX4,1,box,mandatory
+SG004,WOOD_CRATE,1,kit,mandatory
+SG004,CARD_BASIC,1,piece,mandatory

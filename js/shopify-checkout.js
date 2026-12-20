@@ -85,6 +85,7 @@
     const qty = Math.max(1, +l.qty || 1);
     const out = [];
     if (isBuy(l)) return out;
+    if (/^(FL|GF|NB|BH|SG)\d{3}$/.test(l.id)) throw new Error("This launch catalogue item is still in draft and cannot go to Shopify checkout.");
     if (l.id === "decor" || l.decor) {
       const name = (l.decor && l.decor.type) || l.size;
       const setup = DECOR_NAME_TO_ID[name];

@@ -1,0 +1,39 @@
+component_sku,name,unit,retail_benchmark_pkr,verified_landed_cost_pkr,verified_on_hand_quantity,source_status,source_url
+KITKAT_415,KitKat 4 Finger 41.5 g,sealed bar,285,,,Al-Fatah retail listing; branch/carton unconfirmed,https://alfatah.pk/products/nestle-kit-kat-chocolate-four-finger-41-5-gm
+SNICKERS_50,Snickers 50 g,sealed bar,295,,,Al-Fatah retail listing; branch/carton unconfirmed,https://alfatah.pk/products/snickers-chocolate-50-gm
+ROSE_PINK,Local pink rose,stem,,,,Saggian Phool Mandi / Pattoki quote required,https://aligorayaflowersmarket.com/wholesale-flower-rates-lahore
+CHRYS_WHITE,Local white spray chrysanthemum,stem,,,,Saggian daily quote,https://aligorayaflowersmarket.com/wholesale-flower-rates-lahore
+CARD_BASIC,FUDJ simple greeting card,piece,,,,local supplier quote required,
+WICKER_BASKET,"Wicker basket kit, dry dividers, protective cover, isolated flower holder, ribbon/tag",kit,,,,local supplier quote required,
+WOOD_CRATE,"Wood crate kit, secure partitions, isolated flower holder, cover, ribbon/tag",kit,,,,local supplier quote required,
+LAYETTE_PINK,"Newborn 0–3 month 5-piece layette, pink: shirt, trousers, cap, swaddle, booties",set,1490,,,Comfort Cubz comparable listing; conflicting stock flags; exact colour and landed cost unverified,https://comfortcubz.com/products/newborn-5-piece-set-summer-essentials
+LAYETTE_BLUE,"Newborn 0–3 month 5-piece layette, blue: shirt, trousers, cap, swaddle, booties",set,1490,,,Comfort Cubz comparable listing; conflicting stock flags; exact colour and landed cost unverified,https://comfortcubz.com/products/newborn-5-piece-set-summer-essentials
+LAYETTE_IVORY,"Newborn 0–3 month 5-piece layette, ivory or sage: shirt, trousers, cap, swaddle, booties",set,1490,,,Comfort Cubz comparable listing; conflicting stock flags; exact colour and landed cost unverified,https://comfortcubz.com/products/newborn-5-piece-set-summer-essentials
+BROWNIE_BOX4,FUDJ sealed 4-piece brownie box,box,,,,"Kitchen recipe, yield, stock and COGS must be confirmed; new SKU if not currently sold",
+BROWNIE_BOX6,FUDJ sealed 6-piece brownie box,box,,,,"Kitchen recipe, yield, stock and COGS must be confirmed; new SKU if not currently sold",
+COOKIE_BOX2,FUDJ sealed 2-piece cookie box,box,,,,"Kitchen recipe, yield, stock and COGS must be confirmed; new SKU if not currently sold",
+COOKIE_BOX4,FUDJ sealed 4-piece cookie box,box,,,,"Kitchen recipe, yield, stock and COGS must be confirmed; new SKU if not currently sold",
+COOKIE_BOX6,FUDJ sealed 6-piece cookie box,box,,,,"Kitchen recipe, yield, stock and COGS must be confirmed; new SKU if not currently sold",
+COOKIE_SINGLE,FUDJ individually sealed cookie,piece,,,,"Kitchen recipe, yield, stock and COGS must be confirmed; new SKU if not currently sold",
+CROISSANT,"Plain croissant, separately packed",piece,,,,"Kitchen recipe, yield, stock and COGS must be confirmed; new SKU if not currently sold",
+MUFFIN,"Muffin, separately packed",piece,,,,"Kitchen recipe, yield, stock and COGS must be confirmed; new SKU if not currently sold",
+MINICAKE4,4-inch mini cake in secured window cake box,box,,,,"Kitchen recipe, yield, stock and COGS must be confirmed; new SKU if not currently sold",
+CUPCAKE_BOX4,4 cupcakes in secured food-safe box,box,,,,"Kitchen recipe, yield, stock and COGS must be confirmed; new SKU if not currently sold",
+POPCORN45,Pop & Co classic salted popcorn 45 g,sealed pack,105,,,Al-Fatah listed retail; branch stock unconfirmed,https://alfatah.pk/products/pop-and-co-classic-salted-popcorn-45-gm
+MUG_WHITE,Plain white porcelain mug LYMG30PL1WH,piece,475,,,Al-Fatah listed retail; stock unconfirmed,https://alfatah.pk/products/mug-porcelain-plain-white-lymg30pl1wh
+JUICE_200,Nestle Fruita Vitals kinnow nectar 200 ml,carton,75,,,Al-Fatah listed retail; stock unconfirmed,https://alfatah.pk/products/nestle-juice-fruita-vitals-kinnow-nectar-200-ml
+TEA85,Tapal Danedar tea 85 g,sealed pack,,,,Al-Fatah listing; confirm price and exact weight,https://alfatah.pk/products/tapal-danedar-pack-95-gm
+RUSK,"Sealed cake rusk packet, target 200 g",sealed pack,,,,"Local supermarket or bakery; confirm brand, size, price and stock",https://alfatah.pk/collections/snacks-confectioneries
+BABY_BASKET,"Small wicker basket with dry garment sleeve, ribbon, cover and rigid food divider",kit,,,,Supplier quote and physical stock required,
+BABY_RIGID,Rigid cardboard gift box with dry garment sleeve and food divider,piece,,,,Supplier quote and physical stock required,
+TWIN_BASKET,"Large wicker basket with dry garment sleeves, two name tags and rigid food divider",kit,,,,Supplier quote and physical stock required,
+BASKET_DRY,"Dry wicker basket with food dividers, cover, ribbon/tag",kit,,,,Supplier quote and physical stock required,
+MUG_BASKET,"Wicker basket with secured mug insert, dry dividers and cover",kit,,,,Supplier quote and physical stock required,
+FLORAL_BASKET,"Wicker basket with isolated leakproof flower sleeve, dry dividers and cover",kit,,,,Supplier quote and physical stock required,
+DRAWER_BOX,"Standard rigid twin-compartment paperboard drawer gift box, food-safe inserts",kit,,,,Supplier quote and physical stock required,
+CORPORATE_BOX,Rigid paperboard corporate gift box with protective mug insert,kit,,,,Supplier quote and physical stock required,
+CANDLE_PACK,Sealed basic birthday candle pack,piece,,,,Supplier quote and physical stock required,
+PHOTO_CARD,Printed photo or personalised message card,piece,,,,Supplier quote and physical stock required,
+NAME_CARD,Personalised baby name cardstock tag,piece,,,,Supplier quote and physical stock required,
+CORP_CARD,Printed corporate message card,piece,,,,Supplier quote and physical stock required,
+BREAKFAST_BASKET,"Wicker breakfast basket, bottle holders, dry dividers and cover",kit,,,,Supplier quote and physical stock required,
