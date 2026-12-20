@@ -129,19 +129,19 @@ const BUDGET=[['1000','Under Rs 1,000','Slices, cards, balloons',0,1000],['2500'
 const REC=[['her','For her','M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z',['velvet','strawcheese','basque','shortcake','h-classic','b-bouquet','ph-cushion','ch-truffle','card-rose','card-wreath']],['him','For him','M12 3l2.500 5.500L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.500-.500z',['fudge','candles','caramel','cookies','giftbox','ph-mug','ch-bark','card-stars']],['kids','For kids','M12 3a5 5 0 0 1 5 5c0 3-2.500 6-5 6s-5-3-5-6a5 5 0 0 1 5-5zM12 14v7',['drip','fudge','cookies','b-latex','b-num','h-classic','card-kids','card-balloon']],['parents','For parents','M4 11l8-7 8 7v9H4zM10 20v-5h4v5',['tres','caramel','basque','shortcake','ch-dates','ph-frame','h-eid','card-botanic']],['team','For colleagues and teachers','M4 7h16v12H4zM9 7V5h6v2',['cookies','lotus','giftbox','tres','ch-bark','ch-truffle','card-botanic','card-terrazzo']]];
 const COMBOS=[['Birthday surprise',[['fudge',0],['b-latex',0],['x-candles',0]]],['Anniversary evening',[['velvet',0],['b-foil',1],['ch-truffle',0]]],['Thank you box',[['cookies',1],['ch-bark',0],['tres',0]]],['Get well soon',[['shortcake',0],['b-bouquet',0]]],['Eid at home',[['tres',1],['ch-dates',0]]]];
 const ZONES=[
- {id:'near',label:'0–15 min from Johar Town',feeHint:'Rs 200',areas:[
+ {id:'near',label:'Near Zone · dispatched from Johar Town',feeHint:'Rs 200',areas:[
   ['Johar Town',200],['Faisal Town',200],['Model Town',200],['Township',200],['Garden Town',200],['Wapda Town',200],
   ['PIA Housing Society',200],['PCSIR Phase 1 & 2',200],['Revenue Society',200],['Airline Society',200],
   ['Architect Engineers Society',200],['NFC Housing Society',200],['Mustafa Town',200],['Allama Iqbal Town',200],
   ['Sabzazar',200],['Green Town',200],['Kot Lakhpat',200]
  ]},
- {id:'mid',label:'15–25 min from Johar Town',feeHint:'Rs 250–300',areas:[
+ {id:'mid',label:'Central Zone · dispatched from Johar Town',feeHint:'Rs 250–300',areas:[
   ['Valencia Town',250],['Gulberg I–III & Liberty',250],['Muslim Town',250],['Ichhra',250],['Shadman',250],
   ['Samanabad',250],['Canal View',250],['EME Society',300],['Thokar Niaz Baig',250],['Cavalry Ground',300],
   ['DHA Phases 1–5',300],['Cantt',300],['GOR & Mall Road',300],['Khayaban-e-Amin',300],['Izmir Town',300],
   ['Jubilee Town',300],['Tariq Gardens',250]
  ]},
- {id:'far',label:'25–30 min from Johar Town',feeHint:'Rs 350–400',areas:[
+ {id:'far',label:'Extended Zone · dispatched from Johar Town',feeHint:'Rs 350–400',areas:[
   ['DHA Phases 6–8',350],['Askari I–XI',350],['Bahria Town',400],['Bahria Orchard',400],['Lake City',350],
   ['State Life Housing Society',350],['Sui Gas Society',350],['Dream Gardens',350],['Park View City',400],['Paragon City',400]
  ]}
@@ -159,7 +159,7 @@ const BSLOT=['7 to 9 AM','9 to 11 AM'];
 const BUNS=[['Slider','2.5 in','30 g','12'],['Burger','4 in','60 g','6, 12, 24'],['Burger','5 in','85 g','6, 12'],['Hot dog','6 in','70 g','6, 12']];
 const TRUST=[['M12 8v4l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','Same day if you order by 2 PM'],['M3 7h13v10H3zM16 10h4l1 3v4h-5','Free delivery over Rs 4,000'],['M4 7h16v13H4zM4 7l8 6 8-6','Free card with every gift'],['M3 5h18v15H3zM3 10h18M8 3v4M16 3v4','Order up to 90 days ahead'],['M3 10h18M5 6h14v12H5z','Preview checkout — payment methods labelled']];
 const FAQ=[
- ['Which areas do you deliver to?','We deliver across a 30-minute drive radius from our Johar Town kitchen, including Johar Town, Model Town, Iqbal Town, Gulberg, DHA, Cantt, Bahria Town and nearby societies. Fees are Rs 200, Rs 250–300 or Rs 350–400 by drive time, and delivery is free over Rs 4,000.'],
+ ['Which areas do you deliver to?','Lahore delivery zones are dispatched from Johar Town: Near Zone, Central Zone and Extended Zone. We use scheduled time slots, and travel time depends on traffic and zone. Fees are Rs 200, Rs 250–300 or Rs 350–400, and delivery is free over Rs 4,000.'],
  ['What is the latest I can order for today?','Order by 2 PM for a same-day slot. Express delivery within 3 hours runs from 9 AM to 5 PM. Midnight delivery can be ordered until 8 PM. Bread orders close at 6 PM for the next morning.'],
  ['Can I order weeks ahead?','Yes. Pick any date up to 90 days ahead on the calendar at checkout. Fully booked days and slots are greyed out. Save birthdays in the Birthday planner and we remind you before each one.'],
  ['Can I send a cake to someone else?','Yes. At checkout choose "Send as a gift", add their name, number and address, and write your note. We print it on a card. Tick "Keep it a surprise" and the rider will not call them ahead.'],
@@ -327,7 +327,7 @@ function pushLine(o){S.cart.push(Object.assign({key:o.id+'|'+Date.now(),qty:1,ms
 /* ---------- product card ---------- */
 function card(p){
  const si=S.sel[p.id]??0,size=p.sz[si][0],custom=p.photo||p.build||p.note,l=custom?null:lineOf(p.id,size);
- const eta=p.bread?'Tomorrow 7 AM':(p.x||p.c==='cards')?'':(hourNow()<CUT?'Today':'Tomorrow');
+ const eta=p.custom||leadOf(p)>=2?'48h notice':p.bread?'Tomorrow 7 AM':(p.x||p.c==='cards')?'':(p.lead?`${p.lead} day notice`:(hourNow()<CUT?'Today':'Tomorrow'));
  const btn=p.custom?`<button class="addb" data-go="custom">Design</button>`:p.photo?`<button class="addb" data-go="product-${p.id}">Personalise</button>`:p.build?`<button class="addb" data-go="product-${p.id}">Build</button>`:p.note?`<button class="addb" data-go="product-${p.id}">Design</button>`:l?`<div class="stp"><button data-cdec="${p.id}" aria-label="One less">−</button><span>${l.qty}</span><button data-cinc="${p.id}" aria-label="One more">+</button></div>`:`<button class="addb" data-cadd="${p.id}">Add</button>`;
  return `<article class="pc" data-card="${p.id}">
  <button class="im" data-go="product-${p.id}" aria-label="View ${esc(p.n)}">${pic(p)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}${eta?`<span class="eta">${eta}</span>`:''}</button><button class="fav${S.fav.includes(p.id)?' on':''}" data-fav="${p.id}" aria-pressed="${S.fav.includes(p.id)}" aria-label="Save ${esc(p.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.500-7 10-7 10z"/></svg></button>
@@ -363,7 +363,7 @@ const pkHour=()=>{try{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asi
 const cutLeft=()=>{const m=Math.floor((CUT-pkHour())*60);return m>0?(m>=60?Math.floor(m/60)+' h ':'')+(m%60)+' min':''};
 function renderStrip(){
  const cl=cutLeft();
- $('#strip').innerHTML=`<span>30-min drive from <b>Johar Town</b>: <b>${AREAS.length} Lahore areas</b></span>${cl?`<span class="cd">Same-day cutoff in <b>${cl}</b> (order by 2 PM)</span>`:`<span>Same-day cutoff: <b>2 PM</b></span>`}<span>Next slot in <b>${S.area}</b>: <b>${nextSlot()}</b></span><span>Free delivery over <b>${rs(FREE)}</b></span><span>Midnight slot until 8 PM</span>`;
+ $('#strip').innerHTML=`<span>Lahore delivery zones from <b>Johar Town</b>: <b>${AREAS.length} areas</b></span>${cl?`<span class="cd">Same-day cutoff in <b>${cl}</b> (order by 2 PM)</span>`:`<span>Same-day cutoff: <b>2 PM</b></span>`}<span>Next slot in <b>${S.area}</b>: <b>${nextSlot()}</b></span><span>Free delivery over <b>${rs(FREE)}</b></span><span>Slots depend on zone and traffic</span>`;
 }
 function renderStatic(){
  renderStrip();
@@ -418,7 +418,7 @@ function renderShop(){
  else if(shopFav){list=SHOPP.filter(p=>S.fav.includes(p.id));title='Saved gifts';subt=list.length?'Saved on this device. Tap the heart again to remove one.':''}
  else if(shopBud&&!shopOcc&&!shopRec&&!shopType){const b=BUDGET.find(x=>x[0]===shopBud);const g=SHOPP.filter(p=>!p.bread&&!p.x&&!p.build);if(shopBud==='luxe'){list=g.filter(p=>p.sz.some(z=>z[1]>=b[3]));list.forEach(p=>{if(p.sz[S.sel[p.id]??0][1]<b[3])S.sel[p.id]=p.sz.findIndex(z=>z[1]>=b[3])})}else list=g.filter(p=>minP(p)<=b[4]);title='Gifts '+b[1].replace('Under','under').replace('Rs 5,000 and up','from Rs 5,000');subt=list.length+' gifts. Delivery is added at checkout.'}
  else if(shopRec&&!shopOcc&&!shopBud){const r=REC.find(x=>x[0]===shopRec);list=r[3].map(byId).filter(Boolean);title='Gifts '+r[1].toLowerCase();subt='Our picks. Add a free card with your note at checkout.'}
- else if(shopOcc&&!shopBud&&!shopRec&&!shopType){list=SHOPP.filter(p=>p.occ?.includes(shopOcc));title=shopOcc+' gifts';subt='Your card note will start with: "'+(OCC.find(o=>o[0]===shopOcc)||['',''])[1]+'"'}
+ else if(shopOcc&&!shopBud&&!shopRec&&!shopType){list=SHOPP.filter(p=>p.occ?.includes(shopOcc));title=shopOcc+' gifts';subt='Add an optional card note at checkout. Nothing is prefilled.'}
  else if(shopCat!=='all'){list=SHOPP.filter(p=>inCat(p,shopCat));title=CATS.find(c=>c[0]===shopCat)[1];subt={bread:'Order by 6 PM for a 7 to 11 AM drop tomorrow.',extras:'Add these to any cake or box.',gifts:'Balloons, cards, photo gifts, chocolates and baskets. Add them to a cake or send them alone.',cards:'16 designs. Change the words, font, colour and photo here, or open Card Studio to move everything around and add stickers.',personal:'Upload a photo and we print it the same day.',hampers:'Ready-made baskets, or build your own.'}[shopCat]||list.length+' products'}
  if(shopOcc||shopBud||shopRec||shopType||shopDiet||shopDel)list=list.filter(facetOk);
  $('#shopTitle').textContent=title;$('#shopSub').textContent=subt;
@@ -567,8 +567,10 @@ function openCart(){drawCart();$('#cart').classList.add('show');$('#cart').setAt
 function closeAll(){$('#cart').classList.remove('show');$('#cart').setAttribute('aria-hidden','true');$('#areaSheet').classList.remove('show');$('#shade').classList.remove('show')}
 
 /* ---------- calendar ---------- */
+const hasCustomCake=()=>S.cart.some(l=>l.id==='customcake'||byId(l.id)?.custom);
 function slotsFor(s){
  const o=offOf(s);if(o<0||o>MAXAHEAD)return [];
+ if(hasCustomCake()&&o<2)return [];
  const dayBk=o>0&&seed(s,'d')%11===0;
  if(hasBread())return BSLOT.map((t,i)=>{const ok=o>=1&&!(o===1&&hourNow()>=18),bk=ok&&(dayBk||seed(s,'b'+i)%6===0);return{t,ok:ok&&!bk,bk,sub:'Morning drop'}});
  const h=hourNow(),today=o===0;
@@ -619,26 +621,30 @@ function renderCheckout(){
  const c=S.co,F=c.f,v=k=>esc(F[k]??'');
  if(onlyBread())c.gift=false;
  if(c.gift&&c.pay==='cod'&&!F.allowCod)c.pay='bank';
+ if(c.gift&&F.unknownAddr&&c.pay==='cod')c.pay='bank';
  if(typeof c.date!=='string'||!c.date||!slotsFor(c.date).some(s=>s.ok))c.date=firstOpenDay();
  if(c.slot&&!slotsFor(c.date).some(s=>s.t===c.slot&&s.ok))c.slot='';
  if(!calM)calM=c.date.slice(0,7);
- const sl=slotsFor(c.date),note=F.note??(OCC.find(o=>o[0]===S.occ)?.[1]||''),pre=offOf(c.date)>=2;
- const PAY=c.gift
+ const sl=slotsFor(c.date),note=F.note??'',notePh=(OCC.find(o=>o[0]===S.occ)?.[1]||'Write an optional card message'),pre=offOf(c.date)>=2;
+ const PAY=(c.gift
   ?[['bank','Bank transfer (preview)','Placeholder: details would be sent after a live order'],['wallet','JazzCash or Easypaisa (preview)','Placeholder request flow'],['card','Debit or credit card (preview)','Placeholder — cards from abroad'],['cod','Recipient cash on delivery','Only if you choose it. Gifts default to sender-paid.']]
-  :[['cod','Cash on delivery (preview)','Pay the rider — placeholder until live'],['bank','Bank transfer (preview)','Placeholder details'],['wallet','JazzCash or Easypaisa (preview)','Placeholder'],['card','Debit or credit card (preview)','Placeholder']];
+  :[['cod','Cash on delivery (preview)','Pay the rider — placeholder until live'],['bank','Bank transfer (preview)','Placeholder details'],['wallet','JazzCash or Easypaisa (preview)','Placeholder'],['card','Debit or credit card (preview)','Placeholder']]).filter(p=>!(c.gift&&F.unknownAddr&&p[0]==='cod'));
  $('#co').innerHTML=`<div class="crumbs"><a href="#shop">Keep shopping</a></div><div class="co"><div>
  <h2 style="margin:6px 0 12px">Checkout</h2>
  <p class="note">Preview checkout. Payment methods and bank details are placeholders. No live charge is made.</p>
  ${S.cart.some(l=>l.decor)?'<p class="note">This order includes decoration. Full setups need 24 hours notice. Supplies are billed at actual cost after you approve the receipts.</p>':''}
+ ${hasCustomCake()?'<p class="note">This order includes a custom cake. Earliest delivery is 48 hours from today.</p>':''}
  <div class="blk"><h3><i>1</i>Who is this for?</h3>
   ${onlyBread()?'':`<div class="seg"><button data-gift="0" class="${!c.gift?'on':''}">Order for Myself<small>To my address</small></button><button data-gift="1" class="${c.gift?'on':''}">Send as a Gift<small>To someone else</small></button></div>`}
   <div class="g2"><label class="f"><span>Your name</span><input data-f="name" value="${v('name')}" autocomplete="name"></label><label class="f"><span>Your WhatsApp number</span><input data-f="phone" type="tel" inputmode="tel" value="${v('phone')}" placeholder="0300 1234567" autocomplete="tel"></label></div>
   <label class="f"><span>Your email (optional)</span><input data-f="email" type="email" value="${v('email')}" placeholder="you@email.com" autocomplete="email"></label>
   ${c.gift?`<div class="g2"><label class="f"><span>Their name</span><input data-f="rname" value="${v('rname')}"></label><label class="f"><span>Their phone number</span><input data-f="rphone" type="tel" inputmode="tel" value="${v('rphone')}"></label></div>
-  <label class="check"><input type="checkbox" data-f="unknownAddr" ${F.unknownAddr?'checked':''}> Send without knowing the recipient's address. You pay now; FUDJ discreetly collects the address from them.</label>`:''}
-  <div class="g2"><label class="f"><span>Area</span><select data-f="area" id="coArea">${areaOptions(S.area)}</select></label><label class="f"><span>${c.gift&&F.unknownAddr?'Area note (optional until we confirm)':'House and street'}</span><input data-f="addr" value="${v('addr')}" placeholder="House 12, Street 4, Block K" autocomplete="street-address"></label></div>
-  <label class="f"><span>Landmark or map-pin note</span><input data-f="landmark" value="${v('landmark')}" placeholder="Near the mosque, pin: 31.47, 74.40"></label>
-  ${c.gift?`<label class="f"><span>${S.cart.some(l=>l.design)?'Gift tag note (free)':'Card note (free)'}</span><textarea data-f="note" rows="2" maxlength="200">${esc(note)}</textarea></label>
+  <label class="check"><input type="checkbox" data-f="unknownAddr" ${F.unknownAddr?'checked':''}> Send without knowing the recipient's address. You pay now; FUDJ discreetly collects the address from them.</label>
+  ${F.unknownAddr?'<p class="note">Address fields are hidden. FUDJ will discreetly collect the recipient address. This order must be sender-paid.</p>':''}`:''}
+  ${c.gift&&F.unknownAddr?'':`<div class="g2"><label class="f"><span>Area</span><select data-f="area" id="coArea">${areaOptions(S.area)}</select></label><label class="f"><span>House and street</span><input data-f="addr" value="${v('addr')}" placeholder="House 12, Street 4, Block K" autocomplete="street-address"></label></div>
+  <label class="f"><span>Landmark or map-pin note</span><input data-f="landmark" value="${v('landmark')}" placeholder="Near the mosque, pin: 31.47, 74.40"></label>`}
+  ${c.gift?`<label class="f"><span>${S.cart.some(l=>l.design)?'Gift tag note (free)':'Card note (optional)'}</span><textarea data-f="note" rows="2" maxlength="200" placeholder="${esc(notePh)}">${esc(note)}</textarea></label>
+  ${S.occ?`<div class="chips"><button type="button" data-notesug="${esc(notePh)}">Use suggested note</button></div>`:''}
   ${S.cart.some(l=>l.design)?'<p class="preo">Your designed card is in the cart, so we print that one. This note goes on a small gift tag.</p>':`<p class="lbl">Card style</p><div class="cstyle"><button data-cstyle="" class="${!c.card?'on':''}"><div class="th"><div class="plain">Your note</div></div>Plain<small>Free</small></button>${CARDS.map(id=>{const p=byId(id);return `<button data-cstyle="${id}" class="${c.card===id?'on':''}"><div class="th">${art(p)}</div>${esc(p.n.replace(/ Card$/,''))}<small>+${rs(p.sz[0][1])}</small></button>`}).join('')}</div><p class="small" style="margin:-4px 0 12px"><a href="#studio" style="color:var(--or-d);font-weight:600">Open Card Studio</a> for English or Urdu, photos and stickers.</p>`}
   <div class="g2"><label class="f"><span>Sign it from</span><input data-f="from" value="${v('from')}" placeholder="Love, Sara and Ali"></label><label class="check" style="align-self:center"><input type="checkbox" data-f="surprise" ${F.surprise!==false?'checked':''}> Keep it a surprise</label></div>
   <label class="check"><input type="checkbox" data-f="anon" ${F.anon?'checked':''}> Send anonymously — hide my name on the card</label>
@@ -665,9 +671,10 @@ function validateCo(){
  need('name',F.name,'your name');need('phone',ph(F.phone),'your WhatsApp number');
  if(c.gift){need('rname',F.rname,'their name');need('rphone',ph(F.rphone),'their phone number')}
  if(!(c.gift&&F.unknownAddr))need('addr',F.addr,'the house and street');
- if(c.gift&&c.pay==='cod'&&!F.unknownAddr){/* allowed only if explicitly chosen */}
+ if(c.gift&&F.unknownAddr&&c.pay==='cod'){c.pay='bank';bad.push('a sender-paid payment method')}
  const s=slotsFor(c.date).find(x=>x.t===c.slot);if(!s||!s.ok)bad.push('a delivery time');
  if(S.cart.some(l=>l.decor)&&offOf(c.date)<1)bad.push('a decoration date at least 24 hours ahead');
+ if(hasCustomCake()&&offOf(c.date)<2)bad.push('a custom cake date at least 48 hours ahead');
  if(bad.length){$('#coErr').textContent='Please add '+bad.join(', ')+'.';($('#co .bad')||$('#timeBlk')).scrollIntoView({block:'center',behavior:'smooth'});return false}
  return true;
 }
@@ -1039,7 +1046,7 @@ function renderFinder(){
  <div class="panel">${body}
   <div class="nav2"><button class="ghost" data-fstep="-1" ${finder.step===0?'disabled':''}>Back</button><button data-fstep="1">${finder.step===4?'See matches':'Next'}</button></div>
  </div>
- ${finder.step>=4?`<div class="shead"><h2>Matching gifts</h2></div>${finderWantsDecor()?`<div class="band cream" style="margin-bottom:14px"><h3>Decoration Services</h3><p class="muted">Rs 5,000 setup fee + supplies at actual cost. On-site surprise setup across the 44-area Johar Town radius.</p><a class="btn" href="#decor">Configure a room or surprise setup</a></div>`:''}<div class="grid">${recs.length?recs.map(card).join(''):(finder.pref==='decor'?'':'<div class="nores">No catalog match. Try a wider budget.</div>')}</div>
+ ${finder.step>=4?`<div class="shead"><h2>Matching gifts</h2></div>${finderWantsDecor()?`<div class="band cream" style="margin-bottom:14px"><h3>Decoration Services</h3><p class="muted">Rs 5,000 setup fee + supplies at actual cost. On-site surprise setup across Lahore delivery zones dispatched from Johar Town.</p><a class="btn" href="#decor">Configure a room or surprise setup</a></div>`:''}<div class="grid">${recs.length?recs.map(card).join(''):(finder.pref==='decor'?'':'<div class="nores">No catalog match. Try a wider budget.</div>')}</div>
  <div class="filters" style="margin-top:16px"><p class="muted small">Or keep shopping with filters on the gift floor.</p><a class="btn ghost" href="#gifts">Open gifting shop</a></div>`:''}`;
 }
 
@@ -1111,7 +1118,7 @@ const POL={
  about:['About FUDJ','FUDJ Bakers is a Lahore bakery and gifting studio. We bake cakes and desserts, pack gift boxes, print cards, and deliver across the city. Overseas families can order for relatives in Lahore.'],
  pack:['How gifts are prepared & packaged','Cakes are boxed on a board. Hampers are packed by hand with ribbon and a card. We can share a packing photo on a live order before dispatch. Cold items travel chilled.'],
  fresh:['Freshness & quality','Cakes are baked for the delivery slot. Cream cakes are best within 24 hours and should be refrigerated. Bread is baked at 4 AM against confirmed morning orders.'],
- delivery:['Delivery areas & schedules','Johar Town is the kitchen and dispatch hub. We deliver to major Lahore areas within a 30-minute drive. Same-day slots need an order by 2 PM. Express runs 9 AM to 5 PM. Midnight delivery can be ordered until 8 PM. Bread orders close at 6 PM for the next morning. Delivery is free over Rs 4,000.'],
+ delivery:['Delivery areas & schedules','Lahore delivery zones are dispatched from Johar Town: Near Zone, Central Zone and Extended Zone. Orders use scheduled time slots. Travel time depends on traffic and zone, including outer societies such as Bahria Orchard and Paragon City. Same-day slots need an order by 2 PM. Express runs 9 AM to 5 PM. Midnight delivery can be ordered until 8 PM. Bread orders close at 6 PM for the next morning. Delivery is free over Rs 4,000.'],
  refund:['Cancellation, refunds & late delivery','Cakes can be changed or cancelled up to 4 hours before the slot. Bread until 6 PM the day before. If we miss a confirmed slot, message WhatsApp with the order code and we will arrange a remake, credit or refund. Preview orders on this site are not live charges.'],
  allergens:['Allergens & food safety','Our kitchen handles gluten, dairy, egg, nuts and soy. Recipe labels on product pages are kitchen notes, not lab certificates. Tell us about allergies before a live order. We cannot guarantee a nut-free kitchen.'],
  privacy:['Privacy policy','This preview stores cart, planner dates and preview orders in your browser. Photos you upload stay on the device unless you send them on WhatsApp. A live store will publish a full privacy notice before taking real payments. Card QR links are optional and under your control.'],
@@ -1146,7 +1153,7 @@ function renderDecor(){
  const st=decorSetup(),est=decorEst();
  $('#decorv').innerHTML=`<p class="crumbs"><a href="#home">Home</a> / Decoration Services</p>
  <h2>Decoration Services</h2>
- <p class="muted"><b>Rs 5,000 Decoration &amp; Setup Fee + Supplies at Actual Cost.</b> We set up on-site anywhere in the 44-area, 30-minute Johar Town radius. Supplies are purchased at actual market cost and approved by you before we buy — receipts shared transparently.</p>
+ <p class="muted"><b>Rs 5,000 Decoration &amp; Setup Fee + Supplies at Actual Cost.</b> We set up on-site across Lahore delivery zones dispatched from Johar Town. Travel time depends on traffic and zone. Supplies are purchased at actual market cost and approved by you before we buy — receipts shared transparently.</p>
  <div class="decor-grid">${DECOR_SETUPS.map(s=>`<article class="decor-card"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="fee">Rs 5,000 setup fee</div><p>Indicative supplies est. ${rs(s.min)}–${rs(s.max)}. Actual supplies billed at cost.</p><button data-dtype="${s.id}" class="${decor.type===s.id?'':'ghost'}">${decor.type===s.id?'Selected':'Choose this setup'}</button></article>`).join('')}</div>
  <div class="decor-layout">
   <div class="panel">
@@ -1324,6 +1331,7 @@ document.addEventListener('click',e=>{
  if(d.area){S.area=canonArea(d.area);save();renderStatic();refreshCart();rerenderCurrent();return}
  if(t.id==='menuBtn'){const m=$('#mnav').classList.toggle('show');t.setAttribute('aria-expanded',m);return}
  if(d.gift!==undefined){readCo();S.co.gift=d.gift==='1';if(S.co.gift&&S.co.pay==='cod')S.co.pay='bank';if(!S.co.gift&&S.co.pay==='bank'&&!S.co.f.phone)S.co.pay='cod';save();renderCheckout();return}
+ if(d.notesug){readCo();S.co.f.note=d.notesug;save();renderCheckout();return}
  if(d.cstyle!==undefined){readCo();S.co.card=d.cstyle;save();renderCheckout();return}
  if(d.cal){readCo();S.co.date=d.cal;S.co.slot='';save();renderCheckout();return}
  if(d.calnav){readCo();calM=shiftMonth(calM||S.co.date.slice(0,7),+d.calnav);renderCheckout();return}
@@ -1348,6 +1356,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
  const t=e.target;
  if(t.id==='coArea'){readCo();S.area=canonArea(t.value);save();renderStatic();renderCheckout();refreshCart()}
+ if(t.dataset.f==='unknownAddr'){readCo();if(S.co.f.unknownAddr&&S.co.pay==='cod')S.co.pay='bank';save();renderCheckout();return}
  if(t.name==='pay'){readCo();S.co.pay=t.value;save();renderCheckout()}
  if(t.id==='homeSort')renderHome();
  if(t.id==='shopSort')renderShop();
