@@ -19,10 +19,10 @@ The storefront is a hash-routed shop for Lahore cakes, desserts and gifts. It ke
 
 No server, database, or build step is needed. The cart is kept in the visitor's own browser (`localStorage`).
 
-## Preview notes
+## Store notes
 
 - Catalog checkout redirects to the live FUDJ Bakers Shopify store. Buy-it-for-me requests with no catalog items stay on-site as a concierge confirmation.
-- Tracking is local/demo in the browser until a live order backend is connected.
-- Customer review and unboxing stories stay empty until verified live orders exist.
+- Customers can track with their FUDJ order number or ask for an update on WhatsApp.
+- Customer review and unboxing stories are published only after a real delivery and with permission.
 - WhatsApp help is optional. Shopping stays self-service.
 - Product photos remain licensed stock or generated styling images until FUDJ’s own photos replace them. Keep `mug.jpg` as a front-facing white mug.
