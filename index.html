@@ -141,7 +141,7 @@ fbq('track','PageView');
 
   <form class="qsel" id="quickSel">
    <label class="f"><span>Delivery location</span><select id="qsArea" aria-label="Delivery location"></select></label>
-   <label class="f"><span>Arrival date</span><input id="qsDate" type="date" aria-label="Desired arrival date"></label>
+   <label class="f"><span>Arrival date</span><input id="qsDate" type="date" aria-label="Desired arrival date"><span class="err date-err" id="qsDateErr" data-for="qsDate" role="alert"></span></label>
    <label class="f"><span>Occasion</span><select id="qsOcc" aria-label="Occasion"></select></label>
    <label class="f"><span>Budget</span><select id="qsBud" aria-label="Budget"><option value="">Any budget</option><option value="1000">Under Rs 1,000</option><option value="2500">Under Rs 2,500</option><option value="5000">Under Rs 5,000</option><option value="luxe">Rs 5,000 and up</option></select></label>
    <button type="submit">Find gifts</button>
@@ -273,6 +273,7 @@ fbq('track','PageView');
   <label class="f"><span>Company</span><input id="cCo"></label>
   <div class="g2"><label class="f"><span>Your name</span><input id="cName"></label><label class="f"><span>WhatsApp number</span><input id="cPhone" type="tel" inputmode="tel"></label></div>
   <div class="g2"><label class="f"><span>Number of boxes</span><input id="cQty" type="number" min="10" value="25"></label><label class="f"><span>Delivery date</span><input id="cDate" type="date"></label></div>
+  <div class="err date-err" id="cDateErr" data-for="cDate" role="alert"></div>
   <label class="f"><span>Box</span><select id="cBox"><option>Cookie box of 6</option><option>Cheesecake slice box</option><option>The Fudj Gift Box</option><option>Not sure yet</option></select></label>
   <div class="err" id="cErr"></div>
   <button class="full" type="submit">Request quote</button>
