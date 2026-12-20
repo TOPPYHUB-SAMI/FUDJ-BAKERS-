@@ -11,6 +11,7 @@ The storefront is a hash-routed shop for Lahore cakes, desserts and gifts. It ke
 - `js/shopify-checkout.js` — Shopify variant map and cart-permalink checkout.
 - `js/catalogue-data.js` and `js/catalogue.js` — launch catalogue records and the draft activation gate.
 - `js/app.js` — catalog, cart, checkout and interactive flows.
+- `js/mug-studio.js` — Mug Photo Studio for camera capture, crop, enhance and subject print prep.
 - `catalogue/` — exact Collection 01 CSVs, Collection 02 CSVs under `catalogue/collection-02/`, plus generated `catalogue.json`.
 - `assets/concept/` — AI concept images for draft SKUs. These are not production photographs.
 - `img/` — product photos as WebP files, plus the logo and mug JPGs.
