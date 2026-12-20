@@ -1,0 +1,56 @@
+product_sku,component_sku,quantity,unit,requirement
+FL001,ROSE_RED,6,stem,mandatory
+FL001,BOUQUET_WRAP,1,kit,mandatory
+FL001,CARD_BASIC,1,piece,mandatory
+FL002,ROSE_RED,24,stem,mandatory
+FL002,BOUQUET_WRAP_LARGE,1,kit,mandatory
+FL002,CARD_BASIC,1,piece,mandatory
+FL003,CHRYS_YELLOW,5,stem,mandatory
+FL003,BOUQUET_WRAP,1,kit,mandatory
+FL003,CARD_BASIC,1,piece,mandatory
+FL004,GLAD_WHITE,5,stem,mandatory
+FL004,TUBEROSE_WHITE,3,stem,mandatory
+FL004,BOUQUET_WRAP_LARGE,1,kit,mandatory
+FL004,CARD_BASIC,1,piece,mandatory
+FL005,ROSE_PINK,6,stem,mandatory
+FL005,CHRYS_WHITE,3,stem,mandatory
+FL005,BOUQUET_WRAP,1,kit,mandatory
+FL005,CARD_BASIC,1,piece,mandatory
+FL006,MARIGOLD_ORANGE,8,stem,mandatory
+FL006,ROSE_RED,6,stem,mandatory
+FL006,BOUQUET_WRAP_LARGE,1,kit,mandatory
+FL006,CARD_BASIC,1,piece,mandatory
+GF001,ROSE_RED,6,stem,mandatory
+GF001,KITKAT_415,2,sealed bar,mandatory
+GF001,SNICKERS_50,1,sealed bar,mandatory
+GF001,DAIRYMILK_40,2,sealed bar,mandatory
+GF001,BUENO_43,1,sealed pack,mandatory
+GF001,CHOC_BOUQUET_WRAP,1,kit,mandatory
+GF001,CARD_BASIC,1,piece,mandatory
+GF002,ROSE_RED,4,stem,mandatory
+GF002,CHRYS_WHITE,2,stem,mandatory
+GF002,KITKAT_415,2,sealed bar,mandatory
+GF002,SNICKERS_50,2,sealed bar,mandatory
+GF002,DAIRYMILK_40,2,sealed bar,mandatory
+GF002,BUENO_43,1,sealed pack,mandatory
+GF002,RAFFAELLO_T3,1,sealed pack,mandatory
+GF002,ROCHER_T3,1,sealed pack,mandatory
+GF002,WICKER_BASKET,1,kit,mandatory
+GF002,CARD_BASIC,1,piece,mandatory
+GF003,ROSE_RED,8,stem,mandatory
+GF003,KITKAT_415,1,sealed bar,mandatory
+GF003,SNICKERS_50,1,sealed bar,mandatory
+GF003,RAFFAELLO_T3,1,sealed pack,mandatory
+GF003,ROCHER_T3,2,sealed pack,mandatory
+GF003,HEART_BOX,1,kit,mandatory
+GF003,CARD_BASIC,1,piece,mandatory
+GF004,ROSE_RED,6,stem,mandatory
+GF004,CHRYS_WHITE,3,stem,mandatory
+GF004,KITKAT_415,2,sealed bar,mandatory
+GF004,SNICKERS_50,2,sealed bar,mandatory
+GF004,DAIRYMILK_40,2,sealed bar,mandatory
+GF004,BUENO_43,2,sealed pack,mandatory
+GF004,RAFFAELLO_T3,2,sealed pack,mandatory
+GF004,ROCHER_T3,2,sealed pack,mandatory
+GF004,WOOD_CRATE,1,kit,mandatory
+GF004,CARD_BASIC,1,piece,mandatory
