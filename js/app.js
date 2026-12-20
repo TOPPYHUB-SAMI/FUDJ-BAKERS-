@@ -129,19 +129,19 @@ const BUDGET=[['1000','Under Rs 1,000','Slices, cards, balloons',0,1000],['2500'
 const REC=[['her','For her','M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z',['velvet','strawcheese','basque','shortcake','h-classic','b-bouquet','ph-cushion','ch-truffle','card-rose','card-wreath']],['him','For him','M12 3l2.500 5.500L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.500-.500z',['fudge','candles','caramel','cookies','giftbox','ph-mug','ch-bark','card-stars']],['kids','For kids','M12 3a5 5 0 0 1 5 5c0 3-2.500 6-5 6s-5-3-5-6a5 5 0 0 1 5-5zM12 14v7',['drip','fudge','cookies','b-latex','b-num','h-classic','card-kids','card-balloon']],['parents','For parents','M4 11l8-7 8 7v9H4zM10 20v-5h4v5',['tres','caramel','basque','shortcake','ch-dates','ph-frame','h-eid','card-botanic']],['team','For colleagues and teachers','M4 7h16v12H4zM9 7V5h6v2',['cookies','lotus','giftbox','tres','ch-bark','ch-truffle','card-botanic','card-terrazzo']]];
 const COMBOS=[['Birthday surprise',[['fudge',0],['b-latex',0],['x-candles',0]]],['Anniversary evening',[['velvet',0],['b-foil',1],['ch-truffle',0]]],['Thank you box',[['cookies',1],['ch-bark',0],['tres',0]]],['Get well soon',[['shortcake',0],['b-bouquet',0]]],['Eid at home',[['tres',1],['ch-dates',0]]]];
 const ZONES=[
- {id:'near',label:'0–15 min from Johar Town',feeHint:'Rs 200',areas:[
+ {id:'near',label:'Near Zone · dispatched from Johar Town',feeHint:'Rs 200',areas:[
   ['Johar Town',200],['Faisal Town',200],['Model Town',200],['Township',200],['Garden Town',200],['Wapda Town',200],
   ['PIA Housing Society',200],['PCSIR Phase 1 & 2',200],['Revenue Society',200],['Airline Society',200],
   ['Architect Engineers Society',200],['NFC Housing Society',200],['Mustafa Town',200],['Allama Iqbal Town',200],
   ['Sabzazar',200],['Green Town',200],['Kot Lakhpat',200]
  ]},
- {id:'mid',label:'15–25 min from Johar Town',feeHint:'Rs 250–300',areas:[
+ {id:'mid',label:'Central Zone · dispatched from Johar Town',feeHint:'Rs 250–300',areas:[
   ['Valencia Town',250],['Gulberg I–III & Liberty',250],['Muslim Town',250],['Ichhra',250],['Shadman',250],
   ['Samanabad',250],['Canal View',250],['EME Society',300],['Thokar Niaz Baig',250],['Cavalry Ground',300],
   ['DHA Phases 1–5',300],['Cantt',300],['GOR & Mall Road',300],['Khayaban-e-Amin',300],['Izmir Town',300],
   ['Jubilee Town',300],['Tariq Gardens',250]
  ]},
- {id:'far',label:'25–30 min from Johar Town',feeHint:'Rs 350–400',areas:[
+ {id:'far',label:'Extended Zone · dispatched from Johar Town',feeHint:'Rs 350–400',areas:[
   ['DHA Phases 6–8',350],['Askari I–XI',350],['Bahria Town',400],['Bahria Orchard',400],['Lake City',350],
   ['State Life Housing Society',350],['Sui Gas Society',350],['Dream Gardens',350],['Park View City',400],['Paragon City',400]
  ]}
@@ -157,14 +157,14 @@ const FREE=4000, CUT=14, MIDFEE=600, EXPFEE=400, CODE='FUDJ10';
 const SLOTS=[['12 to 2 PM',12],['2 to 4 PM',14],['4 to 6 PM',16],['6 to 8 PM',18],['8 to 10 PM',20]];
 const BSLOT=['7 to 9 AM','9 to 11 AM'];
 const BUNS=[['Slider','2.5 in','30 g','12'],['Burger','4 in','60 g','6, 12, 24'],['Burger','5 in','85 g','6, 12'],['Hot dog','6 in','70 g','6, 12']];
-const TRUST=[['M12 8v4l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','Same day if you order by 2 PM'],['M3 7h13v10H3zM16 10h4l1 3v4h-5','Free delivery over Rs 4,000'],['M4 7h16v13H4zM4 7l8 6 8-6','Free card with every gift'],['M3 5h18v15H3zM3 10h18M8 3v4M16 3v4','Order up to 90 days ahead'],['M3 10h18M5 6h14v12H5z','Preview checkout — payment methods labelled']];
+const TRUST=[['M12 8v4l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','Same day if you order by 2 PM'],['M3 7h13v10H3zM16 10h4l1 3v4h-5','Free delivery over Rs 4,000'],['M4 7h16v13H4zM4 7l8 6 8-6','Free card with every gift'],['M3 5h18v15H3zM3 10h18M8 3v4M16 3v4','Order up to 90 days ahead'],['M3 10h18M5 6h14v12H5z','Secure Shopify Checkout']];
 const FAQ=[
- ['Which areas do you deliver to?','We deliver across a 30-minute drive radius from our Johar Town kitchen, including Johar Town, Model Town, Iqbal Town, Gulberg, DHA, Cantt, Bahria Town and nearby societies. Fees are Rs 200, Rs 250–300 or Rs 350–400 by drive time, and delivery is free over Rs 4,000.'],
+ ['Which areas do you deliver to?','Lahore delivery zones are dispatched from Johar Town: Near Zone, Central Zone and Extended Zone. We use scheduled time slots, and travel time depends on traffic and zone. Fees are Rs 200, Rs 250–300 or Rs 350–400, and delivery is free over Rs 4,000.'],
  ['What is the latest I can order for today?','Order by 2 PM for a same-day slot. Express delivery within 3 hours runs from 9 AM to 5 PM. Midnight delivery can be ordered until 8 PM. Bread orders close at 6 PM for the next morning.'],
  ['Can I order weeks ahead?','Yes. Pick any date up to 90 days ahead on the calendar at checkout. Fully booked days and slots are greyed out. Save birthdays in the Birthday planner and we remind you before each one.'],
  ['Can I send a cake to someone else?','Yes. At checkout choose "Send as a gift", add their name, number and address, and write your note. We print it on a card. Tick "Keep it a surprise" and the rider will not call them ahead.'],
  ['How do photo mugs and cushions work?','Upload a photo on the product page, or send it on WhatsApp after you order. We check every print and send you a picture before it goes out.'],
- ['How can I pay?','Cash on delivery, bank transfer, JazzCash, Easypaisa or card. People abroad can pay by card or transfer when they send a gift to family in Lahore.'],
+ ['How can I pay?','After you fill in delivery details here, you continue to FUDJ Bakers on Shopify to choose cash on delivery, card, or bank transfer. People abroad can pay by card when they send a gift to family in Lahore.'],
  ['Do I need an account?','No. You check out as a guest with your phone number. Your last order is saved on this device so you can order it again in one tap.'],
  ['Can I change or cancel?','Cakes up to 4 hours before your slot. Bread until 6 PM the day before. Message us on WhatsApp with your order number.'],
  ['Do you make custom cakes?','Yes, with 48 hours notice. Send the design, size and date on WhatsApp and we confirm the price.'],
@@ -327,7 +327,7 @@ function pushLine(o){S.cart.push(Object.assign({key:o.id+'|'+Date.now(),qty:1,ms
 /* ---------- product card ---------- */
 function card(p){
  const si=S.sel[p.id]??0,size=p.sz[si][0],custom=p.photo||p.build||p.note,l=custom?null:lineOf(p.id,size);
- const eta=p.bread?'Tomorrow 7 AM':(p.x||p.c==='cards')?'':(hourNow()<CUT?'Today':'Tomorrow');
+ const eta=p.custom||leadOf(p)>=2?'48h notice':p.bread?'Tomorrow 7 AM':(p.x||p.c==='cards')?'':(p.lead?`${p.lead} day notice`:(hourNow()<CUT?'Today':'Tomorrow'));
  const btn=p.custom?`<button class="addb" data-go="custom">Design</button>`:p.photo?`<button class="addb" data-go="product-${p.id}">Personalise</button>`:p.build?`<button class="addb" data-go="product-${p.id}">Build</button>`:p.note?`<button class="addb" data-go="product-${p.id}">Design</button>`:l?`<div class="stp"><button data-cdec="${p.id}" aria-label="One less">−</button><span>${l.qty}</span><button data-cinc="${p.id}" aria-label="One more">+</button></div>`:`<button class="addb" data-cadd="${p.id}">Add</button>`;
  return `<article class="pc" data-card="${p.id}">
  <button class="im" data-go="product-${p.id}" aria-label="View ${esc(p.n)}">${pic(p)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}${eta?`<span class="eta">${eta}</span>`:''}</button><button class="fav${S.fav.includes(p.id)?' on':''}" data-fav="${p.id}" aria-pressed="${S.fav.includes(p.id)}" aria-label="Save ${esc(p.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.500-7 10-7 10z"/></svg></button>
@@ -363,7 +363,7 @@ const pkHour=()=>{try{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asi
 const cutLeft=()=>{const m=Math.floor((CUT-pkHour())*60);return m>0?(m>=60?Math.floor(m/60)+' h ':'')+(m%60)+' min':''};
 function renderStrip(){
  const cl=cutLeft();
- $('#strip').innerHTML=`<span>30-min drive from <b>Johar Town</b>: <b>${AREAS.length} Lahore areas</b></span>${cl?`<span class="cd">Same-day cutoff in <b>${cl}</b> (order by 2 PM)</span>`:`<span>Same-day cutoff: <b>2 PM</b></span>`}<span>Next slot in <b>${S.area}</b>: <b>${nextSlot()}</b></span><span>Free delivery over <b>${rs(FREE)}</b></span><span>Midnight slot until 8 PM</span>`;
+ $('#strip').innerHTML=`<span>Lahore delivery zones from <b>Johar Town</b>: <b>${AREAS.length} areas</b></span>${cl?`<span class="cd">Same-day cutoff in <b>${cl}</b> (order by 2 PM)</span>`:`<span>Same-day cutoff: <b>2 PM</b></span>`}<span>Next slot in <b>${S.area}</b>: <b>${nextSlot()}</b></span><span>Free delivery over <b>${rs(FREE)}</b></span><span>Slots depend on zone and traffic</span>`;
 }
 function renderStatic(){
  renderStrip();
@@ -418,7 +418,7 @@ function renderShop(){
  else if(shopFav){list=SHOPP.filter(p=>S.fav.includes(p.id));title='Saved gifts';subt=list.length?'Saved on this device. Tap the heart again to remove one.':''}
  else if(shopBud&&!shopOcc&&!shopRec&&!shopType){const b=BUDGET.find(x=>x[0]===shopBud);const g=SHOPP.filter(p=>!p.bread&&!p.x&&!p.build);if(shopBud==='luxe'){list=g.filter(p=>p.sz.some(z=>z[1]>=b[3]));list.forEach(p=>{if(p.sz[S.sel[p.id]??0][1]<b[3])S.sel[p.id]=p.sz.findIndex(z=>z[1]>=b[3])})}else list=g.filter(p=>minP(p)<=b[4]);title='Gifts '+b[1].replace('Under','under').replace('Rs 5,000 and up','from Rs 5,000');subt=list.length+' gifts. Delivery is added at checkout.'}
  else if(shopRec&&!shopOcc&&!shopBud){const r=REC.find(x=>x[0]===shopRec);list=r[3].map(byId).filter(Boolean);title='Gifts '+r[1].toLowerCase();subt='Our picks. Add a free card with your note at checkout.'}
- else if(shopOcc&&!shopBud&&!shopRec&&!shopType){list=SHOPP.filter(p=>p.occ?.includes(shopOcc));title=shopOcc+' gifts';subt='Your card note will start with: "'+(OCC.find(o=>o[0]===shopOcc)||['',''])[1]+'"'}
+ else if(shopOcc&&!shopBud&&!shopRec&&!shopType){list=SHOPP.filter(p=>p.occ?.includes(shopOcc));title=shopOcc+' gifts';subt='Add an optional card note at checkout. Nothing is prefilled.'}
  else if(shopCat!=='all'){list=SHOPP.filter(p=>inCat(p,shopCat));title=CATS.find(c=>c[0]===shopCat)[1];subt={bread:'Order by 6 PM for a 7 to 11 AM drop tomorrow.',extras:'Add these to any cake or box.',gifts:'Balloons, cards, photo gifts, chocolates and baskets. Add them to a cake or send them alone.',cards:'16 designs. Change the words, font, colour and photo here, or open Card Studio to move everything around and add stickers.',personal:'Upload a photo and we print it the same day.',hampers:'Ready-made baskets, or build your own.'}[shopCat]||list.length+' products'}
  if(shopOcc||shopBud||shopRec||shopType||shopDiet||shopDel)list=list.filter(facetOk);
  $('#shopTitle').textContent=title;$('#shopSub').textContent=subt;
@@ -567,8 +567,10 @@ function openCart(){drawCart();$('#cart').classList.add('show');$('#cart').setAt
 function closeAll(){$('#cart').classList.remove('show');$('#cart').setAttribute('aria-hidden','true');$('#areaSheet').classList.remove('show');$('#shade').classList.remove('show')}
 
 /* ---------- calendar ---------- */
+const hasCustomCake=()=>S.cart.some(l=>l.id==='customcake'||byId(l.id)?.custom);
 function slotsFor(s){
  const o=offOf(s);if(o<0||o>MAXAHEAD)return [];
+ if(hasCustomCake()&&o<2)return [];
  const dayBk=o>0&&seed(s,'d')%11===0;
  if(hasBread())return BSLOT.map((t,i)=>{const ok=o>=1&&!(o===1&&hourNow()>=18),bk=ok&&(dayBk||seed(s,'b'+i)%6===0);return{t,ok:ok&&!bk,bk,sub:'Morning drop'}});
  const h=hourNow(),today=o===0;
@@ -607,10 +609,10 @@ function sumBox(){
  const sc=giftScene(S.cart,{card:S.co.gift?S.co.card:'',note:S.co.gift?(S.co.f.note??''):''});
  return `<div class="panel sum"><h3>Order summary</h3>${sc?`<a class="pvlink" href="#preview">${sc}<span>See your gift full size</span></a>`:''}${S.cart.map(l=>{const p=byId(l.id);return `<div class="li">${lineThumb(l)}<div><div class="t">${esc(p.n)}</div><small>${l.qty} × ${esc(l.size)}${l.opt&&!p.build?' · '+esc(l.opt):''}${l.msg?' · "'+esc(l.msg)+'"':''}</small></div><div class="p">${rs(lineTotal(l))}</div></div>`}).join('')}
  <div class="coupon"><input id="code" placeholder="Promo code" value="${esc(S.co.code)}" aria-label="Promo code"><button class="ghost" id="applyCode">Apply</button></div>
- <p class="muted small" style="margin:-4px 0 8px">Try FUDJ10 for 10% off (demo).</p>
+ <p class="muted small" style="margin:-4px 0 8px">Discount codes can be entered on Shopify checkout.</p>
  <div class="tot"><span>Subtotal</span><span>${rs(f.s)}</span></div>${f.disc?`<div class="tot" style="color:var(--ok)"><span>Promo FUDJ10</span><span>−${rs(f.disc)}</span></div>`:''}<div class="tot"><span>Delivery to ${esc(S.area)}</span><span>${f.base?rs(f.base):'Free'}</span></div>${f.mid?`<div class="tot"><span>Midnight slot</span><span>${rs(f.mid)}</span></div>`:''}${f.exp?`<div class="tot"><span>Express slot</span><span>${rs(f.exp)}</span></div>`:''}${f.card?`<div class="tot"><span>Designer card</span><span>${rs(f.card)}</span></div>`:''}<div class="tot big"><span>Total</span><span>${rs(f.total)}</span></div>
- <button class="full" id="placeOrder" style="margin-top:12px">Place preview order · ${rs(f.total)}</button>
- <p class="muted small" style="margin:8px 0 0;text-align:center">No account needed. Preview checkout: nothing is charged. Payment methods are placeholders until live credentials are wired.</p></div>`;
+ <button class="full" id="placeOrder" style="margin-top:12px">Continue to Shopify Checkout</button>
+ <p class="muted small" style="margin:8px 0 0;text-align:center">No account needed. You'll confirm payment on FUDJ Bakers Shopify.</p></div>`;
 }
 function readCo(){$$('#co [data-f]').forEach(e=>{S.co.f[e.dataset.f]=e.type==='checkbox'?e.checked:e.value});save()}
 function renderCheckout(){
@@ -619,26 +621,27 @@ function renderCheckout(){
  const c=S.co,F=c.f,v=k=>esc(F[k]??'');
  if(onlyBread())c.gift=false;
  if(c.gift&&c.pay==='cod'&&!F.allowCod)c.pay='bank';
+ if(c.gift&&F.unknownAddr&&c.pay==='cod')c.pay='bank';
  if(typeof c.date!=='string'||!c.date||!slotsFor(c.date).some(s=>s.ok))c.date=firstOpenDay();
  if(c.slot&&!slotsFor(c.date).some(s=>s.t===c.slot&&s.ok))c.slot='';
  if(!calM)calM=c.date.slice(0,7);
- const sl=slotsFor(c.date),note=F.note??(OCC.find(o=>o[0]===S.occ)?.[1]||''),pre=offOf(c.date)>=2;
- const PAY=c.gift
-  ?[['bank','Bank transfer (preview)','Placeholder: details would be sent after a live order'],['wallet','JazzCash or Easypaisa (preview)','Placeholder request flow'],['card','Debit or credit card (preview)','Placeholder — cards from abroad'],['cod','Recipient cash on delivery','Only if you choose it. Gifts default to sender-paid.']]
-  :[['cod','Cash on delivery (preview)','Pay the rider — placeholder until live'],['bank','Bank transfer (preview)','Placeholder details'],['wallet','JazzCash or Easypaisa (preview)','Placeholder'],['card','Debit or credit card (preview)','Placeholder']];
+ const sl=slotsFor(c.date),note=F.note??'',notePh=(OCC.find(o=>o[0]===S.occ)?.[1]||'Write an optional card message'),pre=offOf(c.date)>=2;
  $('#co').innerHTML=`<div class="crumbs"><a href="#shop">Keep shopping</a></div><div class="co"><div>
  <h2 style="margin:6px 0 12px">Checkout</h2>
- <p class="note">Preview checkout. Payment methods and bank details are placeholders. No live charge is made.</p>
+ <p class="note">Secure Shopify Checkout — you'll be redirected to FUDJ Bakers on Shopify to choose payment (COD, card, or bank transfer) and confirm your order.</p>
  ${S.cart.some(l=>l.decor)?'<p class="note">This order includes decoration. Full setups need 24 hours notice. Supplies are billed at actual cost after you approve the receipts.</p>':''}
+ ${hasCustomCake()?'<p class="note">This order includes a custom cake. Earliest delivery is 48 hours from today.</p>':''}
  <div class="blk"><h3><i>1</i>Who is this for?</h3>
   ${onlyBread()?'':`<div class="seg"><button data-gift="0" class="${!c.gift?'on':''}">Order for Myself<small>To my address</small></button><button data-gift="1" class="${c.gift?'on':''}">Send as a Gift<small>To someone else</small></button></div>`}
   <div class="g2"><label class="f"><span>Your name</span><input data-f="name" value="${v('name')}" autocomplete="name"></label><label class="f"><span>Your WhatsApp number</span><input data-f="phone" type="tel" inputmode="tel" value="${v('phone')}" placeholder="0300 1234567" autocomplete="tel"></label></div>
   <label class="f"><span>Your email (optional)</span><input data-f="email" type="email" value="${v('email')}" placeholder="you@email.com" autocomplete="email"></label>
   ${c.gift?`<div class="g2"><label class="f"><span>Their name</span><input data-f="rname" value="${v('rname')}"></label><label class="f"><span>Their phone number</span><input data-f="rphone" type="tel" inputmode="tel" value="${v('rphone')}"></label></div>
-  <label class="check"><input type="checkbox" data-f="unknownAddr" ${F.unknownAddr?'checked':''}> Send without knowing the recipient's address. You pay now; FUDJ discreetly collects the address from them.</label>`:''}
-  <div class="g2"><label class="f"><span>Area</span><select data-f="area" id="coArea">${areaOptions(S.area)}</select></label><label class="f"><span>${c.gift&&F.unknownAddr?'Area note (optional until we confirm)':'House and street'}</span><input data-f="addr" value="${v('addr')}" placeholder="House 12, Street 4, Block K" autocomplete="street-address"></label></div>
-  <label class="f"><span>Landmark or map-pin note</span><input data-f="landmark" value="${v('landmark')}" placeholder="Near the mosque, pin: 31.47, 74.40"></label>
-  ${c.gift?`<label class="f"><span>${S.cart.some(l=>l.design)?'Gift tag note (free)':'Card note (free)'}</span><textarea data-f="note" rows="2" maxlength="200">${esc(note)}</textarea></label>
+  <label class="check"><input type="checkbox" data-f="unknownAddr" ${F.unknownAddr?'checked':''}> Send without knowing the recipient's address. You pay now; FUDJ discreetly collects the address from them.</label>
+  ${F.unknownAddr?'<p class="note">Address fields are hidden. FUDJ will discreetly collect the recipient address. This order must be sender-paid.</p>':''}`:''}
+  ${c.gift&&F.unknownAddr?'':`<div class="g2"><label class="f"><span>Area</span><select data-f="area" id="coArea">${areaOptions(S.area)}</select></label><label class="f"><span>House and street</span><input data-f="addr" value="${v('addr')}" placeholder="House 12, Street 4, Block K" autocomplete="street-address"></label></div>
+  <label class="f"><span>Landmark or map-pin note</span><input data-f="landmark" value="${v('landmark')}" placeholder="Near the mosque, pin: 31.47, 74.40"></label>`}
+  ${c.gift?`<label class="f"><span>${S.cart.some(l=>l.design)?'Gift tag note (free)':'Card note (optional)'}</span><textarea data-f="note" rows="2" maxlength="200" placeholder="${esc(notePh)}">${esc(note)}</textarea></label>
+  ${S.occ?`<div class="chips"><button type="button" data-notesug="${esc(notePh)}">Use suggested note</button></div>`:''}
   ${S.cart.some(l=>l.design)?'<p class="preo">Your designed card is in the cart, so we print that one. This note goes on a small gift tag.</p>':`<p class="lbl">Card style</p><div class="cstyle"><button data-cstyle="" class="${!c.card?'on':''}"><div class="th"><div class="plain">Your note</div></div>Plain<small>Free</small></button>${CARDS.map(id=>{const p=byId(id);return `<button data-cstyle="${id}" class="${c.card===id?'on':''}"><div class="th">${art(p)}</div>${esc(p.n.replace(/ Card$/,''))}<small>+${rs(p.sz[0][1])}</small></button>`}).join('')}</div><p class="small" style="margin:-4px 0 12px"><a href="#studio" style="color:var(--or-d);font-weight:600">Open Card Studio</a> for English or Urdu, photos and stickers.</p>`}
   <div class="g2"><label class="f"><span>Sign it from</span><input data-f="from" value="${v('from')}" placeholder="Love, Sara and Ali"></label><label class="check" style="align-self:center"><input type="checkbox" data-f="surprise" ${F.surprise!==false?'checked':''}> Keep it a surprise</label></div>
   <label class="check"><input type="checkbox" data-f="anon" ${F.anon?'checked':''}> Send anonymously — hide my name on the card</label>
@@ -654,7 +657,7 @@ function renderCheckout(){
   <label class="f" style="margin:12px 0 0"><span>Rider instructions (optional)</span><input data-f="notes" value="${v('notes')}" placeholder="Call the guard first"></label>
  </div>
  <div class="blk"><h3><i>3</i>Add a gift <span class="muted small" style="font:400 13px 'Plus Jakarta Sans',sans-serif">optional</span></h3><div class="minis">${ADDONS.map(a=>mini(byId(a))).join('')}</div></div>
- <div class="blk"><h3><i>4</i>Payment</h3><div class="pay">${PAY.map(p=>`<label><input type="radio" name="pay" value="${p[0]}" ${c.pay===p[0]?'checked':''}><span><b>${p[1]}</b><small>${p[2]}</small></span></label>`).join('')}</div></div>
+ <div class="blk"><h3><i>4</i>Payment</h3><p class="note" style="margin:0">Secure Shopify Checkout — you'll be redirected to FUDJ Bakers on Shopify to choose payment (COD, card, or bank transfer) and confirm your order.</p></div>
  <div class="err" id="coErr" role="alert"></div>
  </div>${sumBox()}</div>`;
 }
@@ -665,23 +668,33 @@ function validateCo(){
  need('name',F.name,'your name');need('phone',ph(F.phone),'your WhatsApp number');
  if(c.gift){need('rname',F.rname,'their name');need('rphone',ph(F.rphone),'their phone number')}
  if(!(c.gift&&F.unknownAddr))need('addr',F.addr,'the house and street');
- if(c.gift&&c.pay==='cod'&&!F.unknownAddr){/* allowed only if explicitly chosen */}
  const s=slotsFor(c.date).find(x=>x.t===c.slot);if(!s||!s.ok)bad.push('a delivery time');
  if(S.cart.some(l=>l.decor)&&offOf(c.date)<1)bad.push('a decoration date at least 24 hours ahead');
+ if(hasCustomCake()&&offOf(c.date)<2)bad.push('a custom cake date at least 48 hours ahead');
  if(bad.length){$('#coErr').textContent='Please add '+bad.join(', ')+'.';($('#co .bad')||$('#timeBlk')).scrollIntoView({block:'center',behavior:'smooth'});return false}
  return true;
 }
 function placeOrder(){
  if(!validateCo())return;
  const c=S.co,f=fees();
- const no=token();
  if(S.cart.some(l=>l.design))c.card='';
- S.orders.unshift({no,at:Date.now(),date:c.date,items:JSON.parse(JSON.stringify(S.cart)),co:JSON.parse(JSON.stringify(c)),area:S.area,fees:f,day:fullLabel(c.date)});
- S.orders=S.orders.slice(0,10);S.st[no]=0;
+ const buyOnly=S.cart.length>0&&S.cart.every(l=>l.id==='buy'||l.buy);
+ if(buyOnly){
+  const no=token();
+  S.orders.unshift({no,at:Date.now(),date:c.date,items:JSON.parse(JSON.stringify(S.cart)),co:JSON.parse(JSON.stringify(c)),area:S.area,fees:f,day:fullLabel(c.date),concierge:1});
+  S.orders=S.orders.slice(0,10);S.st[no]=0;
+  if(c.gift&&c.f.saveplan&&c.f.rname)S.plan.push({id:'p'+Date.now(),name:c.f.rname,rel:'',occ:S.occ||'Birthday',md:md(c.date),rem:'3',wa:true});
+  S.planning=null;S.cart=[];S.co=Object.assign(blankCo(),{f:{name:c.f.name,phone:c.f.phone,email:c.f.email}});calM=null;save();
+  location.hash='confirmed';
+  return;
+ }
+ let built;
+ try{built=window.FUDJ_SHOPIFY.buildShopifyCheckout({cart:S.cart,co:c,area:S.area,nameOf:id=>byId(id)?.n||id})}
+ catch(err){$('#coErr').textContent=err.message||'This cart could not be sent to Shopify checkout.';return}
  if(c.gift&&c.f.saveplan&&c.f.rname)S.plan.push({id:'p'+Date.now(),name:c.f.rname,rel:'',occ:S.occ||'Birthday',md:md(c.date),rem:'3',wa:true});
- pixel('Purchase',{value:f.total,currency:'PKR',content_ids:S.cart.map(l=>l.id)});
- S.planning=null;S.cart=[];S.co=Object.assign(blankCo(),{f:{name:c.f.name,phone:c.f.phone,email:c.f.email}});calM=null;save();
- location.hash='confirmed';
+ save();
+ pixel('InitiateCheckout',{value:built.total,currency:'PKR',num_items:built.lines.reduce((s,l)=>s+l.qty,0),content_ids:built.lines.map(l=>l.id)});
+ window.location.href=built.url;
 }
 function orderText(o){
  const F=o.co.f,L=[`FUDJ order ${o.no}`,''];
@@ -694,14 +707,14 @@ function orderText(o){
 const trackHtml=(step,buy)=>`<div class="track">${(buy?CSTAGES:STAGES).map((t,i)=>`<div class="${i<=step?'on':''}"><i></i><span><b>${t[0]}</b><small>${t[1]}</small></span></div>`).join('')}</div>`;
 function renderConfirmed(){
  const o=S.orders[0];if(!o){location.hash='home';return}
- const bank=o.co.pay==='bank'?`<div class="receipt"><p class="lbl">Bank transfer</p><p class="small" style="margin:0">We will send the account details on WhatsApp. Use order ${o.no} as the reference. Do not transfer until those details arrive.</p></div>`:'';
+ const bank=o.concierge?'':(o.co.pay==='bank'?`<div class="receipt"><p class="lbl">Bank transfer</p><p class="small" style="margin:0">We will send the account details on WhatsApp. Use order ${o.no} as the reference. Do not transfer until those details arrive.</p></div>`:'');
  const extra=o.fees.base+o.fees.mid+o.fees.exp+(o.fees.card||0);
- $('#conf').innerHTML=`<div class="done"><div class="ok">${icon('M5 12l5 5L20 7')}</div><h2>Thank you, your order is in</h2><p class="muted">${o.co.gift?`We'll deliver to ${esc(o.co.f.rname)} on `:'Arriving '}${esc(o.day)}, ${esc(o.co.slot)}.${offOf(o.date)>=2?' We confirm on WhatsApp the day before.':''}${o.items.some(l=>l.buy)?' For Buy it for me, we message you the real price before the rider buys.':''}</p><div class="ordno">${o.no}</div>${bank}
- <div class="receipt">${o.items.map(l=>`<div class="tot"><span>${l.qty} × ${esc(byId(l.id).n)}, ${esc(l.size)}</span><span>${rs(lineTotal(l))}</span></div>`).join('')}${o.fees.disc?`<div class="tot"><span>Promo</span><span>−${rs(o.fees.disc)}</span></div>`:''}<div class="tot"><span>Delivery, slot and card</span><span>${rs(extra)}</span></div><div class="tot big"><span>Total, ${payName[o.co.pay].toLowerCase()}</span><span>${rs(o.fees.total)}</span></div></div>
+ $('#conf').innerHTML=`<div class="done"><div class="ok">${icon('M5 12l5 5L20 7')}</div><h2>${o.concierge?'Concierge request received':'Thank you, your order is in'}</h2><p class="muted">${o.concierge?'This Buy it for me request has no Shopify payment yet. We message you on WhatsApp with the real shop price before the rider buys.':(o.co.gift?`We'll deliver to ${esc(o.co.f.rname)} on `:'Arriving ')+esc(o.day)+', '+esc(o.co.slot)+'.'}${!o.concierge&&offOf(o.date)>=2?' We confirm on WhatsApp the day before.':''}${!o.concierge&&o.items.some(l=>l.buy)?' For Buy it for me, we message you the real price before the rider buys.':''}</p><div class="ordno">${o.no}</div>${bank}
+ <div class="receipt">${o.items.map(l=>`<div class="tot"><span>${l.qty} × ${esc(byId(l.id).n)}, ${esc(l.size)}</span><span>${rs(lineTotal(l))}</span></div>`).join('')}${o.fees.disc?`<div class="tot"><span>Promo</span><span>−${rs(o.fees.disc)}</span></div>`:''}<div class="tot"><span>Delivery, slot and card</span><span>${rs(extra)}</span></div><div class="tot big"><span>${o.concierge?'Estimate':'Total, '+(payName[o.co.pay]||'Shopify checkout').toLowerCase()}</span><span>${rs(o.fees.total)}</span></div></div>
  <p class="lbl" style="text-align:left">Your gift</p>${giftScene(o.items,{cap:esc((o.co.gift&&o.co.f.rname?'For '+o.co.f.rname:'Your order')+' · '+shortLabel(o.date)+', '+o.co.slot),card:o.co.gift?o.co.card:'',note:o.co.gift?o.co.f.note:''})}
  ${trackHtml(0,o.items.some(l=>l.buy))}
  <div class="nav2"><a class="btn" href="${wa(orderText(o))}" target="_blank" rel="noopener">Send a copy on WhatsApp</a><a class="btn ghost" href="#track-${o.no}">Track this order</a></div>
- <p class="muted small" style="margin-top:12px">Preview order. Tracking on this page is local/demo, stored in this browser. A live backend is not connected yet. Nothing was charged.</p></div>`;
+ <p class="muted small" style="margin-top:12px">${o.concierge?'No Shopify checkout was opened because this request has no catalog items to charge yet.':'Paid catalog orders continue on Shopify checkout.'} Tracking on this page is local/demo, stored in this browser.</p></div>`;
 }
 
 /* ---------- FUDJ Card Studio ---------- */
@@ -979,7 +992,7 @@ function admList(){
 function renderTrack(no){
  const o=no?allOrders().find(x=>x.no===no):(S.orders[0]?normC(S.orders[0]):null);
  const demoNo=(demoOrders()[0]||{}).no||'';
- const form=`<form id="trkForm" class="panel" novalidate style="margin-top:18px"><h3>${o?'Track another order':'Track your order'}</h3><label class="f"><span>Order code</span><input id="trkNo" placeholder="FJ- followed by the code from checkout"></label><div class="err" id="trkErr"></div><button class="full" type="submit">Track order</button><p class="muted small" style="margin:8px 0 0">Local/demo tracking. Try ${esc(demoNo)} or the code from your preview order. Live backend tracking is not connected.</p></form>`;
+ const form=`<form id="trkForm" class="panel" novalidate style="margin-top:18px"><h3>${o?'Track another order':'Track your order'}</h3><label class="f"><span>Order code</span><input id="trkNo" placeholder="FJ- followed by the code from checkout"></label><div class="err" id="trkErr"></div><button class="full" type="submit">Track order</button><p class="muted small" style="margin:8px 0 0">Local/demo tracking. Try ${esc(demoNo)} or a saved order code from this browser. Live backend tracking is not connected.</p></form>`;
  if(!o){$('#trk').innerHTML=(no?`<h2>Track your order</h2><p class="err">We could not find ${esc(no)} in this preview.</p>`:'<h2>Track your order</h2><p class="note">Tracking here is local/demo until a live order backend is connected.</p>')+form;return}
  const st=stOf(o),bl=o.items.find(l=>l.buy),rc=S.rcpt[o.no];
  const step=bl?st:Math.min(5,st);
@@ -1039,7 +1052,7 @@ function renderFinder(){
  <div class="panel">${body}
   <div class="nav2"><button class="ghost" data-fstep="-1" ${finder.step===0?'disabled':''}>Back</button><button data-fstep="1">${finder.step===4?'See matches':'Next'}</button></div>
  </div>
- ${finder.step>=4?`<div class="shead"><h2>Matching gifts</h2></div>${finderWantsDecor()?`<div class="band cream" style="margin-bottom:14px"><h3>Decoration Services</h3><p class="muted">Rs 5,000 setup fee + supplies at actual cost. On-site surprise setup across the 44-area Johar Town radius.</p><a class="btn" href="#decor">Configure a room or surprise setup</a></div>`:''}<div class="grid">${recs.length?recs.map(card).join(''):(finder.pref==='decor'?'':'<div class="nores">No catalog match. Try a wider budget.</div>')}</div>
+ ${finder.step>=4?`<div class="shead"><h2>Matching gifts</h2></div>${finderWantsDecor()?`<div class="band cream" style="margin-bottom:14px"><h3>Decoration Services</h3><p class="muted">Rs 5,000 setup fee + supplies at actual cost. On-site surprise setup across Lahore delivery zones dispatched from Johar Town.</p><a class="btn" href="#decor">Configure a room or surprise setup</a></div>`:''}<div class="grid">${recs.length?recs.map(card).join(''):(finder.pref==='decor'?'':'<div class="nores">No catalog match. Try a wider budget.</div>')}</div>
  <div class="filters" style="margin-top:16px"><p class="muted small">Or keep shopping with filters on the gift floor.</p><a class="btn ghost" href="#gifts">Open gifting shop</a></div>`:''}`;
 }
 
@@ -1102,7 +1115,7 @@ function renderAbroad(){
  <div class="chips"><button data-fx="PKR" class="${S.fx==='PKR'||!S.fx?'on':''}">PKR</button><button data-fx="USD" class="${S.fx==='USD'?'on':''}">PKR + USD</button><button data-fx="AED" class="${S.fx==='AED'?'on':''}">PKR + AED</button><button data-fx="GBP" class="${S.fx==='GBP'?'on':''}">PKR + GBP</button></div>
  <div class="grid">${picks.map(p=>card(p)).join('')}</div>
  <div class="panel" style="margin-top:18px"><h3>How it works</h3>
-  <ol class="inc"><li>Pick a gift and choose Send as a Gift at checkout.</li><li>Pay with a sender-paid preview method. Gifts are never defaulted to recipient cash on delivery.</li><li>If you do not have the address, tick “Send without knowing the recipient's address”.</li><li>Track with the high-entropy order code. This preview uses local/demo tracking.</li></ol>
+  <ol class="inc"><li>Pick a gift and choose Send as a Gift at checkout.</li><li>Continue to Shopify Checkout and pay as the sender. Address-free gifts stay sender-paid.</li><li>If you do not have the address, tick “Send without knowing the recipient's address”.</li><li>Track with the high-entropy order code. This preview uses local/demo tracking.</li></ol>
   <a class="btn" href="#gifts">Send a gift</a>
  </div>`;
 }
@@ -1111,11 +1124,11 @@ const POL={
  about:['About FUDJ','FUDJ Bakers is a Lahore bakery and gifting studio. We bake cakes and desserts, pack gift boxes, print cards, and deliver across the city. Overseas families can order for relatives in Lahore.'],
  pack:['How gifts are prepared & packaged','Cakes are boxed on a board. Hampers are packed by hand with ribbon and a card. We can share a packing photo on a live order before dispatch. Cold items travel chilled.'],
  fresh:['Freshness & quality','Cakes are baked for the delivery slot. Cream cakes are best within 24 hours and should be refrigerated. Bread is baked at 4 AM against confirmed morning orders.'],
- delivery:['Delivery areas & schedules','Johar Town is the kitchen and dispatch hub. We deliver to major Lahore areas within a 30-minute drive. Same-day slots need an order by 2 PM. Express runs 9 AM to 5 PM. Midnight delivery can be ordered until 8 PM. Bread orders close at 6 PM for the next morning. Delivery is free over Rs 4,000.'],
- refund:['Cancellation, refunds & late delivery','Cakes can be changed or cancelled up to 4 hours before the slot. Bread until 6 PM the day before. If we miss a confirmed slot, message WhatsApp with the order code and we will arrange a remake, credit or refund. Preview orders on this site are not live charges.'],
+ delivery:['Delivery areas & schedules','Lahore delivery zones are dispatched from Johar Town: Near Zone, Central Zone and Extended Zone. Orders use scheduled time slots. Travel time depends on traffic and zone, including outer societies such as Bahria Orchard and Paragon City. Same-day slots need an order by 2 PM. Express runs 9 AM to 5 PM. Midnight delivery can be ordered until 8 PM. Bread orders close at 6 PM for the next morning. Delivery is free over Rs 4,000.'],
+ refund:['Cancellation, refunds & late delivery','Cakes can be changed or cancelled up to 4 hours before the slot. Bread until 6 PM the day before. If we miss a confirmed slot, message WhatsApp with the order code and we will arrange a remake, credit or refund. Catalog orders are paid on Shopify checkout.'],
  allergens:['Allergens & food safety','Our kitchen handles gluten, dairy, egg, nuts and soy. Recipe labels on product pages are kitchen notes, not lab certificates. Tell us about allergies before a live order. We cannot guarantee a nut-free kitchen.'],
- privacy:['Privacy policy','This preview stores cart, planner dates and preview orders in your browser. Photos you upload stay on the device unless you send them on WhatsApp. A live store will publish a full privacy notice before taking real payments. Card QR links are optional and under your control.'],
- terms:['Terms of service','By placing a preview order you can test checkout. Live terms, payment capture and delivery promises apply only after FUDJ connects live credentials. Custom cakes need kitchen approval. Prices on this redesign follow the published Lahore menu in PKR.']
+ privacy:['Privacy policy','This site stores cart and planner dates in your browser. Checkout details are sent to FUDJ Bakers on Shopify so the order can be fulfilled. Photos you upload stay on the device unless you send them on WhatsApp. Card QR links are optional and under your control.'],
+ terms:['Terms of service','Catalog checkout continues on FUDJ Bakers Shopify, where you choose payment and confirm the order. Custom cakes need kitchen approval. Decoration supplies are billed at actual cost with receipts. Prices follow the published Lahore menu in PKR.']
 };
 const DECOR_FEE=5000;
 const DECOR_SETUPS=[
@@ -1146,7 +1159,7 @@ function renderDecor(){
  const st=decorSetup(),est=decorEst();
  $('#decorv').innerHTML=`<p class="crumbs"><a href="#home">Home</a> / Decoration Services</p>
  <h2>Decoration Services</h2>
- <p class="muted"><b>Rs 5,000 Decoration &amp; Setup Fee + Supplies at Actual Cost.</b> We set up on-site anywhere in the 44-area, 30-minute Johar Town radius. Supplies are purchased at actual market cost and approved by you before we buy — receipts shared transparently.</p>
+ <p class="muted"><b>Rs 5,000 Decoration &amp; Setup Fee + Supplies at Actual Cost.</b> We set up on-site across Lahore delivery zones dispatched from Johar Town. Travel time depends on traffic and zone. Supplies are purchased at actual market cost and approved by you before we buy — receipts shared transparently.</p>
  <div class="decor-grid">${DECOR_SETUPS.map(s=>`<article class="decor-card"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="fee">Rs 5,000 setup fee</div><p>Indicative supplies est. ${rs(s.min)}–${rs(s.max)}. Actual supplies billed at cost.</p><button data-dtype="${s.id}" class="${decor.type===s.id?'':'ghost'}">${decor.type===s.id?'Selected':'Choose this setup'}</button></article>`).join('')}</div>
  <div class="decor-layout">
   <div class="panel">
@@ -1324,6 +1337,7 @@ document.addEventListener('click',e=>{
  if(d.area){S.area=canonArea(d.area);save();renderStatic();refreshCart();rerenderCurrent();return}
  if(t.id==='menuBtn'){const m=$('#mnav').classList.toggle('show');t.setAttribute('aria-expanded',m);return}
  if(d.gift!==undefined){readCo();S.co.gift=d.gift==='1';if(S.co.gift&&S.co.pay==='cod')S.co.pay='bank';if(!S.co.gift&&S.co.pay==='bank'&&!S.co.f.phone)S.co.pay='cod';save();renderCheckout();return}
+ if(d.notesug){readCo();S.co.f.note=d.notesug;save();renderCheckout();return}
  if(d.cstyle!==undefined){readCo();S.co.card=d.cstyle;save();renderCheckout();return}
  if(d.cal){readCo();S.co.date=d.cal;S.co.slot='';save();renderCheckout();return}
  if(d.calnav){readCo();calM=shiftMonth(calM||S.co.date.slice(0,7),+d.calnav);renderCheckout();return}
@@ -1348,6 +1362,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
  const t=e.target;
  if(t.id==='coArea'){readCo();S.area=canonArea(t.value);save();renderStatic();renderCheckout();refreshCart()}
+ if(t.dataset.f==='unknownAddr'){readCo();if(S.co.f.unknownAddr&&S.co.pay==='cod')S.co.pay='bank';save();renderCheckout();return}
  if(t.name==='pay'){readCo();S.co.pay=t.value;save();renderCheckout()}
  if(t.id==='homeSort')renderHome();
  if(t.id==='shopSort')renderShop();
