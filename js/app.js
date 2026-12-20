@@ -617,7 +617,6 @@ function sumBox(){
 function readCo(){$$('#co [data-f]').forEach(e=>{S.co.f[e.dataset.f]=e.type==='checkbox'?e.checked:e.value});save()}
 function renderCheckout(){
  if(!S.cart.length){$('#co').innerHTML=`<div class="empty"><h2>Your cart is empty</h2><p class="muted">Add something first.</p><a class="btn" href="#shop">Go to the shop</a></div>`;return}
- pixel('InitiateCheckout',{value:sub(),currency:'PKR',num_items:count()});
  const c=S.co,F=c.f,v=k=>esc(F[k]??'');
  if(onlyBread())c.gift=false;
  if(c.gift&&c.pay==='cod'&&!F.allowCod)c.pay='bank';
@@ -693,7 +692,6 @@ function placeOrder(){
  catch(err){$('#coErr').textContent=err.message||'This cart could not be sent to Shopify checkout.';return}
  if(c.gift&&c.f.saveplan&&c.f.rname)S.plan.push({id:'p'+Date.now(),name:c.f.rname,rel:'',occ:S.occ||'Birthday',md:md(c.date),rem:'3',wa:true});
  save();
- pixel('InitiateCheckout',{value:built.total,currency:'PKR',num_items:built.lines.reduce((s,l)=>s+l.qty,0),content_ids:built.lines.map(l=>l.id)});
  window.location.href=built.url;
 }
 function orderText(o){
